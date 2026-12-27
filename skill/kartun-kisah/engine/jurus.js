@@ -1,6 +1,7 @@
 // Gaya bertarung tiap petarung: irama, langkah, jarak, dan efeknya mengikuti senjata dan unsurnya.
 // Satu jurus ditulis dari sudut pandang penyerang: menghadap +x, mulai di x = 0, lawan ada di x = D (meter). susun() merangkainya menjadi duel di dunia nyata.
 import { TOKOH, POSE, luwes, sentakSihir, pose as P, jalur, campur, campurPose, jepit, halus } from './petarung.js';
+import { UNSUR, REAKSI_DAMPAK } from './dampak.js';
 import { SARUNG } from './senjata2d.js';
 import { DUA_TANGAN } from './koreo.js';
 const PI = Math.PI, TAU = PI * 2;
@@ -300,6 +301,7 @@ export const REAKSI = {
 
 // ---------- PENYUSUN DUEL ----------
 const BAWAAN = { jerat: 'jerat', lilit: 'jerat', tarik: 'tertarik', racun: 'kena' };
+Object.assign(REAKSI, REAKSI_DAMPAK);
 /** lakon = { kiri:{id, x, bentuk}, kanan:{...}, urut:[{t, siapa, jurus, balas, ...}], durasi }.
  *  Hasil: { kiri, kanan: jalur tiap tokoh, efek:[...dunia], kena:[...] }. Gerak yang sama selalu memberi hasil yang sama. */
 export function susun(lakon) { const F = {}, efek = [], kenaL = []; for (const s of ['kiri', 'kanan']) { const q = lakon[s]; if (!q) continue; const G = GAYA[q.id]; if (!G) throw new Error('Belum punya gaya bertarung: ' + q.id); const ar = s === 'kiri' ? 1 : -1, p0 = pose(q.pose || G.siaga || 'siaga'); F[s] = { id: q.id, G, sisi: s, senjata: q.senjata || TOKOH[q.id]?.senjata, pose: [[0, p0]], x: [[0, q.x ?? -1.35 * ar]], y: [[0, q.y || 0]], r: [[0, 0]], arah: [[0, ar]], tampak: [[0, 1]], tebas: [], sapuan: [], hadap: [[0, q.id === 'kai' ? 34 : 24]], z: q.z || 1 }; }
@@ -310,7 +312,13 @@ export function susun(lakon) { const F = {}, efek = [], kenaL = []; for (const s
   const catat = (g, u, x0, s) => { for (const e of g.efek || []) { const ks = SIHIR[e.j]; if (ks) (F[u.siapa].sihir ??= []).push([u.t + e.t, ks, e.lama ?? .35]); const o = { ...e, t: u.t + e.t, dari: u.siapa, s }; for (const k of ['x', 'x0', 'x1']) if (e[k] !== undefined) o[k] = x0 + s * e[k]; if (e.nyala !== undefined) o.nyala = u.t + e.nyala; if (e.a !== undefined && s < 0) o.a = PI - e.a; o.unsur = u.unsur; efek.push(o); } };
   while (antre.length) { const u = antre.shift(), f = F[u.siapa], lw = F[u.siapa === 'kiri' ? 'kanan' : 'kiri']; if (!f) throw new Error('siapa harus kiri atau kanan'); const x0 = nilai(f.x, u.t), xl = lw ? nilai(lw.x, u.t) : x0 + tangga(f.arah, u.t) * 2.6, s = u.arah ?? (Math.sign(xl - x0) || 1);
     if (u.reaksi) { if (!REAKSI[u.reaksi]) throw new Error('Reaksi tidak dikenal: ' + u.reaksi); const g = REAKSI[u.reaksi](u.kuat ?? 1, u.dorong ?? .3); if (g.pose[0][1] === 'siaga') g.pose = g.pose.map((q) => (q[1] === 'siaga' ? [q[0], f.G.siaga || 'siaga', ...q.slice(2)] : q)); masuk(f, g, u.t, x0, s); catat(g, u, x0, s); continue; } const J = f.G.jurus[u.jurus]; if (!J) throw new Error(`Jurus tidak dikenal: ${u.jurus}. Pilihan ${f.id}: ${Object.keys(f.G.jurus).join(', ')}`); const g = J({ D: Math.abs(xl - x0), z: f.z, ...u }); if (u.diam) delete g.x; masuk(f, g, u.t, x0, s); catat(g, u, x0, s);
-    for (const [i, k] of (g.kena || []).entries()) { const [q, jenis, kuat = 1, d0 = .3] = k, dorong = d0 * (u.jauh ?? 1), b = Array.isArray(u.balas) ? u.balas[i] ?? null : g.reaksi?.[i] ?? BAWAAN[jenis] ?? (i === g.kena.length - 1 ? u.balas ?? 'kena' : 'tangkis'), t = u.t + q; kenaL.push({ t, jenis, kuat, dari: u.siapa, balas: b, x: null }); if (b && lw) { const mj = REAKSI[b]?.(kuat, dorong).mundur || 0; antre.push({ t: t - mj, siapa: lw.sisi, reaksi: b, kuat, dorong, arah: undefined }); antre.sort((a, c) => a.t - c.t); } } }
+    const DP = lakon.dampak && lw && UNSUR[f.id] && u.dampak !== false; let pas = null;
+    if (DP && g.kena?.length) { const q = u.t + g.kena[g.kena.length - 1][0], lv = Math.max(1, lakon[f.sisi].bentuk || 1), lv2 = Math.max(1, lakon[lw.sisi].bentuk || 1), un = f.id === 'gema' ? UNSUR[lw.id] : UNSUR[f.id];
+      if (lw.id === 'mira' && f.id !== 'mira') { pas = 'pantul'; efek.push({ j: 'pantul', t: q, lv: lv2, dari: lw.sisi }, { j: 'dampak', t: q + .22, x: nilai(f.x, q), unsur: un === 'lentur' || un === 'meniru' ? 'kuat' : un, lv: lv2, dari: lw.sisi }); antre.push({ t: q + .22, siapa: f.sisi, reaksi: 'd_' + (REAKSI['d_' + un] ? un : 'kuat'), kuat: 1, dorong: .3 }); }
+      else if (lw.id === 'liuk') { pas = 'lentingElak'; efek.push({ j: 'luput', t: q, lv: lv2, dari: lw.sisi }); antre.push({ t: q + .12, siapa: f.sisi, reaksi: 'bingung', kuat: 1, dorong: .3 }); }
+      else if (REAKSI['d_' + un]) { pas = 'd_' + un; efek.push({ j: 'dampak', t: q, x: nilai(lw.x, q), unsur: un, lv, dari: f.sisi }); }
+      antre.sort((a, c) => a.t - c.t); }
+    for (const [i, k] of (g.kena || []).entries()) { const [q, jenis, kuat = 1, d0 = .3] = k, dorong = d0 * (u.jauh ?? 1), b = pas && i === g.kena.length - 1 ? pas : Array.isArray(u.balas) ? u.balas[i] ?? null : g.reaksi?.[i] ?? BAWAAN[jenis] ?? (i === g.kena.length - 1 ? u.balas ?? 'kena' : 'tangkis'), t = u.t + q; kenaL.push({ t, jenis, kuat, dari: u.siapa, balas: b, x: null }); if (b && lw) { const mj = REAKSI[b]?.(kuat, dorong).mundur || 0; antre.push({ t: t - mj, siapa: lw.sisi, reaksi: b, kuat, dorong, arah: undefined }); antre.sort((a, c) => a.t - c.t); } } }
   for (const k of kenaL) { const lw = F[k.dari === 'kiri' ? 'kanan' : 'kiri']; if (lw) { k.x = nilai(lw.x, k.t); k.y = nilai(lw.y, k.t); } } return { ...F, efek, kena: kenaL }; }
 /** Tenaga serangan 0..1: tebasan, lemparan, panah, benang, cambuk. Dipakai untuk nyala unsur, supaya kekuatan hanya keluar saat menyerang. */
 export const tenaga = (f, t) => (f.daya || f.tebas || []).reduce((v, [q, w]) => { const h = (a, b) => { const x = jepit((t - a) / (b - a)); return x * x * (3 - 2 * x); }; return Math.max(v, h(q - .15, q) * (1 - h(w, w + .35))); }, 0);

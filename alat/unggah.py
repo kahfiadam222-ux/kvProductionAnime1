@@ -1,7 +1,7 @@
 import os,subprocess,shutil,time
 A='/home/user/kvProductionAnime1';R='/home/user/kvproductionanime1'
 def g(*a,**k): return subprocess.run(['git','-C',R,*a],capture_output=True,text=True,**k)
-T='\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015oJmZdjvn4z9i9x1K9PAaS'
+T='\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015oJmZdjvn4z9i9x1K9PAaS'
 g('config','core.compression','1');g('config','http.postBuffer','524288000')
 F=[os.path.relpath(os.path.join(d,f),A) for d,_,fs in os.walk(A) for f in fs]
 G=[('Skill kartun-kisah, alat, dan dunia 3D',[f for f in F if not f.startswith(('aset/','video/'))])]
