@@ -1,0 +1,3573 @@
+{
+ "gaya": "sinema",
+ "nama": "transformasi_16_petarung",
+ "fps": 24,
+ "naskah": [],
+ "durasi": 44.3,
+ "jumlahCek": 2,
+ "tanpaSubtitle": 1,
+ "musik": {
+  "bpm": 87.3,
+  "fase": [
+   [
+    0,
+    0.55
+   ],
+   [
+    11,
+    0.75
+   ],
+   [
+    22,
+    0.8
+   ],
+   [
+    33,
+    1
+   ]
+  ]
+ },
+ "musikDb": -15,
+ "sfxDb": -8,
+ "adegan": [
+  {
+   "mulai": 0.0,
+   "latar": "dunia:suluh",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "bara",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "api",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Bara",
+     "normal"
+    ],
+    [
+     0.55,
+     "Bara Terjaga",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Lidah Api",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Sayap Bara",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "api",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 2.75,
+   "latar": "dunia:arus",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "tirta",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "air",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Tirta",
+     "normal"
+    ],
+    [
+     0.55,
+     "Arus Pasang",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Palung",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Naga Palung",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "air",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 5.5,
+   "latar": "dunia:halilintar",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "guntur",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "petir",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Guntur",
+     "normal"
+    ],
+    [
+     0.55,
+     "Kilat Pertama",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Badai Terikat",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Surai Halilintar",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "guntur",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 8.25,
+   "latar": "dunia:layang",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "bayu",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "angin",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Bayu",
+     "normal"
+    ],
+    [
+     0.55,
+     "Angin Naik",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Pusaran",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Sayap Topan",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "angin",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 11.0,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "wira",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "tanah",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Wira",
+     "normal"
+    ],
+    [
+     0.55,
+     "Batu Bangun",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Zirah Basal",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Tangan Gunung",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "batu",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 13.75,
+   "latar": "dunia:beku",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "salju",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "es",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Salju",
+     "normal"
+    ],
+    [
+     0.55,
+     "Es Tipis",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Kristal Enam",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Sayap Gletser",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "beku",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 16.5,
+   "latar": "dunia:zenit",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "surya",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "cahaya",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Surya",
+     "normal"
+    ],
+    [
+     0.55,
+     "Cahaya Siang",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Zenit",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Lingkar Matahari",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "suci",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 19.25,
+   "latar": "dunia:gerhana",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "malam",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "gelap",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Malam",
+     "normal"
+    ],
+    [
+     0.55,
+     "Bayang Panjang",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Gerhana",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Jubah Seribu Tangan",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "hampa",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 22.0,
+   "latar": "dunia:tajuk",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "rimba",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "alam",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Rimba",
+     "normal"
+    ],
+    [
+     0.55,
+     "Ranting",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Tajuk",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Rimba Tua",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "akar",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 24.75,
+   "latar": "dunia:kawah",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kawah",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "magma",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Kawah",
+     "normal"
+    ],
+    [
+     0.55,
+     "Celah Panas",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Obsidian",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Punggung Gunung Api",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "lava",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 27.5,
+   "latar": "dunia:kaca",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "mira",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "cahaya",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0,
+    "warna": "cermin"
+   },
+   "label": [
+    [
+     0,
+     "Mira",
+     "normal"
+    ],
+    [
+     0.55,
+     "Retak Halus",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Seribu Faset",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Sayap Pecahan",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "kaca",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 30.25,
+   "latar": "dunia:upas",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "upas",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "racun",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Upas",
+     "normal"
+    ],
+    [
+     0.55,
+     "Bisa",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Kabut Hijau",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Ngengat Malam",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "gelembung",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 33.0,
+   "latar": "dunia:tempa",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "baja",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "siaga",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "kuat",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0
+   },
+   "label": [
+    [
+     0,
+     "Baja",
+     "normal"
+    ],
+    [
+     0.55,
+     "Urat Baja",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Tekanan",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Empat Lengan",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "tonjok",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 35.75,
+   "latar": "dunia:pita",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "liuk",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "lentur",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1
+   },
+   "label": [
+    [
+     0,
+     "Liuk",
+     "normal"
+    ],
+    [
+     0.55,
+     "Pita",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Lilitan",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Sayap Pita",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "lentur",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 38.5,
+   "latar": "dunia:panggung",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "dalang",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "pusaran",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 0,
+    "warna": "manipulasi"
+   },
+   "label": [
+    [
+     0,
+     "Dalang",
+     "normal"
+    ],
+    [
+     0.55,
+     "Lima Benang",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Panggung",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Gunungan",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "tarik",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 41.25,
+   "latar": "dunia:gema",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "gema",
+     "x": 0,
+     "arah": 1,
+     "bentuk": 0,
+     "ubah": [
+      [
+       0.55,
+       1
+      ],
+      [
+       1.15,
+       2
+      ],
+      [
+       1.75,
+       3
+      ]
+     ],
+     "nyala": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.6,
+       0.65
+      ],
+      [
+       1.15,
+       0.8
+      ],
+      [
+       1.75,
+       1
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       0.35,
+       "siaga",
+       "lembut"
+      ],
+      [
+       1.0,
+       "rapal",
+       "cepat"
+      ],
+      [
+       1.62,
+       "ancang",
+       "cepat"
+      ],
+      [
+       1.75,
+       "angkat",
+       "cepat"
+      ],
+      [
+       2.3,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       -60
+      ],
+      [
+       0.9,
+       20
+      ],
+      [
+       2.6,
+       50
+      ]
+     ]
+    }
+   ],
+   "klip": {
+    "nama": "pusaran",
+    "t": 1.42,
+    "x": -0.1,
+    "y": 0,
+    "skala": 1.0,
+    "depan": 0.12,
+    "balik": 1,
+    "warna": "meniru"
+   },
+   "label": [
+    [
+     0,
+     "Gema",
+     "normal"
+    ],
+    [
+     0.55,
+     "Dua Suara",
+     "transformasi pertama"
+    ],
+    [
+     1.15,
+     "Banyak Wajah",
+     "transformasi kedua"
+    ],
+    [
+     1.75,
+     "Seribu Senjata",
+     "transformasi ketiga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.05,
+     "y": 1.45,
+     "lebar": 1.9
+    },
+    {
+     "t": 0.55,
+     "x": 0.08,
+     "y": 1.5,
+     "lebar": 1.75,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.15,
+     "x": 0.05,
+     "y": 1.35,
+     "lebar": 2.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 1.62,
+     "x": 0.05,
+     "y": 1.4,
+     "lebar": 2.3,
+     "gerak": "lurus"
+    },
+    {
+     "t": 1.9,
+     "x": 0,
+     "y": 1.5,
+     "lebar": 3.35,
+     "gerak": "cepat"
+    },
+    {
+     "t": 2.75,
+     "x": 0,
+     "y": 1.52,
+     "lebar": 3.2,
+     "gerak": "lurus"
+    }
+   ],
+   "kilasan": [
+    [
+     0.55,
+     0.18,
+     0.2
+    ],
+    [
+     1.15,
+     0.3,
+     0.22
+    ],
+    [
+     1.75,
+     0.65,
+     0.35
+    ]
+   ],
+   "guncang": [
+    [
+     1.15,
+     0.25
+    ],
+    [
+     1.75,
+     0.7
+    ]
+   ],
+   "hentak": [
+    1.75
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.55,
+     "n": "tarik",
+     "g": 0.4
+    },
+    {
+     "t": 1.15,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.75,
+     "n": "setrum",
+     "g": 0.9
+    },
+    {
+     "t": 1.75,
+     "n": "dentam",
+     "g": 0.6
+    }
+   ]
+  }
+ ]
+}

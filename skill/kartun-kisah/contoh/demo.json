@@ -1,0 +1,37 @@
+{
+ "nama": "demo", "watermark": "NAMA KANALMU", "vo": {"suara": "M1", "tempo": 1.12},
+ "naskah": [
+  {"id": "a", "teks": "Di tengah pasar yang ramai, semua orang menunggu satu hal.", "jeda": 0.3},
+  {"id": "b", "teks": "Bukan diskon. Bukan juga gosip.", "jeda": 0.35},
+  {"id": "c", "teks": "Di ruang arsip, tokohnya sudah siap.", "jeda": 0.2},
+  {"id": "d", "teks": "Latarnya juga sudah siap.", "jeda": 0.35},
+  {"id": "e", "teks": "Tinggal satu yang belum ada.", "jeda": 0.7},
+  {"id": "f", "teks": "*Ceritanya!*", "jeda": 0.5}
+ ],
+ "durasi": "@f.akhir+2.2",
+ "adegan": [
+  {"set": "pasar",
+   "kamera": [{"t": 0, "dari": [0, 2.2, 7.6], "ke": [0, 1.5, 0], "fov": 42}, {"t": "@a.akhir-0.1", "dari": [0.15, 1.65, 5.0], "ke": [0, 1.35, 0], "fov": 42, "gerak": "keluar"}, {"t": "@b", "dari": [0.15, 1.65, 5.0], "ke": [0, 1.35, 0], "fov": 42}, {"t": "@b+0.35", "dari": [-0.45, 1.5, 3.3], "ke": [-0.6, 1.32, 0], "fov": 40, "gerak": "cambuk"}, {"t": "@b:Bukan+0.95", "dari": [-0.42, 1.5, 3.2], "ke": [-0.58, 1.32, 0], "fov": 40}, {"t": "@b:juga+0.1", "dari": [0.5, 1.5, 3.2], "ke": [0.68, 1.3, 0], "fov": 40, "gerak": "cambuk"}, {"t": "@c", "dari": [0.45, 1.5, 3.0], "ke": [0.68, 1.3, 0], "fov": 40}],
+   "tokoh": [
+    {"id": "tini", "kunci": [{"t": 0, "x": -0.6, "z": 0, "pose": "pinggang", "eks": "datar", "lirik": 1}, {"t": 1.6, "eks": "licik"}, {"t": "@b+0.2", "pose": "buka", "eks": "marah"}, {"t": "@b:juga", "pose": "pinggang", "eks": "licik"}]},
+    {"id": "jaka", "kunci": [{"t": 0, "x": 2.3, "z": 0.05, "pose": "diam", "eks": "datar"}, {"t": 1.7, "x": 0.66, "pose": "dagu", "eks": "bingung"}, {"t": "@b:juga+0.1", "pose": "angkat", "eks": "kaget", "lompat": 0.16}]},
+    {"id": "bimo", "kunci": [{"t": 0, "x": -1.7, "z": -2.2, "eks": "senang"}, {"t": 3.4, "x": 0.25, "pose": "lambai", "eks": "tertawa"}]},
+    {"id": "sari", "kunci": [{"t": 0, "x": 0.95, "z": -3.4, "pose": "tepuk", "eks": "senang"}]}],
+   "sfx": [{"t": 1.7, "n": "pop"}, {"t": "@b", "n": "wus"}, {"t": "@b+0.3", "n": "duk"}, {"t": "@b:juga-0.15", "n": "wus"}, {"t": "@b:juga+0.15", "n": "boing", "g": 0.7}]},
+  {"set": "arsip", "mulai": "@c-0.12",
+   "kamera": [{"t": 0, "dari": [2.3, 1.9, 3.6], "ke": [0.6, 1.7, -3], "fov": 46}, {"t": 0.55, "dari": [1.0, 1.7, 4.9], "ke": [-0.2, 1.4, -0.4], "fov": 44, "gerak": "cambuk"}, {"t": "@d", "dari": [0.5, 1.6, 4.1], "ke": [-0.25, 1.4, -0.4], "fov": 44}, {"t": "@d+1.0", "dari": [1.6, 2.1, 6.0], "ke": [-0.5, 1.7, -1.6], "fov": 50, "gerak": "keluar"}, {"t": "@e", "dari": [1.7, 2.1, 6.1], "ke": [-0.5, 1.7, -1.6], "fov": 50}],
+   "tokoh": [
+    {"id": "willem", "kunci": [{"t": 0, "x": -0.35, "z": 0, "pose": "pegang", "eks": "datar", "benda": {"jenis": "surat", "teks": [], "w": 430, "h": 300}}, {"t": "@c:tokohnya", "pose": "angkat", "eks": "tertawa", "benda": null, "lompat": 0.14}, {"t": "@d", "pose": "tunjuk", "eks": "senang", "hadap": 0.8}]},
+    {"id": "karto", "kunci": [{"t": 0, "x": 0.72, "z": -1.3, "pose": "diam", "eks": "datar", "benda": {"jenis": "cangkir"}}, {"t": "@d", "pose": "sodor", "eks": "senang"}]}],
+   "sfx": [{"t": 0, "n": "wus"}, {"t": "@c:tokohnya", "n": "pop"}, {"t": "@d+0.1", "n": "ting", "g": 0.6}]},
+  {"set": "pendopo", "mulai": "@e-0.12",
+   "kamera": [{"t": 0, "dari": [-2.0, 1.5, 4.2], "ke": [-1.6, 1.6, 0], "fov": 44}, {"t": 0.5, "dari": [0, 1.6, 4.6], "ke": [0, 1.3, 0], "fov": 42, "gerak": "cambuk"}, {"t": "@e.akhir", "dari": [0, 1.35, 3.0], "ke": [0, 1.12, 0], "fov": 40}, {"t": "@f-0.2", "dari": [0, 1.3, 2.7], "ke": [0, 1.08, 0], "fov": 40}, {"t": "@f+0.35", "dari": [0.2, 1.75, 5.9], "ke": [0, 1.4, 0], "fov": 44, "gerak": "cambuk"}, {"t": "@f.akhir+2.2", "dari": [0.1, 1.65, 5.2], "ke": [0, 1.35, 0], "fov": 44, "gerak": "linear"}],
+   "tokoh": [
+    {"id": "jaka", "kunci": [{"t": 0, "x": 0, "z": 0.1, "pose": "pegang", "eks": "bingung", "benda": {"jenis": "papan", "teks": ["CERITAMU", "DI SINI"], "tulisDari": "@e.akhir-0.3", "tulisLama": 0.85}}, {"t": "@f", "eks": "tertawa", "lompat": 0.12}]},
+    {"id": "sari", "kunci": [{"t": 0, "x": -1.95, "z": -0.35, "eks": "datar", "tampil": true}, {"t": "@f+0.1", "x": -1.95}, {"t": "@f+0.65", "x": -0.88, "pose": "angkat", "eks": "tertawa"}]},
+    {"id": "bimo", "kunci": [{"t": 0, "x": 1.9, "z": 0.1, "eks": "datar"}, {"t": "@f+0.1", "x": 1.9}, {"t": "@f+0.65", "x": 0.85, "pose": "angkat", "eks": "tertawa"}, {"t": "@f.akhir+0.7", "lompat": 0.22}, {"t": "@f.akhir+1.3", "lompat": 0.22}]},
+    {"id": "karto", "kunci": [{"t": 0, "x": 0.62, "z": -1.7, "eks": "datar"}, {"t": "@f+0.2", "pose": "tepuk", "eks": "tertawa"}]}],
+   "guncang": [{"t": "@f", "kuat": 1}],
+   "sfx": [{"t": 0, "n": "wus"}, {"t": "@e.akhir-0.3", "n": "tulis"}, {"t": "@f-0.05", "n": "tada"}, {"t": "@f", "n": "duk"}]}
+ ]
+}

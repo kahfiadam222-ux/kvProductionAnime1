@@ -1,0 +1,2 @@
+import fs from 'fs'; import * as J from './kk/engine/jurus.js'; import './kk/engine/laga.js';
+const e=JSON.parse(fs.readFileSync('laga2s.json')); for(const s of e.adegan){const L=J.susun(s.lakon),w=J.kurvaWaktu(...J.iramaKena(s.lakon,L,s.bidik));console.log('adegan',s.t0,'|',L.kena.filter(k=>k.balas&&!/elak|salto/i.test(k.balas)).map(k=>`t${k.t.toFixed(2)} k${k.kuat} video ${(s.t0+w.nyata(k.t)).toFixed(2)}`).join(' | '),'| sorot',JSON.stringify((s.sorot||[]).map(q=>[q.t0,q.t1])))}

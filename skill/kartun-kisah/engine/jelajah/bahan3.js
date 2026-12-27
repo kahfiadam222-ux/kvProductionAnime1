@@ -1,0 +1,74 @@
+// Bahan three.js untuk penjelajah: pola permukaan prosedural dari dunia/bahan.js disuntikkan ke MeshStandardMaterial,
+// sehingga bayangan, pantulan langit, dan kabut bawaan three.js tetap dipakai.
+import * as T from '../lib/three.module.js';
+import { BISING, SUMBER } from '../dunia/bahan.js';
+const F = SUMBER.benda[1], RINCI = F.slice(F.indexOf('float pudar('), F.indexOf('float bayangK('));
+/** Nilai bersama semua bahan. malam 0..1; detail = jarak (m) pola halus digambar; tutup = salju/lumut di sisi atas. */
+export const U = { waktu: { value: 0 }, malam: { value: 0 }, detail: { value: 120 }, tutup: { value: new T.Vector4(1, 1, 1, 0) }, alir: { value: null }, alirK: { value: new T.Vector4(0, 0, 0, 0) }, pantulP: { value: null }, pantulM: { value: new T.Matrix4() }, pantulK: { value: new T.Vector2() }, gradA: { value: new T.Vector3() }, gradB: { value: new T.Vector3() }, gradK: { value: new T.Vector4(0, 1, 0, 0) } };
+const VK = `attribute vec3 warna; attribute vec4 sifat; attribute float pola; varying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA; flat varying float vPl; uniform float waktu;\n`;
+const VP = `#include <project_vertex>
+  vec4 wq = vec4(transformed, 1.); vec3 nq = objectNormal; vA = 0.;
+  #ifdef USE_INSTANCING
+    wq = instanceMatrix * wq; nq = mat3(instanceMatrix) * nq; vA = fract(instanceMatrix[3].x * .137 + instanceMatrix[3].z * .291);
+  #endif
+  vP = (modelMatrix * wq).xyz; vNd = mat3(modelMatrix) * nq; vWn = warna; vSf = sifat; vUu = uv; vPl = pola;`;
+const VB = `#include <begin_vertex>
+  { float fz = waktu * 1.6 + position.x * .7 + position.z * .9;
+  #ifdef USE_INSTANCING
+    fz += instanceMatrix[3].x * .31 + instanceMatrix[3].z * .23;
+  #endif
+  transformed.x += sifat.w * .13 * sin(fz) * (.6 + .4 * sin(fz * .37)); transformed.z += sifat.w * .07 * cos(fz * .83); }`;
+const CAIR = `
+/** Zat cair: air, es, racun, lahar. e > 0 = menyala (lahar, logam cair). */
+uniform sampler2D alir; uniform vec4 alirK;
+void cair1(vec3 P, vec2 q, float bu, inout vec3 a, inout float r, inout float e, out vec3 n){
+  if (e > 0.) { vec3 v = vor(q * .32 + f3(vec3(q * .3, 2.)) * 1.6), v2 = vor(q * 1.1 + 4.); float c = smoothstep(.02, .30, v.y - v.x) * (.55 + .45 * smoothstep(.0, .22, v2.y - v2.x)); float g = 1. - c * smoothstep(.30, .55, f3(vec3(q * .16, 7.)) + .12); vec3 ap = a; a = mix(ap * .06 + .008, ap, g); a = mix(a, vec3(1., .42, .07), smoothstep(.62, 1., g) * .6); e *= .05 + .62 * g * g; r = .8; n = normalize(vec3((v.x - .4) * .3, 1., (v2.x - .4) * .2)); return; }
+  float d = length(P - cameraPosition), s = clamp(34. / d, .05, 1.); vec2 g = vec2(n3(vec3(q * vec2(1.1, .7), waktu * .5)) - .5, n3(vec3(q * vec2(.8, 1.3) + 9., waktu * .6)) - .5) + .5 * vec2(n3(vec3(q * 3.1, waktu * .9)) - .5, n3(vec3(q * 3.7 + 5., waktu * .8)) - .5);
+  n = normalize(vec3(g.x * .34 * s, 1., g.y * .34 * s)); float b = smoothstep(.70, .84, f3(vec3(q * vec2(.9, .35), waktu * .15))); b = max(b * .35, bu * smoothstep(.34, .66, n3(vec3(q * 2.3, 3.)) * .6 + n3(vec3(q * 5.9, 6.)) * .4)); a = mix(a * (.75 + .5 * n3(vec3(q * .2, 1.))), vec3(.9, .97, 1.), b * .62); r = mix(.06, .5, b); }
+/** Flow map: arah arus dibaca dari tekstur, dua fase digeser bergantian supaya riak ikut membelok tanpa meregang. */
+void cair(vec3 P, vec2 u, float laju, inout vec3 a, inout float r, inout float e, out vec3 n){ vec3 f = vec3(0., .5, 0.); if (alirK.z > 0.) { vec2 k = (P.xz - alirK.xy) / alirK.zw; if (k.x > 0. && k.x < 1. && k.y > 0. && k.y < 1.) { f = texture2D(alir, k).rgb; f.xy = f.xy * 2. - 1.; } }
+  const float M = 3.2; float t = waktu / M, p0 = fract(t), p1 = fract(t + .5), w = abs(p0 - .5) * 2., v = 1.5 + laju * 1.6; vec3 a1 = a, n1; float r1 = r, e1 = e; cair1(P, P.xz - f.xy * v * M * (p0 - .5), f.z, a, r, e, n); cair1(P, P.xz - f.xy * v * M * (p1 - .5) + 37.3, f.z, a1, r1, e1, n1); a = mix(a, a1, w); r = mix(r, r1, w); e = mix(e, e1, w); n = normalize(mix(n, n1, w)); }
+`;
+const FM = (tanah) => `
+  vec3 Nd = normalize(vNd); if (!gl_FrontFacing) Nd = -Nd; vec3 wA = vWn, nC = vec3(0.); float rR = vSf.x, rM = vSf.y, rE = vSf.z, rH = 0., rT = 0., jrk = length(vViewPosition); int kP = int(vPl + .5); float lampu = 1.;
+  ${tanah ? `vec2 up = vP.xz / luasP + .5; if (up.x > 0. && up.x < 1. && up.y > 0. && up.y < 1.) { vec4 pt = texture2D(petaP, up); float g = (n3(vec3(vP.xz * 1.3, 3.)) - .5) * .5 + (n3(vec3(vP.xz * 5., 8.)) - .5) * .18; if (pt.g + g * .3 > .5) { kP = int(polaP.y); wA = warnaG; } else if (pt.r + g > .5) { kP = int(polaP.x); wA = warnaJ; } else if (pt.b > .3) { float l = abs(fract((vP.x * .8 + vP.z * .6) * .55) - .5); wA = mix(warnaL * .55, warnaL * (pt.b > .7 ? vec3(1.25, 1.05, .6) : vec3(1.)), smoothstep(.10, .26, l)); kP = 16; } }` : ''}
+  if (kP == 15) { cair(vP, vUu, vSf.y, wA, rR, rE, nC); rM = 0.; }
+  else if (kP == 24) { float s = vUu.y - waktu * (rE > 0. ? .35 : 1.5); float g = n3(vec3(vUu.x * 2.6, s * .30, 1.)) * .6 + n3(vec3(vUu.x * 9., s * .9, 5.)) * .4; if (rE > 0.) { wA = mix(vec3(.16, .012, .003), vec3(1., .30, .035), smoothstep(.30, .74, g)); rE *= .16 + .45 * g * g; } else { wA = mix(wA, vec3(.93, .98, 1.), smoothstep(.34, .70, g)); rR = .4; rE = 0.; } }
+  else { float k = 1. - smoothstep(detail * .6, detail, jrk); if (k > .01 || kP == 14 || kP == 21) { vec3 w0 = wA; float r0 = rR, h0 = 0.; rinci(kP, vUu, vP, Nd, wA, rR, rM, rE, rH, rT); if (kP != 14 && kP != 21) { wA = mix(w0 * (.74 + .4 * n3(vP * .21)), wA, k); rR = mix(r0, rR, k); rH *= k; } } else { wA *= .74 + .4 * n3(vP * .21); if (kP == 6) rT = .6; }
+    if (kP != 14) lampu = mix(.16, 1.25, malam);
+    if (tutup.a > 0. && vSf.z <= 0. && kP != 16 && kP != 13 && kP != 9 && kP != 17) { float q = smoothstep(.98 - tutup.a * .85, 1.16 - tutup.a * .85, Nd.y * .62 + n3(vP * 1.3 + 5.) * .5 + .12); wA = mix(wA, tutup.rgb * (.8 + .3 * n3(vP * 3.7)), q); rR = mix(rR, .9, q); } }
+  diffuseColor.rgb = clamp(wA, 0., 1.);`;
+const FN = `#include <normal_fragment_maps>
+  if (kP == 15) normal = normalize((viewMatrix * vec4(nC, 0.)).xyz);
+  else if (rH != 0.) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1); vec3 g = sign(dt) * (dFdx(rH) * r1 + dFdy(rH) * r2); vec3 q = abs(dt) * normal - g; if (dot(q, q) > 1e-16) normal = normalize(mix(normal, normalize(q), .85)); }`;
+export const bahan = (peta) => { const m = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 1, metalness: 0 }); m.defines = { ...m.defines, USE_UV: '' };
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U, peta || {});
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VK).replace('#include <begin_vertex>', VB).replace('#include <project_vertex>', VP);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA; flat varying float vPl; uniform float waktu, malam, detail; uniform vec4 tutup; uniform sampler2D pantulP; uniform mat4 pantulM; uniform vec2 pantulK;' + (peta ? 'uniform sampler2D petaP; uniform float luasP; uniform vec2 polaP; uniform vec3 warnaJ, warnaG, warnaL;' : '') + BISING + RINCI + CAIR)
+      .replace('#include <map_fragment>', FM(peta)).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(rR, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rM;')
+      .replace('#include <opaque_fragment>', `if (!(dot(outgoingLight, vec3(1.)) >= 0.)) outgoingLight = wA * .25; outgoingLight = clamp(outgoingLight, 0., 60.); if (pantulK.x > .5 && rE <= 0. && (kP == 15 || kP == 9 || kP == 20) && vNd.y * vNd.y > .9 && abs(vP.y - pantulK.y) < .22) { vec4 pq = pantulM * vec4(vP, 1.); vec2 pu = pq.xy / pq.w; float pj = length(vViewPosition); if (kP == 15) pu += nC.xz * .085 * clamp(16. / pj, .18, 1.); else pu += (vec2(n3(vP * 2.1), n3(vP * 2.1 + 9.)) - .5) * .012; vec3 pr = texture2D(pantulP, clamp(pu, .002, .998)).rgb; float pf = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.); pf = kP == 15 ? .10 + .78 * pf * pf * pf : .06 + .5 * pf * pf * pf; outgoingLight = mix(outgoingLight, pr, pf * (1. - .8 * smoothstep(.1, .5, rR) * float(kP == 15))); }
+#include <opaque_fragment>`).replace('#include <normal_fragment_maps>', FN).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += wA * (rE * lampu + rT * .10 * (1. - malam));'); };
+  m.customProgramCacheKey = () => (peta ? 'tanah' : 'benda'); return m; };
+
+// ---------- LANGIT ----------
+const c = (w) => new T.Color(w), aduk = (a, b, k) => c(a).lerp(c(b), k);
+export const JAM = ['pagi', 'siang', 'senja', 'malam'];
+/** Warna langit dan matahari untuk satu wilayah pada satu waktu. */
+export const cuaca = (W, jam) => { const L = W.langit, M = W.matahari, o = { silau: c(L.silau), malam: 0, bintang: 0, aurora: W.aurora ? .5 : 0, kabut: W.kabut.warna, rapat: Math.min(.0019, W.kabut.rapat * .17) };
+  if (jam === 'pagi') return { ...o, atas: aduk(L.atas, '#4f86c6', .5), tengah: aduk(L.tengah, '#e8c4b4', .55), bawah: aduk(L.bawah, '#ffe2bc', .6), kabut: aduk(o.kabut, '#ffdcc0', .5), rapat: o.rapat * 1.5, az: 72, alt: 17, sinar: aduk(M.warna, '#ffcf9c', .6), kuat: 3.0, lingkungan: .75, malam: .12, silau: c('#ffc890') };
+  if (jam === 'senja') return { ...o, atas: aduk(L.atas, '#2f3a7a', .6), tengah: aduk(L.tengah, '#c46a78', .6), bawah: aduk(L.bawah, '#ff9c54', .75), kabut: aduk(o.kabut, '#e08a68', .6), az: 262, alt: 8.5, sinar: c('#ff9a56'), kuat: 3.2, lingkungan: .62, malam: .62, silau: c('#ff8a48') };
+  if (jam === 'malam') return { ...o, atas: aduk(L.atas, '#040a1e', .86), tengah: aduk(L.tengah, '#0f2148', .84), bawah: aduk(L.bawah, '#263f6c', .82), kabut: aduk(o.kabut, '#16264a', .84), az: 128, alt: 42, sinar: c('#a8c0ff'), kuat: 1.5, lingkungan: 1.0, malam: 1, bintang: 1, aurora: W.aurora ? 1.4 : 0, silau: c('#4a62a0'), bulan: 1 };
+  const gelap = c(L.tengah).getHSL({}).l < .32, k = gelap ? .42 : .20; return { ...o, atas: aduk(L.atas, '#3f78bc', k), tengah: aduk(L.tengah, '#9cc0dc', k + .06), bawah: aduk(L.bawah, '#dce6ec', k + .10), kabut: aduk(o.kabut, '#c4d4e0', k + .10), az: M.az, alt: Math.max(M.alt, gelap ? 38 : 46), sinar: aduk(M.warna, '#fff6e8', gelap ? .72 : .55), kuat: gelap ? 3.5 : 3.8, lingkungan: gelap ? 1.3 : .9, malam: gelap ? .4 : 0, bulan: W.bulan ? 1 : 0, bintang: W.bintang ? .5 : 0 }; };
+export const langit = () => { const u = { gradA: U.gradA, gradB: U.gradB, gradK: U.gradK, awan0: { value: null }, awan1: { value: null }, pudar: { value: 0 }, atas: { value: c('#000') }, tengah: { value: c('#000') }, bawah: { value: c('#000') }, silau: { value: c('#000') }, aw: { value: c('#fff') }, awG: { value: c('#889') }, arah: { value: new T.Vector3(0, 1, 0) }, waktu: U.waktu, tutup: { value: .4 }, bintang: { value: 0 }, aurora: { value: 0 }, bulan: { value: 0 }, sinar: { value: 1 } };
+  const m = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: u, vertexShader: 'varying vec3 d; void main(){ d = position; vec4 q = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = q.xyww; }',
+    fragmentShader: BISING + `varying vec3 d; uniform vec3 atas, tengah, bawah, silau, aw, awG, arah; uniform sampler2D awan0, awan1; uniform float pudar, waktu, tutup, bintang, aurora, bulan, sinar;
+float awn(vec2 p){ return n3(vec3(p, 1.)) * .5 + n3(vec3(p * 2.1 + 3., 2.)) * .26 + n3(vec3(p * 4.3 + 7., 3.)) * .14 + n3(vec3(p * 9.1, 5.)) * .07 + n3(vec3(p * 19., 6.)) * .03; }
+void main(){ vec3 v = normalize(d); float h = v.y; vec3 k = mix(bawah, tengah, smoothstep(0., .34, h)); k = mix(k, atas, smoothstep(.20, .92, h)); float s = max(dot(v, arah), 0.); k += silau * (pow(s, 9.) * .34 + pow(s, 90.) * .5) * sinar;
+  if (bintang > 0. && h > 0.) { vec3 g = v * 190.; vec3 i = floor(g); float a = ak(i); if (a > .9935) { float q = length(fract(g) - .5); k += bintang * smoothstep(.34, .02, q) * (.4 + 9. * (a - .9935) * 14.) * smoothstep(.02, .3, h) * (.75 + .25 * sin(waktu * 2. + a * 900.)); } }
+  if (bulan > 0.) { float q = acos(clamp(dot(v, arah), -1., 1.)); float b = smoothstep(.040, .037, q); k = mix(k, vec3(.95, .96, 1.) * (1.15 - .35 * n3(v * 60.)), b * bulan); } else k += vec3(1., .93, .8) * smoothstep(.9994, .9997, s) * 9. * sinar;
+  if (aurora > 0. && h > .04) { vec2 q = v.xz / (h + .25); float f = 0.; for (int i = 0; i < 3; i++) { float z = float(i) * .7; float y = q.y * 1.2 + z + .7 * sin(q.x * 1.3 + waktu * .12 + z * 3.) + n3(vec3(q.x * 2., waktu * .1, z)) * .5; f += exp(-abs(fract(y * .35) - .5) * 15.) * (.55 + .45 * n3(vec3(q.x * 26., waktu * .5, z))); } k += mix(vec3(.12, 1., .62), vec3(.5, .3, 1.), smoothstep(.2, .8, h)) * f * aurora * .32 * smoothstep(.04, .3, h); }
+  if (h > .0151 && tutup > 0.) { vec2 p = vec2(atan(v.x, v.z) / 6.2831853, sqrt((h - .015) / .985)); vec4 q = mix(texture2D(awan0, p), texture2D(awan1, p), pudar); vec3 w = mix(awG * (.62 + .38 * q.g), aw, smoothstep(.04, .80, q.r)); w += silau * pow(s, 5.) * .55 * sinar * (.35 + q.r); k = mix(k, w, q.a * smoothstep(.015, .16, h)); }
+  gl_FragColor = vec4(k, 1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}` })); m.frustumCulled = false; m.renderOrder = -100; m.u = u; return m; };

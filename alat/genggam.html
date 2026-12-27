@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf8><body><script type=module>
+import { TOKOH } from '/engine/petarung.js'; import { Tubuh3D } from '/engine/tubuh3d.js'; import { GAYA, keadaan, susun } from '/engine/jurus.js'; import { defBentuk } from '/engine/bentuk.js'; import * as T from '/engine/lib/three.module.js';
+const Q = new URLSearchParams(location.search); const V = (...a) => new T.Vector3(...a);
+let SK; globalThis.CATAT_LENGAN = (_, t, s) => { SK = s; };
+for (const id of Q.get('id').split(',')) for (const nb of (Q.get('b') || '0').split(',').map(Number)) { const p = new Tubuh3D(id, { ...defBentuk(id, TOKOH[id], nb), id }), B = {}; try { for (const n in GAYA[id].jurus) { const S = susun({ kiri: { id, x: 0 }, kanan: { id: 'guntur', x: 2 }, urut: [{ t: .3, siapa: 'kiri', jurus: n, balas: null }] }), f = S.kiri, E = f.pose.at(-1)[0] + .3; p.siapkan((t) => keadaan(f, t), 0, E); if (!p.a3) p.bangun3();
+  let N = 0, bk = 0, mx = 0, tm = 0, lep = 0, lm = 0, tj = 0; for (let t = 0; t < E; t += 1 / 24) { const st = keadaan(f, t); p.atur3(st, t, {}); const A = p.a3; if (st.simpan > .5) continue; const G = A.tangan[1], X = V(1, 0, 0).applyQuaternion(G.quaternion), a = G.position.clone().sub(SK[1]).normalize(), w = X.angleTo(a) * 57.3; N++; if (w > 68) bk++; if (w > mx) { mx = w; tm = t; }
+    const al = A.alat?.[0]; if (al && al.grup.visible) { const q = al.grup, d = V(1, 0, 0).applyQuaternion(q.quaternion), h = A.tgn[1].clone().sub(q.position), j = h.sub(d.multiplyScalar(h.dot(d))).length(); if (j > lep) { lep = j; lm = t; } 
+      // batang menembus kepala
+      const K = A.kepala.G.position, R = 17 * p.pp.kp * .92, dd = V(1, 0, 0).applyQuaternion(q.quaternion), L0 = K.clone().sub(q.position), s = Math.max(-30, Math.min(85, L0.dot(dd))); if (L0.sub(dd.multiplyScalar(s)).length() < R - 1) tj++; } } B[n] = `${Math.round(100 * bk / N)}% maks${mx | 0}@${tm.toFixed(2)} lepas${lep.toFixed(1)} kepala${tj}/${N}`; } console.log(id + nb, TOKOH[id].senjata, JSON.stringify(B)); } catch (e) { console.log(id, e.stack.slice(0, 300)); } p.lepas(); }
+window.ok = true;
+</script>

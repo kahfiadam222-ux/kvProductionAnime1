@@ -1,0 +1,8 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/opt/')('playwright');import http from 'http';import fs from 'fs';import path from 'path';
+const S='/tmp/claude-0/s/171780634141/scratchpad',mime={js:'text/javascript',mjs:'text/javascript',html:'text/html',woff2:'font/woff2',json:'application/json',png:'image/png'};
+const s=http.createServer((q,r)=>{const p=decodeURIComponent(q.url.split('?')[0]);const f=p.startsWith('/scratch/')?S+p.slice(8):S+'/kk'+p;try{const d=fs.readFileSync(f);r.setHeader('content-type',mime[path.extname(f).slice(1)]||'text/plain');r.end(d)}catch{r.statusCode=404;r.end()}}).listen(0);
+const [,,dir,arg]=process.argv;const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('console',m=>{if(/error|not defined/i.test(m.text())&&!/GPU/.test(m.text()))console.log(m.text())});
+await g.goto(`http://localhost:${s.address().port}/scratch/evolusi_kenshin.html`,{waitUntil:'commit',timeout:90000});await g.waitForFunction('window.ok',null,{timeout:90000});const tot=await g.evaluate('window.total');fs.mkdirSync(dir,{recursive:true});
+const L=arg.includes('-')?(([a,b])=>[...Array(Math.min(+b,tot)-+a)].map((_,i)=>+a+i))(arg.split('-')):arg.split(',').map(Number);const t0=Date.now();
+for(const n of L){const f=`${dir}/${String(n).padStart(4,'0')}.jpg`;if(fs.existsSync(f))continue;const d=await g.evaluate(n=>window.frame(n),n);fs.writeFileSync(f+'.t',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(f+'.t',f);}
+console.log('selesai',arg,'dari',tot,((Date.now()-t0)/L.length/1000).toFixed(2)+' dtk/frame');await b.close();s.close();

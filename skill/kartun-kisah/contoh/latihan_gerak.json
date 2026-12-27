@@ -1,0 +1,1112 @@
+{
+ "gaya": "sinema",
+ "nama": "latihan_gerak_dan_tangan",
+ "fps": 24,
+ "naskah": [],
+ "durasi": 44.3,
+ "jumlahCek": 2,
+ "tanpaSubtitle": 1,
+ "tokoh": {
+  "kai": {
+   "nama": "Kai",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "acak",
+    "w": "#2a1f1a",
+    "t": "#5a4030"
+   },
+   "badan": {
+    "jenis": "rompi",
+    "w": "#8a5638",
+    "w2": "#e6dcc6",
+    "w3": "#a8502f"
+   },
+   "sepatu": "#4a3424",
+   "ekor": {
+    "w": "#5e3d2a",
+    "d": "#3c2519",
+    "n": 6,
+    "p": 46
+   },
+   "syal": {
+    "w": "#a8502f",
+    "n": 9,
+    "p": 62
+   }
+  },
+  "kaip": {
+   "nama": "Kai",
+   "unsur": "angin",
+   "senjata": "bokken",
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "acak",
+    "w": "#2a1f1a",
+    "t": "#5a4030"
+   },
+   "badan": {
+    "jenis": "rompi",
+    "w": "#8a5638",
+    "w2": "#e6dcc6",
+    "w3": "#a8502f"
+   },
+   "sepatu": "#4a3424",
+   "ekor": {
+    "w": "#5e3d2a",
+    "d": "#3c2519",
+    "n": 6,
+    "p": 46
+   },
+   "syal": {
+    "w": "#a8502f",
+    "n": 9,
+    "p": 62
+   }
+  }
+ },
+ "musik": {
+  "bpm": 96,
+  "fase": [
+   [
+    0,
+    0.35
+   ],
+   [
+    5.4,
+    0.6
+   ],
+   [
+    12.9,
+    0.8
+   ],
+   [
+    18.6,
+    0.85
+   ],
+   [
+    27.6,
+    0.6
+   ],
+   [
+    31.4,
+    0.4
+   ],
+   [
+    34.7,
+    0.55
+   ],
+   [
+    40.7,
+    0.85
+   ]
+  ]
+ },
+ "musikDb": -15,
+ "sfxDb": -8,
+ "adegan": [
+  {
+   "mulai": 0,
+   "latar": "dunia:dlaga",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "jari",
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       48
+      ],
+      [
+       5.4,
+       62
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Tangan",
+     "jari beruas, lentur satu per satu"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.12,
+     "y": 1.36,
+     "lebar": 1.15
+    },
+    {
+     "t": 5.4,
+     "x": 0.12,
+     "y": 1.34,
+     "lebar": 1.02,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 1.05,
+     "n": "wus",
+     "g": 0.25
+    },
+    {
+     "t": 1.55,
+     "n": "wus",
+     "g": 0.25
+    },
+    {
+     "t": 5.0,
+     "n": "tonjok",
+     "g": 0.25
+    }
+   ]
+  },
+  {
+   "mulai": 5.4,
+   "latar": "dunia:dlaga",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "lari",
+     "toleh": 0,
+     "jx": [
+      [
+       0,
+       -1.9
+      ],
+      [
+       2,
+       4.074
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       30
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Lari",
+     "tumit naik, lutut maju, pinggul memutar"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": -1.85,
+     "y": 1.1,
+     "lebar": 1.95
+    },
+    {
+     "t": 2,
+     "x": 4.124,
+     "y": 1.08,
+     "lebar": 1.8,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.01,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.33,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.65,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.97,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 1.29,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 1.61,
+     "n": "batu",
+     "g": 0.1
+    }
+   ]
+  },
+  {
+   "mulai": 7.4,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": -1,
+     "rangkai": "lari",
+     "toleh": 0,
+     "jx": [
+      [
+       0,
+       2.9
+      ],
+      [
+       2,
+       -3.074
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       40
+      ],
+      [
+       2,
+       58
+      ]
+     ],
+     "mulaiRangkai": 0.3
+    }
+   ],
+   "label": [
+    [
+     -1,
+     "Lari",
+     "tumit naik, lutut maju, pinggul memutar"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 2.85,
+     "y": 1.0,
+     "lebar": 1.7
+    },
+    {
+     "t": 2,
+     "x": -3.124,
+     "y": 1.05,
+     "lebar": 1.6,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.01,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.33,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.65,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 0.97,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 1.29,
+     "n": "batu",
+     "g": 0.1
+    },
+    {
+     "t": 1.61,
+     "n": "batu",
+     "g": 0.1
+    }
+   ]
+  },
+  {
+   "mulai": 9.4,
+   "latar": "dunia:dlaga_senja",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "lompati",
+     "toleh": 0,
+     "mulaiRangkai": 0,
+     "hadap": [
+      [
+       0,
+       18
+      ],
+      [
+       1.2,
+       24
+      ],
+      [
+       2.2,
+       22
+      ],
+      [
+       3.4,
+       14
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Lompat",
+     "naik kotak, melayang, mendarat lentur"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": -0.35,
+     "y": 1.02,
+     "lebar": 2.56
+    },
+    {
+     "t": 1.4,
+     "x": 0.35,
+     "y": 1.37,
+     "lebar": 2.48
+    },
+    {
+     "t": 2.1,
+     "x": 0.6,
+     "y": 0.87,
+     "lebar": 2.24
+    },
+    {
+     "t": 3.4,
+     "x": 0.75,
+     "y": 0.87,
+     "lebar": 1.92
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.34,
+     "n": "batu",
+     "g": 0.25
+    },
+    {
+     "t": 0.98,
+     "n": "wus",
+     "g": 0.5
+    },
+    {
+     "t": 1.84,
+     "n": "dentam",
+     "g": 0.35
+    }
+   ],
+   "guncang": [
+    [
+     1.86,
+     0.25
+    ]
+   ]
+  },
+  {
+   "mulai": 12.9,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "tarung",
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       46
+      ],
+      [
+       1.5,
+       40
+      ],
+      [
+       3.0,
+       34
+      ],
+      [
+       4.0,
+       34
+      ],
+      [
+       5.4,
+       60
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Tarung",
+     "jab, silang, kait, dua tendangan"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 1.07,
+     "lebar": 1.9
+    },
+    {
+     "t": 1.5,
+     "x": 0.1,
+     "y": 1.07,
+     "lebar": 1.86
+    },
+    {
+     "t": 3.3,
+     "x": 0.4,
+     "y": 1.12,
+     "lebar": 2.05
+    },
+    {
+     "t": 5.6,
+     "x": 0.45,
+     "y": 0.92,
+     "lebar": 1.67
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.45,
+     "n": "wus",
+     "g": 0.45
+    },
+    {
+     "t": 0.5,
+     "n": "tonjok",
+     "g": 0.35
+    },
+    {
+     "t": 0.74,
+     "n": "wus",
+     "g": 0.5
+    },
+    {
+     "t": 0.79,
+     "n": "tonjok",
+     "g": 0.45
+    },
+    {
+     "t": 1.08,
+     "n": "wus",
+     "g": 0.5
+    },
+    {
+     "t": 1.13,
+     "n": "tonjok",
+     "g": 0.45
+    },
+    {
+     "t": 1.84,
+     "n": "wus",
+     "g": 0.6
+    },
+    {
+     "t": 1.9,
+     "n": "dentam",
+     "g": 0.35
+    },
+    {
+     "t": 3.24,
+     "n": "wus",
+     "g": 0.7
+    },
+    {
+     "t": 3.34,
+     "n": "dentam",
+     "g": 0.4
+    }
+   ],
+   "hentak": [
+    0.79,
+    1.9,
+    3.34
+   ]
+  },
+  {
+   "mulai": 18.6,
+   "latar": "dunia:dlaga_senja",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kaip",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "kata_pedang",
+     "toleh": 0,
+     "jejak": 1,
+     "nyala": [
+      [
+       0,
+       0
+      ],
+      [
+       9,
+       0
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       40
+      ],
+      [
+       1.0,
+       34
+      ],
+      [
+       2.2,
+       28
+      ],
+      [
+       3.6,
+       24
+      ],
+      [
+       4.62,
+       30
+      ],
+      [
+       5.28,
+       384
+      ],
+      [
+       6.2,
+       392
+      ],
+      [
+       7.4,
+       412
+      ],
+      [
+       9,
+       418
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Pedang",
+     "ayunan mengalir, badan ikut memutar"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.1,
+     "y": 1.07,
+     "lebar": 2.0
+    },
+    {
+     "t": 1.3,
+     "x": 0.15,
+     "y": 1.12,
+     "lebar": 2.24
+    },
+    {
+     "t": 2.6,
+     "x": 0.3,
+     "y": 1.12,
+     "lebar": 2.32
+    },
+    {
+     "t": 3.8,
+     "x": 0.5,
+     "y": 1.02,
+     "lebar": 2.32
+    },
+    {
+     "t": 5.1,
+     "x": 0.45,
+     "y": 1.02,
+     "lebar": 2.32
+    },
+    {
+     "t": 6.1,
+     "x": 0.55,
+     "y": 1.02,
+     "lebar": 2.24
+    },
+    {
+     "t": 8.8,
+     "x": 0.55,
+     "y": 1.07,
+     "lebar": 1.84
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 1.28,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 1.34,
+     "n": "wus",
+     "g": 0.6
+    },
+    {
+     "t": 2.44,
+     "n": "wus",
+     "g": 0.6
+    },
+    {
+     "t": 3.72,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 3.76,
+     "n": "wus",
+     "g": 0.5
+    },
+    {
+     "t": 4.72,
+     "n": "wus",
+     "g": 0.7
+    },
+    {
+     "t": 6.02,
+     "n": "bilah",
+     "g": 0.5
+    },
+    {
+     "t": 6.07,
+     "n": "wus",
+     "g": 0.65
+    }
+   ],
+   "hentak": [
+    1.36,
+    2.52,
+    3.78,
+    6.09
+   ],
+   "guncang": [
+    [
+     1.38,
+     0.2
+    ],
+    [
+     6.1,
+     0.25
+    ]
+   ]
+  },
+  {
+   "mulai": 27.6,
+   "latar": "dunia:dlaga_senja",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "palang",
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       48
+      ],
+      [
+       1.5,
+       26
+      ],
+      [
+       2.3,
+       16
+      ],
+      [
+       3.7,
+       12
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Panjat",
+     "bergantung, mengayun, melepas"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.1,
+     "y": 1.42,
+     "lebar": 2.84
+    },
+    {
+     "t": 1.6,
+     "x": 0.2,
+     "y": 1.37,
+     "lebar": 2.92
+    },
+    {
+     "t": 2.6,
+     "x": 0.8,
+     "y": 1.12,
+     "lebar": 2.67
+    },
+    {
+     "t": 3.7,
+     "x": 0.95,
+     "y": 0.92,
+     "lebar": 2.06
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.9,
+     "n": "tarik",
+     "g": 0.2
+    },
+    {
+     "t": 2.0,
+     "n": "wus",
+     "g": 0.5
+    },
+    {
+     "t": 2.68,
+     "n": "dentam",
+     "g": 0.35
+    }
+   ],
+   "guncang": [
+    [
+     2.7,
+     0.25
+    ]
+   ]
+  },
+  {
+   "mulai": 31.4,
+   "latar": "dunia:gerhana",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "mengendap",
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       34
+      ],
+      [
+       1.4,
+       48
+      ],
+      [
+       2.5,
+       58
+      ],
+      [
+       3.0,
+       22
+      ],
+      [
+       3.3,
+       16
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Mengendap",
+     "rendah, senyap, lalu melesat"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": -0.2,
+     "y": 0.67,
+     "lebar": 1.78
+    },
+    {
+     "t": 2.4,
+     "x": 0.15,
+     "y": 0.62,
+     "lebar": 1.49
+    },
+    {
+     "t": 3.3,
+     "x": 0.8,
+     "y": 0.87,
+     "lebar": 2.21
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 2.95,
+     "n": "wus",
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "mulai": 34.7,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kai",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "jatuh",
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       30
+      ],
+      [
+       1.2,
+       28
+      ],
+      [
+       3.2,
+       34
+      ],
+      [
+       6,
+       62
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Jatuh dan bangkit",
+     "terpental, berguling, berdiri lagi"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.1,
+     "y": 1.02,
+     "lebar": 2.13
+    },
+    {
+     "t": 0.9,
+     "x": -0.3,
+     "y": 0.82,
+     "lebar": 2.21
+    },
+    {
+     "t": 2.8,
+     "x": -0.5,
+     "y": 0.57,
+     "lebar": 1.72
+    },
+    {
+     "t": 5.8,
+     "x": -0.42,
+     "y": 0.97,
+     "lebar": 1.64
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.45,
+     "n": "tonjok",
+     "g": 0.6
+    },
+    {
+     "t": 1.0,
+     "n": "dentam",
+     "g": 0.5
+    }
+   ],
+   "hentak": [
+    0.47
+   ],
+   "guncang": [
+    [
+     0.47,
+     0.4
+    ],
+    [
+     1.0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "mulai": 40.7,
+   "latar": "dunia:suluh",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "bara",
+     "x": 0,
+     "arah": 1,
+     "rangkai": "sihir",
+     "senjata": null,
+     "toleh": 0,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       2.3,
+       1
+      ]
+     ],
+     "hadap": [
+      [
+       0,
+       52
+      ],
+      [
+       1.6,
+       46
+      ],
+      [
+       2.3,
+       34
+      ],
+      [
+       3.6,
+       40
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Tenaga",
+     "Bara: kumpulkan, angkat, lepaskan"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.15,
+     "y": 1.12,
+     "lebar": 1.76
+    },
+    {
+     "t": 1.7,
+     "x": 0.05,
+     "y": 1.27,
+     "lebar": 2.0
+    },
+    {
+     "t": 2.4,
+     "x": 0.25,
+     "y": 1.07,
+     "lebar": 2.0
+    },
+    {
+     "t": 3.6,
+     "x": 0.3,
+     "y": 1.04,
+     "lebar": 1.84
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.3,
+     "n": "api",
+     "g": 0.3
+    },
+    {
+     "t": 1.9,
+     "n": "tarik",
+     "g": 0.5
+    },
+    {
+     "t": 2.34,
+     "n": "ledak",
+     "g": 0.5
+    },
+    {
+     "t": 2.4,
+     "n": "api",
+     "g": 0.6
+    }
+   ],
+   "hentak": [
+    2.36
+   ],
+   "guncang": [
+    [
+     2.38,
+     0.4
+    ]
+   ],
+   "cahaya": [
+    {
+     "t": 2.36,
+     "lama": 0.6,
+     "unsur": "api",
+     "x": 0.7,
+     "y": 1.15,
+     "kuat": 1
+    }
+   ]
+  }
+ ]
+}

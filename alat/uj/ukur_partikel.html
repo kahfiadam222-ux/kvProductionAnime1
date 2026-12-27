@@ -1,0 +1,6 @@
+<script type=module>
+import { Partikel } from '/engine/hiasan.js'; import * as T from '/engine/lib/three.module.js';
+const m = new T.Matrix4(), p = new T.Vector3(), q = new T.Quaternion(), s = new T.Vector3(), out = [];
+for (const u of ['petir','racun','kuat','es','air','tanah']) { const P = new Partikel(u, 0), B = Array(5).fill(0), Z = Array(5).fill(0); let n = 0; for (let t = 0; t < 12; t += .37) { P.atur(t, { x: 0 }, 0, 0); for (const { q: I, L } of P.b) for (let i = 0; i < L.length; i++) { I.getMatrixAt(i, m); m.decompose(p, q, s); const k = Math.min(4, Math.max(0, Math.floor(p.y / 35))); B[k]++; Z[k] += s.x; n++; } } out.push(u + ' jumlah% ' + B.map((v) => Math.round(v / n * 100)).join('/') + ' ukuran ' + Z.map((v, i) => (v / (B[i] || 1)).toFixed(2)).join('/')); }
+console.log(out.join('\n')); document.body.append('ok'); window.ok = true;
+</script>

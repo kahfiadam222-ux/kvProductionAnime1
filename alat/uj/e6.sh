@@ -1,0 +1,1 @@
+printf '%s\n' salju surya malam mira kawah dalang bayu liuk gema guntur bara baja upas wira tirta rimba | xargs -P3 -I@ bash -c 'KK=kk_set TUNGGU=60000 node shotq.mjs "evo.html?id=@&k=2&s=4.2&w=128&h=172&hd=84,140&bl=3,3&p2=diam&ny=0&dekat=1" uj/e6/@.png 1080 724 2>&1 | grep -v "Shadow\|404\|Canvas2D" | cut -c1-200'

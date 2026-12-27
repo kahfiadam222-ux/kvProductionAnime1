@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Dunia Kai</title>
+<meta name="claude:search" content="Penjelajah dunia 3D interaktif berisi 17 wilayah serial kartun Kai: kota, rumah, sungai, air terjun, lahar, hutan, dan istana. Pengunjung memilih wilayah dari peta dunia, lalu terbang seperti drone atau berjalan kaki, dan mengganti pagi, siang, senja, malam. Bisa dipakai di ponsel dan laptop, mirip permainan jelajah dunia terbuka.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--tinta:#10201f;--kaca:rgba(14,30,30,.72);--kertas:#f6eedd;--redup:#c3cfc6;--aksen:#f0703c;--as:env(safe-area-inset-top);--bs:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#16302f;color:var(--kertas);font:15px/1.45 Sora,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;background:var(--kaca);border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}button[aria-pressed=true]{background:var(--aksen);color:#1c0d05;font-weight:600}
+header{position:fixed;left:16px;top:calc(12px + var(--as));right:16px;display:flex;gap:12px;align-items:flex-start;pointer-events:none}header>*{pointer-events:auto}
+h1{margin:0;font-size:30px;line-height:1.05;font-weight:700;text-shadow:0 2px 14px rgba(0,20,20,.6)}h1+p{margin:4px 0 0;text-shadow:0 1px 8px rgba(0,20,20,.8)}
+.judul{flex:1;pointer-events:none}.baris{display:flex;gap:8px;flex-wrap:wrap}
+#label{position:fixed;inset:0;pointer-events:none}#label button{position:absolute;left:0;top:0;pointer-events:auto;min-height:36px;padding:0 11px;font-size:14px;font-weight:600;border-radius:10px 10px 10px 2px;background:var(--kertas);color:var(--tinta);will-change:transform}#label button[data-n=dlaga]{background:var(--aksen)}
+#daftar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + var(--bs));display:flex;gap:8px;overflow-x:auto;background:linear-gradient(transparent,rgba(8,24,24,.85))}#daftar button{flex:none;width:176px;padding:10px 12px;text-align:left;display:grid;gap:1px}#daftar b{font-size:16px}#daftar span{font-size:13px;color:var(--redup)}#daftar small{font-size:13px;color:#ffb594}
+#bawah{position:fixed;left:16px;right:16px;bottom:calc(14px + var(--bs));display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap;pointer-events:none}#bawah>*{pointer-events:auto}
+.pilih{display:flex;background:var(--kaca);border-radius:14px;padding:3px}.pilih button{background:none;border-radius:11px;padding:0 13px}.pilih button[aria-pressed=true]{background:var(--aksen)}
+.laci{position:fixed;right:16px;top:calc(68px + var(--as));display:none;gap:6px;flex-direction:column;background:var(--kaca);border-radius:16px;padding:8px;width:230px;max-height:calc(100% - 210px);overflow:auto}.laci.buka{display:flex}.laci button{text-align:left;background:rgba(246,238,221,.09)}.laci button[aria-pressed=true]{background:var(--aksen)}.laci label{padding:6px 8px;font-size:14px}.laci input{width:100%;height:30px;accent-color:var(--aksen)}
+#pintu{position:fixed;left:50%;bottom:calc(130px + var(--bs));transform:translateX(-50%);background:var(--aksen);color:#1c0d05;font-weight:600;min-height:50px;padding:0 22px}#pintu[hidden]{display:none}
+#tuas{position:fixed;left:22px;bottom:calc(130px + var(--bs));width:112px;height:112px;border-radius:50%;background:rgba(246,238,221,.13);border:2px solid rgba(246,238,221,.35);opacity:.55;pointer-events:none;display:none}#tuas i{position:absolute;inset:31px;border-radius:50%;background:rgba(246,238,221,.8)}
+#tinggi{position:fixed;right:18px;bottom:calc(136px + var(--bs));display:none;flex-direction:column;gap:8px}#tinggi button{width:58px;height:50px;padding:0;font-size:14px}
+#angka{font-size:14px;padding:0 4px;align-self:center;text-shadow:0 1px 6px #021}#tolong{position:fixed;left:16px;bottom:calc(74px + var(--bs));margin:0;font-size:13px;color:var(--kertas);text-shadow:0 1px 6px #021;max-width:300px;transition:opacity .6s}#tolong.pergi{opacity:0}
+#muat{position:fixed;inset:0;background:#16302f;display:none;place-content:center;text-align:center;gap:14px}#muat strong{font-size:32px}#muat p{margin:0;color:var(--redup)}#muat div{width:min(320px,76vw);height:8px;border-radius:4px;background:rgba(246,238,221,.16);overflow:hidden}#muat i{display:block;height:100%;width:0;background:var(--aksen)}.memuat #muat{display:grid}
+#tegak{position:fixed;inset:0;display:none;pointer-events:none;justify-content:center}#tegak i{height:100%;aspect-ratio:9/16;max-width:100%;box-shadow:0 0 0 200vmax rgba(6,18,18,.72);outline:2px solid rgba(246,238,221,.7)}.tegak #tegak{display:flex}
+#tampil{position:fixed;right:12px;top:calc(10px + var(--as));display:none;opacity:.35}#galat{position:fixed;left:16px;right:16px;top:45%;text-align:center;margin:0;color:#ffd0b8}
+body[data-di=peta] :is(#bawah,#tolong,#keTempat,#keAlat,#kePeta,#pintu,#tuas,#tinggi,.laci),body:not([data-di=peta]) :is(#label,#daftar),body[data-di=dalam] :is(#jam,#cara,#keTempat,#keAlat,#tinggi,.laci){display:none!important}
+.polos :is(header,#bawah,#tolong,#tuas,#tinggi,.laci,#label,#daftar){display:none!important}.polos #tampil{display:block}
+@media(pointer:fine){#pintu{bottom:86px}}@media(pointer:coarse){#tuas{display:block}body[data-cara=drone] #tinggi{display:flex}#tolong{display:none}}
+@media(max-width:760px){#tolong{display:none}}@media(max-width:620px){h1{font-size:24px}h1+p{font-size:13px}#bawah{gap:8px;left:8px;right:8px}.pilih button{padding:0 10px;font-size:14px}#angka{display:none}header{left:12px;right:12px;gap:8px}header button{padding:0 11px;font-size:14px}.laci{right:12px}#label button{font-size:13px;min-height:32px;padding:0 8px}#daftar button{width:158px}}
+</style></head><body data-di="peta" data-cara="drone">
+<canvas id="layar" aria-label="Dunia 3D"></canvas><div id="label"></div><div id="tegak"><i></i></div>
+<header><div class="judul"><h1 id="nama">Dunia Kai</h1><p id="unsur">Pilih satu wilayah untuk dijelajahi</p></div><div class="baris"><button id="keTempat">Tempat</button><button id="keAlat">Kamera</button><button id="kePeta">Peta</button></div></header>
+<nav id="daftar" aria-label="Wilayah"></nav><div class="laci" id="tempat"></div>
+<div class="laci" id="alat"><label><span id="lajuT">Laju 1,0x</span><input id="laju" type="range" min="-2.3" max="2.6" step=".05" value="0"></label><label><span id="lensaT">Lensa 22 mm</span><input id="lensa" type="range" min="18" max="85" step="1" value="58"></label><button id="putar" aria-pressed="false">Mengitari sendiri</button><button id="bingkai" aria-pressed="false">Bingkai video 9:16</button><button id="hemat" aria-pressed="false">Grafis hemat</button><button id="polos">Sembunyikan tombol</button></div>
+<p id="tolong">W A S D bergerak, E naik, Q turun, seret untuk menoleh, Shift lebih cepat, F ganti drone atau jalan kaki, H sembunyikan tombol</p>
+<div id="tuas"><i></i></div><div id="tinggi"><button id="naik">Naik</button><button id="turun">Turun</button></div><button id="pintu" hidden></button>
+<div id="bawah"><div class="pilih" id="cara"><button data-c="drone" aria-pressed="true">Drone</button><button data-c="kaki" aria-pressed="false">Jalan kaki</button></div><div class="pilih" id="jam"><button data-j="pagi">Pagi</button><button data-j="siang">Siang</button><button data-j="senja">Senja</button><button data-j="malam">Malam</button></div><span id="angka"></span></div>
+<button id="tampil">Tampilkan tombol</button><p id="galat" role="alert"></p><div id="muat" role="status"><strong>Dunia Kai</strong><p>Menyiapkan</p><div><i></i></div></div>
+<script type="module" src="jelajah/utama.js"></script></body></html>

@@ -1,0 +1,18 @@
+def ganti(s,a,b,n=1):
+    assert s.count(a)==n,(s.count(a),a[:110]); return s.replace(a,b)
+E='kk/engine/'
+f=E+'tubuh3d.js'; s=open(f).read(); s=ganti(s,"bx = nb === 3 ? [-190,","bx = nb === 3 || /^(palu|sabit)$/.test(this.d.senjata) ? [-190,"); open(f,'w').write(s)
+f=E+'rune.js'; s=open(f).read()
+s=ganti(s,"const g0 = halus(-.16, .10, u); for (const [P, lb, d] of","for (const [P, lb, d] of")
+s=ganti(s,"{ const n = 60, m = Math.ceil(n * g0), L = [...Array(m + 1)].map((_, i) => { const t = i / n,","{ const n = 60, g0 = d ? halus(.0, .22, u) : halus(-.09, .03, u), m = Math.ceil(n * g0), L = [...Array(m + 1)].map((_, i) => { const t = d ? i / n : 1 - (m - i) / n * 1 - (1 - g0) * 0 - (n - m) / n * 0,")
+s=ganti(s,"lb * (.35 + .9 * sin(PI * jepit(t * .92 + .06)))","lb * (.04 + 1.2 * sin(PI * jepit(t * .92 + .06)) ** .8)")
+s=ganti(s,"z = (3.2 + 7.5 * r() ** 2) * (i < 7 ? 1.5 : 1)","z = (3 + 6 * r() ** 2) * (i < 7 ? 1.25 : 1)")
+# arc 0: tumbuh dari ujung atas (t=1) turun ke titik hantam (t=0)
+s=ganti(s,"1 - (m - i) / n * 1 - (1 - g0) * 0 - (n - m) / n * 0","1 - (m - i) / n")
+open(f,'w').write(s)
+f='pamer_r.html'; s=open(f).read()
+s=ganti(s,"tr: [-8, 158], tl: [-28, 172], th: 2.2, miringR: .1, geser: 20,","tr: [-6, 160], tl: [4, 154], th: 2.72, miringR: .1, geser: 0,")
+open(f,'w').write(s)
+s=open('lembar_baju3.py').read()
+for a,b in [("'Modern'","'Pendekar bertopeng'"),("'Pemanah Mesir kuno'","'Burung fajar'")]: s=ganti(s,a,b)
+s=s.replace('uj/lb3/','uj/lb4/'); s=s.replace("'uj/lb3/a.png'","'uj/lb4/a.png'"); open('lembar_baju4.py','w').write(s)

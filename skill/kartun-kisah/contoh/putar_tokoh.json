@@ -1,0 +1,1367 @@
+{
+ "gaya": "sinema",
+ "nama": "putar_360_semua_tokoh",
+ "fps": 24,
+ "naskah": [],
+ "durasi": 40.2,
+ "jumlahCek": 2,
+ "tanpaSubtitle": 1,
+ "musik": {
+  "bpm": 87.3,
+  "fase": [
+   [
+    0,
+    0.45
+   ],
+   [
+    14,
+    0.6
+   ],
+   [
+    28,
+    0.8
+   ]
+  ]
+ },
+ "musikDb": -15,
+ "sfxDb": -8,
+ "tokoh": {
+  "kai": {
+   "nama": "Kai",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "acak",
+    "w": "#2a1f1a",
+    "t": "#5a4030"
+   },
+   "badan": {
+    "jenis": "rompi",
+    "w": "#8a5638",
+    "w2": "#e6dcc6",
+    "w3": "#a8502f"
+   },
+   "sepatu": "#4a3424",
+   "ekor": {
+    "w": "#5e3d2a",
+    "d": "#3c2519",
+    "n": 6,
+    "p": 46
+   },
+   "syal": {
+    "w": "#a8502f",
+    "n": 9,
+    "p": 62
+   }
+  }
+ },
+ "adegan": [
+  {
+   "mulai": 0,
+   "latar": "dunia:dlaga",
+   "wargaBawaan": 0,
+   "warga": [
+    {
+     "kerja": "senyum",
+     "x": 0,
+     "z": 0.05,
+     "arah": 1,
+     "tokoh": "kai",
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.4,
+       90
+      ],
+      [
+       2.8,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Kai",
+     "orang biasa dari Dlaga"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 1.2,
+     "lebar": 2.0
+    },
+    {
+     "t": 3,
+     "x": 0,
+     "y": 1.25,
+     "lebar": 1.8,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.4,
+     "n": "tarik",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 3.0,
+   "latar": "dunia:suluh",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "bara",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Bara",
+     "api, golok besar"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 5.3,
+   "latar": "dunia:arus",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "tirta",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Tirta",
+     "air, trisula"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 7.6,
+   "latar": "dunia:halilintar",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "guntur",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Guntur",
+     "petir, katana"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 9.9,
+   "latar": "dunia:layang",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "bayu",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Bayu",
+     "angin, kipas"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 12.2,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "wira",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Wira",
+     "tanah, palu"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 14.5,
+   "latar": "dunia:beku",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "salju",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Salju",
+     "es, tombak"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 16.8,
+   "latar": "dunia:zenit",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "surya",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Surya",
+     "cahaya, busur"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 19.1,
+   "latar": "dunia:gerhana",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "malam",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Malam",
+     "gelap, sabit"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 21.4,
+   "latar": "dunia:tajuk",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "rimba",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Rimba",
+     "alam, tongkat"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 23.7,
+   "latar": "dunia:kawah",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "kawah",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Kawah",
+     "magma, kapak"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 26.0,
+   "latar": "dunia:kaca",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "mira",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Mira",
+     "cermin, rapier"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 28.3,
+   "latar": "dunia:upas",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "upas",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Upas",
+     "racun, dua keris"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 30.6,
+   "latar": "dunia:tempa",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "baja",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Baja",
+     "kuat, tinju"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 32.9,
+   "latar": "dunia:pita",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "liuk",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Liuk",
+     "lentur, cambuk"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 35.2,
+   "latar": "dunia:panggung",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "dalang",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Dalang",
+     "manipulasi, benang"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "mulai": 37.5,
+   "latar": "dunia:gema",
+   "wargaBawaan": 0,
+   "tokoh": [
+    {
+     "id": "gema",
+     "x": 0,
+     "arah": 1,
+     "nyala": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.9,
+       0.7
+      ]
+     ],
+     "kunci": [
+      [
+       0,
+       "tenang"
+      ],
+      [
+       1.0,
+       "siaga",
+       "lembut"
+      ]
+     ],
+     "toleh": 0,
+     "hadap": [
+      [
+       0,
+       90
+      ],
+      [
+       0.15,
+       90
+      ],
+      [
+       2.1,
+       450
+      ]
+     ]
+    }
+   ],
+   "label": [
+    [
+     0,
+     "Gema",
+     "meniru, pedang cermin"
+    ]
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "x": 0.02,
+     "y": 1.32,
+     "lebar": 2.15
+    },
+    {
+     "t": 2.3,
+     "x": 0.02,
+     "y": 1.36,
+     "lebar": 2.0,
+     "gerak": "lurus"
+    }
+   ],
+   "tanpaBunyi": 1,
+   "sfx": [
+    {
+     "t": 0.05,
+     "n": "bilah",
+     "g": 0.3
+    }
+   ]
+  }
+ ]
+}

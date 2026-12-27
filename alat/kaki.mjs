@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { telapak, siapLaku } from './kk/engine/akting.js';
+// laju telapak saat menapak (cm/dtk; 0 = tidak meluncur)
+const uji = (nama, foot, x) => { let m = 0, j = 0, n = 0; for (let t = .5; t < 3; t += 1 / 96) { const a = foot(t), b = foot(t + 1 / 96); if (a[1] < .01 && b[1] < .01) { const v = Math.abs((x(t + 1 / 96) - x(t)) * 100 + b[0] - a[0]) * 96; m = Math.max(m, v); j += v; n++; } } console.log(nama.padEnd(12), 'rata', (j / n).toFixed(1), 'maks', m.toFixed(1)); };
+for (const [k, v, w] of [['jalan', .85, 5.4], ['pikul', .8, 6], ['panggul', .7, 5], ['gerobak', .7, 5]]) { const L0 = v * 100 * Math.PI / w / 2; uji(k + ' baru', (t) => telapak(t * w, L0), (t) => v * t); uji(k + ' lama', (t) => { const f = t * w, L = 21; return [-L * Math.sin(f), Math.max(0, Math.cos(f)) * 9]; }, (t) => v * t); }
+const Q = siapLaku({ laku: [[0, 'tegak']], pindah: [[0, 0], [3.5, 3.8, 'lurus']] }, .3, 4); uji('akting', (t) => Q.st(t).kl, Q.dx);
+const e = JSON.parse(fs.readFileSync('uj/e2/siap.json')); let n = 0; for (const s of e.adegan) for (const w of s.warga || []) if (w.laku) { const q = siapLaku(w, .3, 6); for (let t = 0; t < 6; t += 1 / 24) { const p = q.st(t); for (const k of ['hx', 'hy', 'cd']) if (!Number.isFinite(p[k])) throw new Error('NaN ' + w.tokoh + t); } n++; } console.log('tokoh berakting', n, 'tanpa nilai rusak');
