@@ -45,6 +45,20 @@ Semua petarung, Kai, keluarganya, dan warga adalah model 3D: badan dan anggota t
 
 `polesan()` di `tubuh3d.js` menambah sentuhan akhir ke semua bahan: cahaya tepi (`TEPI`), bayangan kulit yang hangat, kilau satin pada kain, dan benang bordir yang berkilat saat tokoh berputar. Warna kain dipekatkan (`kaya`), dan `badan.w2` menjadi benang emas untuk warna hangat atau perak untuk warna dingin (`logam`). Pilih `w` yang gelap atau jenuh dan `w2` yang kontras supaya bordirnya terbaca; dua warna yang berdekatan membuat motifnya hilang.
 
+## Modul tokoh
+
+| Berkas | Isi |
+|---|---|
+| `gaya.js` | potongan baju tiap negeri (`GAYA_BAJU`), dipakai lewat `gaya` di tokoh; `GAYA_WILAYAH` untuk warga |
+| `hiasan.js` | lipatan celana, perlengkapan yang menggantung dan berayun, partikel momen |
+| `proporsi.js` | tinggi, bahu, pinggang, otot, dan ukuran kepala tiap tokoh (`PROPORSI`) |
+| `watak.js` | bentuk mata dan kebiasaan ekspresi tiap tokoh (`MATA`, `WATAK`) |
+| `nama.js` | nama tampil; `namaLengkap(id)` untuk perkenalan |
+| `asap.js` | asap, api, dan daun dari simulasi fluida |
+| `auraUnsur.js` | aura tiap kekuatan sebagai unsurnya sendiri |
+
+Aturan rupa yang sudah disepakati: potongan baju mengikuti pakaian laga anime, bukan rok lebar bermotif atau selempang kain; proporsi berbeda-beda tetapi tidak ada yang gemuk; tangan ramping; partikel hanya pada momen tertentu, selebihnya aura.
+
 ## Mesin
 
 `engine/tubuh3d.js` (three.js di `engine/lib`): `Tubuh3D` mewarisi `Petarung`, jadi rangka, kain verlet, dan jurus sama. Senjata, sayap, dan tanduk dilukis 2D lalu ditebalkan menjadi relief dua sisi (`Relief`; ukuran per senjata di `UKUR`). Senjata baru cukup ditambahkan ke `senjata2d.js`, lalu beri kotak dan ketebalannya di `UKUR`. Benda kerja warga (gerobak, gitar, tungku) masih gambar datar; beri `pegang:1` pada pekerjaan yang bendanya harus ikut tangan saat badan berputar.

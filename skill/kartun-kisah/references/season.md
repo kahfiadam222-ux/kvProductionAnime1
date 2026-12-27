@@ -6,27 +6,29 @@ Tiap petarung punya empat bentuk. Datanya di `engine/bentuk.js` (`WUJUD`), bagia
 |---|---|---|
 | 0 normal | keseharian, awal cerita | tidak ada |
 | 1 pertama | mulai serius | cincin iris menyala, jahitan baju berpijar, urat di senjata. Tanpa sayap. Sengaja ditahan supaya masih ada ruang naik |
-| 2 kedua | terdesak | kostum baru, pelindung bahu, pupil khas unsur, senjata berevolusi, tanduk atau mahkota kecil |
-| 3 ketiga | puncak satu alur cerita | sayap atau padanannya, sklera gelap, jubah baru, senjata akhir |
+| 2 kedua | terdesak | kostum dan senjata baru (`rupa`), pupil khas unsur, tanduk atau mahkota kecil |
+| 3 ketiga | puncak satu alur cerita | busana agung dengan konsep sendiri, roh hewan atau raga yang melebur dengan unsur, aura unsur yang penuh, senjata akhir |
 
 | Tokoh | Pertama | Kedua | Ketiga |
 |---|---|---|---|
-| bara | Bara Terjaga | Lidah Api | Sayap Bara |
+| bara | Bara Terjaga | Lidah Api | Raga Api |
 | tirta | Arus Pasang | Palung | Naga Palung |
-| guntur | Kilat Pertama | Badai Terikat | Surai Halilintar |
-| bayu | Angin Naik | Pusaran | Sayap Topan |
+| guntur | Kilat Pertama | Badai Terikat | Harimau Halilintar |
+| bayu | Angin Naik | Pusaran | Serigala Topan |
 | wira | Batu Bangun | Zirah Basal | Tangan Gunung |
-| salju | Es Tipis | Kristal Enam | Sayap Gletser |
+| salju | Es Tipis | Kristal Enam | Raga Es |
 | surya | Cahaya Siang | Zenit | Lingkar Matahari |
 | malam | Bayang Panjang | Gerhana | Jubah Seribu Tangan |
 | rimba | Ranting | Tajuk | Rimba Tua |
-| kawah | Celah Panas | Obsidian | Punggung Gunung Api |
-| mira | Retak Halus | Seribu Faset | Sayap Pecahan |
-| upas | Bisa | Kabut Hijau | Ngengat Malam |
+| kawah | Celah Panas | Iblis Obsidian | Ratu Gunung Api |
+| mira | Retak Halus | Seribu Faset | Kucing Seribu Kaca |
+| upas | Bisa | Sisik Racun | Ular Semesta |
 | baja | Urat Baja | Tekanan | Empat Lengan |
 | liuk | Pita | Lilitan | Sayap Pita |
 | dalang | Lima Benang | Panggung | Gunungan |
 | gema | Dua Suara | Banyak Wajah | Seribu Senjata |
+
+Busana, roh, dan aura tiap tokoh dijelaskan di `references/evolusi.md`. Hanya sebagian yang bersayap; yang lain memanggil roh atau berbaur dengan unsurnya, supaya tidak ada dua evolusi yang terasa sama.
 
 ## Memakai
 

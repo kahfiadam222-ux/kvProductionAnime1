@@ -1,6 +1,6 @@
 ---
 name: kartun-kisah
-description: Membuat video pendek vertikal 9:16 (Reels, TikTok, Shorts) kartun berbahasa Indonesia dengan suara narasi, subtitle, musik, dan efek suara. Dua gaya - kartun kisah (tokoh 2D di set 3D hangat, untuk sejarah, kisah nyata, fakta unik) dan sinema pertarungan ala anime (16 petarung stick tabung 3D bersenjata yang bisa dilihat dari segala arah; api, air, petir, angin, tanah, es, cahaya, kegelapan, alam, magma, cermin, racun, kekuatan, lentur, manipulasi, meniru; unsur simulasi fluida), lengkap dengan empat bentuk transformasi per tokoh, evolusi senjata, dan dunia 17 wilayah berpenduduk beserta serial Kai dari Dlaga. Gunakan setiap kali pengguna minta "video seperti ini" dengan link Instagram atau TikTok, "bikin episode baru", video storytelling kartun, video anime, duel, jurus, elemen, senjata, transformasi, season, peta dunia, lanjutan serial Kai, atau aset karakter, latar, dan efek unsur dari gaya ini, walaupun nama skill tidak disebut. Bukan untuk memotong atau mengedit rekaman video yang sudah ada.
+description: Membuat video pendek vertikal 9:16 (Reels, TikTok, Shorts) kartun berbahasa Indonesia dengan suara narasi, subtitle, musik, dan efek suara. Dua gaya - kartun kisah (tokoh 2D di set 3D hangat, untuk sejarah, kisah nyata, fakta unik) dan sinema pertarungan ala anime (16 petarung stick tabung 3D bersenjata yang bisa dilihat dari segala arah; api, air, petir, angin, tanah, es, cahaya, kegelapan, alam, magma, cermin, racun, kekuatan, lentur, manipulasi, meniru; unsur simulasi fluida), lengkap dengan empat bentuk transformasi per tokoh, evolusi senjata, dan dunia 17 wilayah berpenduduk beserta serial Kai dari Dlaga. Gunakan setiap kali pengguna minta "video seperti ini" dengan link Instagram atau TikTok, "bikin episode baru", video storytelling kartun, video anime, duel, jurus, elemen, senjata, transformasi, season, peta dunia, jelajah dunia 3D, lanjutan serial Kai, atau aset karakter, latar, dan efek unsur dari gaya ini, walaupun nama skill tidak disebut. Bukan untuk memotong atau mengedit rekaman video yang sudah ada.
 ---
 
 # Kartun Kisah
@@ -24,6 +24,8 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/dunia.md` 17 wilayah, warga yang bekerja, peta, suasana
 - `references/gerak.md` lari, lompat, pukulan, kata pedang, panjat, jatuh, dan tangan lima jari: 80 pose dan rangkaian siap pakai, dan akting lincah tokoh cerita (`laku`, `pindah`, `barang`)
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
+- `references/evolusi.md` busana evolusi 3, roh, dan aura: konsep tiap tokoh dan cara mengubahnya
+- `references/jelajah.md` penjelajah dunia 3D 17 wilayah (drone, jalan kaki, empat waktu, interior) untuk mencari sudut kamera dan mengambil gambar latar HD
 - `references/gaya-bertarung.md` jurus per tokoh untuk duel berjurus (`lakon`), laga lincah Kai, kamera `bidik`, gerak halus 24 fps (`kaburGerak`, `lebur`), latar menyala saat puncak (`sorot`), dan bunyi laga otomatis
 - `references/serial.md` cerita Kai: fakta yang sudah tetap, urutan pengenalan, contoh episode
 
@@ -66,6 +68,7 @@ Yang ditiru adalah **gaya dan teknik**: jenis garis, cahaya, ritme, struktur. Ya
 - PNG transparan 16 petarung dan senjatanya: `node scripts/render.mjs --petarung folder`
 - PNG empat bentuk transformasi: `node scripts/render.mjs --bentuk folder`
 - Panorama wilayah dan peta: `node scripts/dunia.mjs --foto folder`
+- Gambar latar HD dari penjelajah dunia, sudut dan waktu bebas: `node scripts/jelajah.mjs folder dlaga:senja:1`
 - Efek unsur untuk CapCut dan editor lain, tanpa tokoh dan latar: `python3 scripts/efek.py folder api_air petir ...` (tanpa nama = semua). Bawaannya latar hitam untuk mode campur Layar/Screen; tambah `--hijau` untuk yang gelap atau padat (gelap, tanah, alam, cermin, racun), yang hilang kalau memakai Layar.
 - Latar kosong: buat adegan tanpa `tokoh`, lalu `--still 0,5 --out folder` untuk gambar atau `--out klip.mp4` untuk klip bergerak.
 - Efek suara dan musik: fungsi di `scripts/bunyi.py`.
