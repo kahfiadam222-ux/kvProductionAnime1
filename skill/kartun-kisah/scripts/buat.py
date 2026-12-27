@@ -60,6 +60,8 @@ for i, sh in enumerate(ep["adegan"]):
     for s in sh.get("sfx", []): sfx.append((T(s["t"]) if isinstance(s["t"], str) else s["t"] + t0, s["n"], s.get("g", 1)))
 ts = [s["t0"] for s in ep["adegan"]]
 if ts != sorted(ts): raise SystemExit("Adegan tidak urut waktu")
+for i, sh in enumerate(ep["adegan"]):   # bidikan drone direkam sampai lewat ekor pudarnya
+    if "drone" in sh: sh["drone"]["dur"] = round((ep["adegan"][i + 1]["t0"] + .1 + ep.get("lebur", .34) if i + 1 < len(ep["adegan"]) else ep["durasi"]) - sh["t0"] + 2 / 24, 3); sh.setdefault("kamera", [{"t": 0, "x": 0, "y": 1.5, "lebar": 4}])
 hentak = []
 if SN: oto, hentak = sinema.bunyi(ep); sfx += oto
 ep["subtitle"] = sub; J = O / f"{nm}_siap.json"; J.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
@@ -70,19 +72,23 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", bunyi.akhi
 print(f"durasi {ep['durasi']}s | naskah cocok {w['mirip']:.0%} | " + "  ".join(f"{b['id']}@{b['t0']:.2f}" for b in w["baris"]))
 
 # 4. gambar
+# bidikan drone: tokoh 3D di dunia jelajah, direkam per bingkai (lihat references/drone.md), lalu jadi latar film adegannya
+kecil = a.cek or a.draft; tcek = [round(ep["durasi"] * (i + .5) / n, 2) for n in [int(ep.get("jumlahCek", 12))] for i in range(n)]
+if any("drone" in q for q in ep["adegan"]):
+    subprocess.run(["node", str(Path(__file__).parent / "drone.mjs"), str(J), "--ukuran", "540x960" if kecil else "1080x1920", "--pekerja", str(a.workers or 3), *(["--detik", ",".join(map(str, tcek))] if a.cek else [])], check=True); ep = json.loads(J.read_text())
 # 3. latar dunia dan film peta dipanggang sekali, lalu disimpan di tembolok (dunia sekitar 1-2 menit per tempat)
 if SN:
     TB = Path(os.environ.get("KARTUN_TEMBOLOK") or Path.home() / ".cache/kartun-kisah/dunia"); LT = [str(q.get("latar", "")) for q in ep["adegan"]]; DN = Path(__file__).parent / "dunia.mjs"
     kurang = sorted({m[1] for q in LT if (m := re.match(r"dunia:(\w+)", q)) and not (TB / m[1] / "sidik").exists()})
     if kurang: print("memanggang latar:", ", ".join(kurang), flush=True); subprocess.run(["node", str(DN), "--pelat", ",".join(kurang)], check=True)
-    for n, k in sorted({(m[1], int(m[2])) for q in LT if (m := re.match(r"film:(\w+)/(\d+)", q))}):
+    for n, k in sorted({(m[1], int(m[2])) for q in LT if (m := re.match(r"film:(\w+)/(\d+)", q)) and not m[1].startswith("dr_")}):
         h = [i for i in range(k) if not (TB / "film" / n / f"{i}.webp").exists()]
         if h: print(f"merender film peta {n}: {len(h)} frame", flush=True)
         while h:
             j = next((i for i in range(1, len(h)) if h[i] != h[0] + i), len(h)); subprocess.run(["node", str(DN), "--film", f"{n},{h[0]},{h[0] + j}", "--ukuran", "1080x1920"], check=True, stdout=subprocess.DEVNULL); h = h[j:]
 
 if a.cek:
-    n = int(ep.get("jumlahCek", 12)); t = [round(ep["durasi"] * (i + .5) / n, 2) for i in range(n)]; d = O / "cek"; subprocess.run(["rm", "-rf", str(d)]); e2 = O / "_c.json"; e2.write_text(J.read_text())
+    n = len(tcek); t = tcek; d = O / "cek"; subprocess.run(["rm", "-rf", str(d)]); e2 = O / "_c.json"; e2.write_text(J.read_text())
     subprocess.run(["node", RND, str(e2), "--still", ",".join(map(str, t)), "--out", str(d), "--draft"], check=True); e2.unlink()
     fs = sorted(d.glob("f_*.png"), key=lambda p: float(p.stem[2:])); fl = "".join(f"[{i}]scale=320:-1[a{i}];" for i in range(n)); lay = "|".join(f"{(i%6)*320}_{(i//6)*569}" for i in range(n))
     subprocess.run(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(f)] for f in fs], []), "-filter_complex", fl + "".join(f"[a{i}]" for i in range(n)) + f"xstack=inputs={n}:layout={lay}", str(O / "lembar_cek.png")], check=True); print("lembar cek ->", O / "lembar_cek.png")
