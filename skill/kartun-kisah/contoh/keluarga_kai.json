@@ -11,12 +11,12 @@
     "t": "#5a4030",
     "dahi": 14
    },
-   "gaya": "kaiDlaga",
+   "gaya": "kaiPengembara",
    "badan": {
     "jenis": "rompi",
-    "w": "#3f66a0",
-    "w2": "#5a3f2c",
-    "w3": "#2c4670"
+    "w": "#222d45",
+    "w2": "#b7a06c",
+    "w3": "#12151f"
    },
    "kacamata": "#1a1418",
    "proporsi": {
@@ -34,7 +34,13 @@
    "gayaPenuh": 1,
    "polos": 1,
    "jenisMata": "ceria",
-   "rinci": 1
+   "rinci": 1,
+   "jubah": {
+    "w": "#222d45",
+    "d": "#0f131d",
+    "n": 7,
+    "p": 108
+   }
   },
   "ayah": {
    "nama": "Ayah",
@@ -127,12 +133,12 @@
     "w": "#1c1a22",
     "t": "#4a4460"
    },
-   "gaya": "kyuiDlaga",
+   "gaya": "kyuiJubah",
    "badan": {
     "jenis": "mantel",
-    "w": "#84303a",
-    "w2": "#3a3030",
-    "w3": "#4a1218"
+    "w": "#652b31",
+    "w2": "#a5a3a8",
+    "w3": "#2f151a"
    },
    "besar": 1.05,
    "kacamata": "#16161e",
