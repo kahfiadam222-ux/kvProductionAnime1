@@ -12,11 +12,29 @@ Bentuk 3 setiap tokoh punya konsep busana sendiri, bukan versi bentuk 2 yang dit
 | Kepingan 3D yang ikut gerak kain | `engine/keping.js` |
 | Haori rune dan palu Max | `engine/haori.js`, `engine/palurune.js` |
 | Senjata bentuk 2 dan 3 | `engine/senjataEvo.js` (`rupa`) |
+| Roh | `engine/roh2.js`, `engine/agung.js`, `engine/rohair.js`; alat pahatnya di `engine/roh.js` |
+| Perlengkapan punggung (gudang senjata, lengan akar) | `engine/agung.js` |
 | Aura | `engine/auraUnsur.js` (`UNSUR`: ramuan tiap kekuatan) |
 
 ## Roh dan peleburan
 
-`hewan` di `WUJUD` memanggil roh yang berdiri di belakang tokoh: `harimau` (guntur), `serigala` (bayu), `kucing` (mira), `ular` (upas). `baur` membuat badan melebur dengan unsurnya: `api` (bara), `es` (salju), `bayang` (malam). Tirta memakai roh naga air (`rohair.js`) dan sayap naga air. Tokoh lain bertumpu pada busana dan senjatanya. Roh dipahat dari medan jarak (`roh.js`) dan bulunya terbuat dari unsurnya: harimau dari sambaran kilat, serigala dari helai angin, kucing dari pecahan kaca; ular meneteskan racun.
+`hewan` di `WUJUD` memanggil roh. Siluet tiap roh sengaja dibuat berjauhan; dua roh yang hanya beda warna atau jenis kucingnya terbaca sebagai roh yang sama.
+
+| Tokoh | `hewan` | Kelas | Wujud |
+|---|---|---|---|
+| guntur (Kenshin) | `naga` | `RohNaga` (`roh2.js`) | satu naga petir panjang, melingkar dari tanah sampai di atas kepala |
+| bayu (Naira) | `angin` | `RohAngin` (`roh2.js`) | satu roh angin kecil di bahu, ekornya pusaran angin |
+| mira (Emma) | `kaca` | `KawananKaca` (`roh2.js`) | lima kucing kristal bersegi yang berlari mengitarinya |
+| upas (Felix) | `ular` | `SarangUlar` (`agung.js`) | 16 ular kecil: enam berdiri di tanah, lima mengitari badan, lima dari balik bahu |
+
+`baur` membuat badan melebur dengan unsurnya: `api` (bara), `es` (salju), `bayang` (malam). Tirta memakai roh naga air (`rohair.js`) dan sayap naga air.
+
+`punggung3` memasang perlengkapan 3D besar dari `agung.js`:
+
+- `gudang` (gema, Rin): sembilan senjata tokoh lain melayang membentuk kipas di belakangnya, masing-masing memancarkan unsur pemilik aslinya. Daftarnya `KOLEKSI`; menambah satu senjata cukup satu baris. `nyala` membuat senjatanya maju dan pancarannya menguat.
+- `akar` (rimba, Arno): enam lengan kayu beruas berujung bilah daun, dipadu zirah gelap berurat cahaya.
+
+`melayang: 26` di `WUJUD.gema` mengangkat Rin 26 cm di bentuk 3; bayangan dan lingkar bunyi tetap di tanah. Di pose, `melayang` (0-1) mengatur naiknya.
 
 Di pose, `hewan` dan `baur` (0-1) mengatur kemunculannya, `nyala` (0-1) kekuatan auranya, `aura: 0` mematikannya.
 
@@ -53,7 +71,7 @@ Bahannya ada empat, dan ramuan baru cukup menyusunnya di `UNSUR`:
 Aturan yang membuatnya tetap terbaca:
 
 - Bagian yang lewat di depan badan menipis (`tipis`), dan benda di depan badan mengecil. Busana dan wajah harus tetap terlihat.
-- `nyala` mengatur jumlah dan kekuatan; bentuk 0 sampai 3 menambah ukurannya (`kb`). Wujud awal cukup sedikit.
+- `nyala` mengatur jumlah dan kekuatan; bentuk 2 dan 3 menambah ukurannya (`kb`). Aura hanya ada di evolusi 2 dan 3; wujud awal dan evolusi 1 cukup unsur sesaat waktu menyerang (`tampilan-laga.md`).
 - Aura memudar sebelum batas atas gambar tokoh (`at`). Kalau membuat aura lebih tinggi, jaga batas itu supaya tidak terpotong lurus.
 - Semua letak adalah fungsi waktu, jadi frame boleh dirender acak dan paralel.
 - Nomor ragam yang dikirim ke shader harus dibulatkan di dalam shader (`floor(q.y + .5)`).

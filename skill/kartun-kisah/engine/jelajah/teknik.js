@@ -1,14 +1,12 @@
 // Teknik grafis tambahan: color grading, flow map air, awan volumetrik, dan kawanan boids.
-import * as T from '../lib/three.module.js'; import { BISING } from '../dunia/bahan.js'; import { fb, acak, halus, TAU } from '../dunia/rupa.js'; import { U } from './bahan3.js';
+import * as T from '../lib/three.module.js'; import { BISING } from '../dunia/bahan.js'; import { fb, acak, halus, TAU } from '../dunia/rupa.js'; import { U } from './bahan3.js'; import { GLSL_GRADE, seragamGrade, NEGERI } from '../grading.js';
 const { sin, cos, hypot, floor, PI, max, min, sqrt } = Math;
 // ---------- COLOR GRADING ----------
 // Ditaruh di fungsi tone mapping three.js, jadi berlaku untuk semua bahan tanpa lintasan gambar tambahan.
-const TM = T.ShaderChunk.tonemapping_pars_fragment; if (!TM.includes('gradK')) T.ShaderChunk.tonemapping_pars_fragment = 'uniform vec3 gradA, gradB; uniform vec4 gradK;\n' + TM.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) { color = ACESFilmicToneMapping( color ); if ( gradK.w < .5 ) return color;
-  float l = dot( color, vec3( .2126, .7152, .0722 ) ); color = mix( vec3( l ), color, gradK.y ); vec3 g = sqrt( max( color, 0. ) ); g = mix( g, g * g * ( 3. - 2. * g ), gradK.x ); float t = dot( g, vec3( .333 ) );
-  g += gradA * ( 1. - smoothstep( 0., .55, t ) ) + gradB * smoothstep( .45, 1., t ); return clamp( g * g, 0., 1. ); }`);
-export const GRADE = { gradA: U.gradA, gradB: U.gradB, gradK: U.gradK };
-/** Bayangan condong ke warna dingin, bagian terang condong ke warna cahaya wilayah. */
-export const grading = (W, jam) => { const a = new T.Color(W.langit?.atas || '#4a80b0'), b = new T.Color(W.matahari?.warna || '#fff0d8'), pu = (c, k) => { const m = (c.r + c.g + c.b) / 3, s = max(.12, max(c.r, c.g, c.b)); return [(c.r - m) / s * k, (c.g - m) / s * k, (c.b - m) / s * k]; }, P = { pagi: [.026, .030, .22, 1.10], siang: [.020, .018, .28, 1.15], senja: [.040, .038, .20, 1.10], malam: [.030, .016, .16, 1.06] }[jam], sn = jam === 'senja' ? new T.Color('#4a4ab0') : a, tr = jam === 'senja' ? new T.Color('#ffb070') : jam === 'malam' ? new T.Color('#b8ccff') : b; U.gradA.value.set(...pu(sn, P[0])); U.gradB.value.set(...pu(tr, P[1])); U.gradK.value.set(P[2], P[3], 0, 1); };
+const TM = T.ShaderChunk.tonemapping_pars_fragment; if (!TM.includes('nilaiWarna')) T.ShaderChunk.tonemapping_pars_fragment = 'uniform vec4 gradK;\n' + GLSL_GRADE + '\n' + TM.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) { color = ACESFilmicToneMapping( color ); if ( gradK.w < .5 ) return color; vec3 g = nilaiWarna( pow( max( color, 0. ), vec3( 1. / 2.2 ) ) ); return pow( g, vec3( 2.2 ) ); }`);
+export const GRADE = { gradK: U.gradK, gBay: U.gBay, gTen: U.gTen, gTer: U.gTer, gK: U.gK, gH: U.gH };
+/** Naskah warna: waktu hari menjadi dasar, unsur wilayah memberi sepertiga rasanya. */
+export const grading = (id, jam) => { const q = seragamGrade(jam, NEGERI[id] || 'netral', .36); for (const k of ['gBay', 'gTen', 'gTer', 'gK']) U[k].value.set(...q[k]); U.gH.value = q.gH; U.gradK.value.set(0, 1, 0, 1); };
 // ---------- FLOW MAP ----------
 /** Peta arah arus (merah, hijau = arah dan laju; biru = buih) dari alur sungai, batu, dan tiang jembatan. */
 export const petaAlir = (D, batu) => { const nx = 384, nz = 768, X0 = -40 - 170, W = 420, Z0 = -345, H = 760, d = new Uint8Array(nx * nz * 4), { sx, jS, LB, kanal = [] } = D, hal = batu.filter((b) => jS(b.x, b.z) < 2.4).concat(D.JB.flatMap((q) => (q.l > 12 ? [-1, 1].map((s) => ({ x: q.x + cos(q.ry) * s * q.l * .17, z: q.z - sin(q.ry) * s * q.l * .17, s: .7 })) : [])));

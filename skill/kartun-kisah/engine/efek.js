@@ -1,8 +1,8 @@
 // Efek gerak untuk duel: jalur kilat, garis tebasan, jejak bilah, bayangan gerak, percikan. Satuan meter, y ke atas, waktu = waktu aksi adegan.
 // c = warna (menutup), g = cahaya (dijumlahkan). Semua acak berbenih waktu, jadi gambar untuk t yang sama selalu sama.
-import { belahMagma } from './magma.js';
+import { belahMagma } from './magma.js'; import { letus } from './gesek.js';
 import { jepit, halus, campur, acak } from './petarung.js';
-import { bilah, tempat, keadaan, nilai } from './jurus.js';
+import { BILAH, bilah, tempat, keadaan, nilai } from './jurus.js';
 import { pecahan, retakLantai, padat, kilau } from './benda.js';
 const { PI, sin, cos, max, min, abs, floor, hypot, atan2, sign } = Math, TAU = PI * 2;
 export const rnd = (i, j = 0) => { const v = sin(i * 127.1 + j * 311.7 + 17.3) * 43758.5453; return v - floor(v); };
@@ -95,6 +95,10 @@ export const EFEK = {
   sabitAngin(c, g, E, e, W) { const u = (E.t - e.t) / e.lama; if (u < 0 || u > 1.25) return; const k = u < 1 ? 1 : 1 - (u - 1) / .25, m = min(1, u * 5), a = atan2(e.y1 - e.y0, e.x1 - e.x0); for (let l = 0; l < 4; l++) { const v = max(0, u - l * .055), x = campur(e.x0, e.x1, v), y = campur(e.y0, e.y1, v), R = e.z * (.75 + .25 * m) * (1 - .07 * l), P = [...Array(29)].map((_, i) => { const b = a - 1.15 + 2.3 * i / 28, q = R * (1 + .018 * sin(i * .42 + E.t * 26 + l * 1.7)); return [x + cos(b) * q - cos(a) * R * .72, y + sin(b) * q - sin(a) * R * .72]; }), h = (s) => (q) => R * s * sin(PI * q) ** 1.4 + .0005, al = k * m * [1, .55, .32, .16][l]; if (!l) isi(c, ruas(P, h(.075)), W[1], .30 * k); isi(g, ruas(P, h(.085)), W[0], .55 * al); isi(g, ruas(P, h(.034)), W[1], .60 * al); isi(g, ruas(P.map((p) => [p[0] + cos(a) * R * .03, p[1] + sin(a) * R * .03]), h(.012)), W[3], .95 * al); } },
   /** Bunga api benturan: garis tipis terlempar lalu jatuh. */
   percik(c, g, E, e, W) { const u = E.t - e.t, n = e.n || 26; if (u < 0 || u > .8) return; const r = acak(e.benih || floor(e.t * 113)); for (let i = 0; i < n; i++) { const a = campur(e.sudut?.[0] ?? 0, e.sudut?.[1] ?? TAU, r()), v = (e.laju || 6) * (.25 + .9 * r() ** 1.5), L = .22 + .5 * r(), w = W[1 + floor(r() * 3)]; if (u > L) continue; const f = (s) => { const d = (1 - Math.exp(-3 * s)) / 3; return [e.x + cos(a) * v * d, max(.01, e.y + sin(a) * v * d - 3.4 * s * s)]; }, p = f(max(0, u - .03)), q = f(u), k = 1 - (u / L) ** 2; isi(g, ruas([p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], q], (s) => .0045 * (1 - u / L) * sin(PI * s) + .0008), w, k); isi(g, ruas([p, q], () => .0014), W[3], k); } },
+  /** Partikel gesekan khas penyerang di titik kena; bentuknya mengikuti unsur dan gaya bertarungnya. */
+  /** Kilau di ujung bilah sekejap sebelum menebas: memberi tahu mata dari mana serangan datang. */
+  kilau(c, g, E, e, W, o) { const u = (E.t - e.t) / e.lama; if (u < 0 || u > 1 || !o?.f || !BILAH[o.p.d.senjata]) return; const [, b] = bilah(o.p, o.f, E.t), k = Math.sin(Math.PI * u) ** .6, R = (.20 + .30 * (e.kuat || 1)) * k, r = R * .07; g.save(); g.translate(b[0], b[1]); g.rotate(.35 + u * .5); for (const [w, z, al] of [[W[1], 1.35, .55], ['#ffffff', 1, 1]]) { g.globalAlpha = al * k; g.fillStyle = w; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? r * z : R * z * (i % 4 ? .42 : 1); g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill(); } g.restore(); },
+  gesek(c, g, E, e) { letus(c, g, e.id, e.nb, E.t - e.t, e.x, e.y, e.arah, e.kuat, e.benih); },
   /** Titik benturan: kilatan pendek berbentuk bintang tak beraturan, dua-tiga frame saja. */
   bentur(c, g, E, e, W) { const u = E.t - e.t, L = .13; if (u < 0 || u > L) return; const k = 1 - u / L, R = (e.z || .34) * (.6 + .6 * u / L), n = 11, P = (m, b) => [...Array(n * 2)].map((_, i) => { const a = i / (n * 2) * TAU + e.t * 9, q = R * m * (i % 2 ? .16 : .45 + .75 * rnd(i + b, floor(e.t * 50))); return [e.x + cos(a) * q, e.y + sin(a) * q]; }); isi(g, P(1.2, 1), W[1], .55 * k); isi(g, P(.8, 5), W[2], .8 * k); isi(g, P(.5, 9), '#ffffff', k); },
 };

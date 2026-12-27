@@ -18,7 +18,7 @@ const RAUT = ['senang', 'tawa', 'garang', 'kantuk'], lukisRaut = (nm) => { const
   if (nm === 'tawa' || nm === 'garang') { c.beginPath(); c.moveTo(49, 78); c.quadraticCurveTo(64, 74, 79, 78); c.quadraticCurveTo(76, 101, 64, 101); c.quadraticCurveTo(52, 101, 49, 78); c.fill(); c.fillStyle = '#fff'; for (const x of [54, 71]) { c.beginPath(); c.moveTo(x - 3, 78); c.lineTo(x + 5, 78); c.lineTo(x + 1, 87); c.fill(); } } else L([50, 78], [57, 88, 64, 78], [71, 88, 78, 78]);
   const t = new T.CanvasTexture(q); t.colorSpace = T.SRGBColorSpace; return t; };
 export class RohKaca {
-  constructor(d) { this.nb = d.bentuk || 0; this.N = [3, 4, 5, 6][this.nb]; const G = this.grup = new T.Group(), kc = this.kc = bahanKaca(), rt = RAUT.map(lukisRaut);
+  constructor(d) { this.nb = d.bentuk || 0; this.N = [3, 4, 5, 0][this.nb]; this.nb0 = 1; const G = this.grup = new T.Group(), kc = this.kc = bahanKaca(), rt = RAUT.map(lukisRaut);
     const kp = new T.SphereGeometry(7.2, 34, 24), Q = kp.attributes.position; for (let i = 0; i < Q.count; i++) { const x = Q.getX(i), y = Q.getY(i), z = Q.getZ(i); Q.setXYZ(i, x * .86, y * (y < 0 ? .84 : .90), z * (1.06 + .10 * Math.exp(-(((y + 2) / 3) ** 2)))); } kp.computeVertexNormals();
     const tl = new T.LatheGeometry([...Array(13)].map((_, i) => new T.Vector2(max(.02, 3.6 * (1 - i / 12) ** .8), 8.6 * i / 12)), 20);
     this.r = [...Array(this.N)].map((_, i) => { const K = new T.Group(); K.add(new T.Mesh(kp, kc)); for (const s of [1, -1]) { const e = new T.Mesh(tl, kc); e.position.set(-.4, 4.4, s * 4.3); e.rotation.x = s * .34; e.scale.x = .55; K.add(e); }
@@ -26,7 +26,7 @@ export class RohKaca {
   /** Antarmuka sama dengan RohAir: tg telapak, H pinggul, kp kepala, mo momen. hd = sudut hadap, supaya wajahnya selalu terlihat penonton. */
   atur(t, tg, H, kp, mo, roh, kpl, hd = PI / 2) { this.kc.uniforms.t.value = t; const y0 = H.y - 82, jl = (i, s) => { const f = i / this.N * TAU, w = .62 + .10 * (i % 2), a = f + s * w * (i % 3 === 1 ? -1 : 1), R = 47 + 9 * sin(i * 2.4) + 9 * mo; const y = y0 + 34 + ((i * 61) % 118) + 6 * sin(s * 2.1 + i * 1.9) + 5 * sin(s * .9 + i); return V(H.x + cos(a) * R, max(12, y), sin(a) * R * .95); };
     const S = this.kp; S.mulai();
-    this.r.forEach(({ K, mk, ma, ek }, i) => { ek.mesh.visible = false; const p = jl(i, t), z = (.92 + .16 * sin(i * 3.1)) * (1 + .16 * mo) * (1 + .05 * sin(t * 5 + i)); K.position.copy(p); K.scale.set(z, z * (1 + .06 * sin(t * 5 + i + 1)), z); const v = jl(i, t + .06).sub(p); K.rotation.set(0, 0, 0); K.rotation.order = 'YXZ'; K.rotation.y = hd - PI / 2 + max(-.45, min(.45, v.x * .1)); K.rotation.x = .16 * sin(t * 2.6 + i * 2) ; K.rotation.z = .08 * sin(t * 2 + i);
+    this.r.forEach(({ K, mk, ma, ek }, i) => { ek.mesh.visible = false; const p = jl(i, t), z = max(.001, this.nb0) * (.92 + .16 * sin(i * 3.1)) * (1 + .16 * mo) * (1 + .05 * sin(t * 5 + i)); K.position.copy(p); K.scale.set(z, z * (1 + .06 * sin(t * 5 + i + 1)), z); const v = jl(i, t + .06).sub(p); K.rotation.set(0, 0, 0); K.rotation.order = 'YXZ'; K.rotation.y = hd - PI / 2 + max(-.45, min(.45, v.x * .1)); K.rotation.x = .16 * sin(t * 2.6 + i * 2) ; K.rotation.z = .08 * sin(t * 2 + i);
       for (let j = 0; j < 26; j++) { const v = (j + (t * 9) % 1) / 26, q = jl(i, t - v * (.60 + .2 * mo)); q.y += 12 * v * v; q.x += 4 * (ac(j + i * 9) - .5) * v * 3; q.z += 4 * (ac(j + i * 5) - .5) * v * 3; S.tambah(q, z * (9 + 15 * v), .08 + .9 * v, (j + i) % 6, .15 * (1 - v) * hal(0, .1, v + .04), (ac(j + 3 * i) - .5) * 1.4, this.kw[0], this.kw[1], .05); } });
     S.selesai(hd); }
 }
