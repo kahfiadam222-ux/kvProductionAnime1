@@ -26,6 +26,7 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
 - `references/evolusi.md` busana evolusi 3, roh, dan aura: konsep tiap tokoh dan cara mengubahnya
 - `references/jelajah.md` penjelajah dunia 3D 17 wilayah (drone, jalan kaki, empat waktu, interior) untuk mencari sudut kamera dan mengambil gambar latar HD
+- `references/drone.md` adegan drone: tokoh 3D di dunia jelajah, kamera terbang, genggaman tangan, siluet, irigasi
 - `references/gaya-bertarung.md` jurus per tokoh untuk duel berjurus (`lakon`), laga lincah Kai, kamera `bidik`, gerak halus 24 fps (`kaburGerak`, `lebur`), latar menyala saat puncak (`sorot`), dan bunyi laga otomatis
 - `references/serial.md` cerita Kai: fakta yang sudah tetap, urutan pengenalan, contoh episode
 

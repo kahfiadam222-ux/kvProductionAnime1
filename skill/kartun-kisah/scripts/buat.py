@@ -75,6 +75,7 @@ print(f"durasi {ep['durasi']}s | naskah cocok {w['mirip']:.0%} | " + "  ".join(f
 # bidikan drone: tokoh 3D di dunia jelajah, direkam per bingkai (lihat references/drone.md), lalu jadi latar film adegannya
 kecil = a.cek or a.draft; tcek = [round(ep["durasi"] * (i + .5) / n, 2) for n in [int(ep.get("jumlahCek", 12))] for i in range(n)]
 if any("drone" in q for q in ep["adegan"]):
+    for q in ep["adegan"][1:]: tcek = [round(q["t0"] + ep.get("lebur", 0) + .06, 2) if q["t0"] - .05 <= t < q["t0"] + ep.get("lebur", 0) + .05 else t for t in tcek]   # saat pudar silang butuh ekor adegan lama yang tidak digambar di mode cek
     subprocess.run(["node", str(Path(__file__).parent / "drone.mjs"), str(J), "--ukuran", "540x960" if kecil else "1080x1920", "--pekerja", str(a.workers or 3), *(["--detik", ",".join(map(str, tcek))] if a.cek else [])], check=True); ep = json.loads(J.read_text())
 # 3. latar dunia dan film peta dipanggang sekali, lalu disimpan di tembolok (dunia sekitar 1-2 menit per tempat)
 if SN:
