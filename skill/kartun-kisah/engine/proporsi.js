@@ -28,5 +28,5 @@ export const PROPORSI = {
 const warga = (n) => ({ kp: .90, l: [1, .93, 1.06, .97][n % 4], d: [1, .94, 1.07, .98][n % 4], pg: [0, -.03, .06, -.02][n % 4], lg: [1, .92, 1.06, .96][n % 4], kk: [1, .94, 1.05, .98][n % 4] });
 const UMUM = { kp: .90 };
 // wanita dewasa: ph paha berisi yang mengecil ke lutut, bd dada; ukuran manusia pada umumnya, tidak dilebihkan
-const WANITA = { ph: .24, bd: 1.32 }, WARGI = { ph: .12, bd: 1.1 };
-export const proporsi = (id, d) => ({ ...B, ...(d?.cewek && !(d.besar < .9) ? (/^w\d/.test(id) ? WARGI : WANITA) : {}), ...(d?.proporsi || PROPORSI[id] || (/^w\d/.test(id) ? warga(+id.slice(1) || 0) : UMUM)) });
+const WANITA = { ph: .24, bd: 1.32 }, WARGI = { ph: .27, bd: 1.36, fg: 1.05 }, PRIA = { ph: .18 };
+export const proporsi = (id, d) => ({ ...B, ...(d?.cewek && !(d.besar < .9) ? (/^w\d/.test(id) ? WARGI : WANITA) : {}), ...(d?.proporsi || PROPORSI[id] || (/^w\d/.test(id) ? { ...(d?.cewek || d?.besar < .9 ? {} : PRIA), ...warga(+id.slice(1) || 0) } : UMUM)) });

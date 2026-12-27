@@ -1,0 +1,156 @@
+{
+ "tokoh": {
+  "kai": {
+   "nama": "Kai",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "acak",
+    "w": "#2a1f1a",
+    "t": "#5a4030",
+    "dahi": 14
+   },
+   "gaya": "kaiDlaga",
+   "badan": {
+    "jenis": "rompi",
+    "w": "#3f66a0",
+    "w2": "#5a3f2c",
+    "w3": "#2c4670"
+   },
+   "kacamata": "#1a1418",
+   "proporsi": {
+    "t": 0.97,
+    "kp": 0.92,
+    "l": 0.99,
+    "d": 0.97,
+    "lg": 0.95,
+    "kk": 1,
+    "pg": -0.07,
+    "dd": 0.03,
+    "ot": 0.8,
+    "ph": 0.2
+   },
+   "gayaPenuh": 1,
+   "polos": 1,
+   "jenisMata": "ceria",
+   "rinci": 1
+  },
+  "ayah": {
+   "nama": "Ayah",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "cepak",
+    "w": "#6e6862",
+    "t": "#c4bdb6",
+    "dahi": 16
+   },
+   "jenggot": "#7a736c",
+   "gaya": "ayahDlaga",
+   "badan": {
+    "jenis": "mantel",
+    "w": "#4a5a34",
+    "w2": "#6b4a30",
+    "w3": "#2a321e"
+   },
+   "besar": 1.12,
+   "tua": 1,
+   "ramah": 1,
+   "proporsi": {
+    "t": 1,
+    "kp": 0.86,
+    "l": 1.17,
+    "d": 1.14,
+    "lg": 1.18,
+    "kk": 1.08,
+    "pg": 0.06,
+    "dd": 0.06,
+    "ot": 0.9,
+    "ph": 0.25,
+    "tg": 1.1
+   },
+   "gayaPenuh": 1,
+   "polos": 1,
+   "jenisMata": "berani",
+   "rinci": 1,
+   "jenggotTipis": 1
+  },
+  "ibu": {
+   "nama": "Ibu",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "sanggulRendah",
+    "w": "#2c2220",
+    "t": "#6a5248",
+    "dahi": 6
+   },
+   "gaya": "ibuDlaga",
+   "badan": {
+    "jenis": "mantel",
+    "w": "#a84f60",
+    "w2": "#7a4a5c",
+    "w3": "#6a2a3a"
+   },
+   "cewek": 1,
+   "besar": 1.03,
+   "proporsi": {
+    "t": 0.95,
+    "kp": 0.9,
+    "l": 0.92,
+    "d": 0.96,
+    "lg": 0.86,
+    "kk": 1,
+    "pg": -0.1,
+    "dd": 0.02,
+    "ot": 0.6,
+    "ph": 0.28,
+    "bd": 1.3,
+    "fg": 1.2
+   },
+   "gayaPenuh": 1,
+   "polos": 1,
+   "jenisMata": "lembut",
+   "rinci": 1
+  },
+  "kakak": {
+   "nama": "Kyui",
+   "unsur": "angin",
+   "senjata": null,
+   "mata": "#4a3626",
+   "rambut": {
+    "gaya": "samping",
+    "w": "#1c1a22",
+    "t": "#4a4460"
+   },
+   "gaya": "kyuiDlaga",
+   "badan": {
+    "jenis": "mantel",
+    "w": "#84303a",
+    "w2": "#3a3030",
+    "w3": "#4a1218"
+   },
+   "besar": 1.05,
+   "kacamata": "#16161e",
+   "proporsi": {
+    "t": 1.05,
+    "kp": 0.86,
+    "l": 0.95,
+    "d": 0.9,
+    "lg": 0.86,
+    "kk": 0.94,
+    "pg": -0.06,
+    "dd": 0.02,
+    "ot": 0.6,
+    "ph": 0.25
+   },
+   "gayaPenuh": 1,
+   "polos": 1,
+   "jenisMata": "lembut",
+   "rinci": 1
+  }
+ }
+}

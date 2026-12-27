@@ -4,6 +4,7 @@
 import * as T from './lib/three.module.js';
 import { nada } from './petarung.js';
 import { haori } from './haori.js';
+import { keluarga } from './keluarga.js';
 import { buat as buatPuncak } from './puncak.js';
 import { bahan, kanvas, tekstur } from './tubuh3d.js';
 const { sin, cos, PI, max, min, abs } = Math, TAU = PI * 2, h = (w, k) => '#' + new T.Color(nada(w, k)).getHexString();
@@ -390,4 +391,5 @@ Object.assign(GAYA_BAJU, {
 });
 /** Gaya evolusi 3 -> gaya asalnya (dipakai hiasan pinggang). */
 GAYA_BAJU.haoriRune = haori({ bahan: (...a) => bahan(...a), h, blok, garis, bidang, bulat, M, kerahTinggi, lentur });
+Object.assign(GAYA_BAJU, keluarga({ bahan: (...a) => bahan(...a), h, blok, garis, bidang, bulat, M, lipatK, pipa, lingkar, kotak }));
 export const ASAL_PUNCAK = buatPuncak(GAYA_BAJU, { bahan: (...a) => bahan(...a), h, cp, blok, garis, bidang, bulat, M, kerahTinggi, lentur, gradasi, lipatK, permata });
