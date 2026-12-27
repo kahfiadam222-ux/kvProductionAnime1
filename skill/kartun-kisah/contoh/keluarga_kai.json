@@ -84,9 +84,10 @@
    "mata": "#4a3626",
    "rambut": {
     "gaya": "sanggulRendah",
-    "w": "#2c2220",
+    "w": "#2d2321",
     "t": "#6a5248",
-    "dahi": 6
+    "dahi": 6,
+    "uban": 0.42
    },
    "gaya": "ibuDlaga",
    "badan": {
