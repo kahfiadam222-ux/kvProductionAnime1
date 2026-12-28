@@ -49,9 +49,9 @@ export function createAnimeWolfRig({ warna = 'ungu', garis = true, tebal = 1 } =
 
   // ---- badan ----
   const warnaBadan = (x, y, z) => (y < .93 && z > -.34) || (z > .34 && y < 1.2 && abs(x) < .17) ? W.tengah : y > 1.14 && abs(x) < .09 ? W.gelap : W.dasar;
-  pasang(spine, cat(badan([[-.66, 1.00, .86, .04], [-.58, 1.11, .77, .15], [-.46, 1.18, .72, .19], [-.32, 1.16, .77, .17], [-.18, 1.12, .81, .152], [-.02, 1.13, .76, .175], [.14, 1.19, .66, .225], [.28, 1.27, .60, .26], [.42, 1.23, .66, .24], [.54, 1.14, .80, .16], [.61, 1.04, .92, .05]], 24), warnaBadan), bulu);
-  pasang(surai, cat(badan([[-.02, 1.20, 1.00, .07], [.14, 1.35, .95, .19], [.30, 1.45, .90, .245], [.44, 1.47, .92, .23], [.56, 1.45, 1.05, .15], [.62, 1.36, 1.15, .07]], 20), (x, y, z) => z > .42 && y < 1.2 ? W.muda : y > 1.36 && abs(x) < .08 ? W.gelap : W.dasar), bulu);
-  pasang(leher, cat(urat([[0, 1.04, .28], [0, 1.20, .42], [0, 1.33, .52], [0, 1.40, .57]], [[.19, .2], [.165, .18], [.14, .15], [.11, .12]], 18, 14), (x, y, z) => z > .46 && y < 1.3 ? W.muda : W.dasar), bulu);
+  pasang(spine, cat(badan([[-.69, 1.01, .84, .06], [-.60, 1.15, .73, .20], [-.46, 1.23, .66, .255], [-.32, 1.21, .68, .24], [-.18, 1.18, .69, .23], [-.02, 1.18, .64, .25], [.14, 1.24, .57, .30], [.28, 1.32, .53, .335], [.42, 1.29, .59, .31], [.55, 1.19, .75, .22], [.64, 1.06, .91, .07]], 24), warnaBadan), bulu);
+  pasang(surai, cat(badan([[-.05, 1.22, .98, .10], [.12, 1.40, .90, .25], [.30, 1.51, .83, .315], [.45, 1.53, .86, .29], [.57, 1.50, 1.02, .19], [.63, 1.38, 1.14, .09]], 20), (x, y, z) => z > .42 && y < 1.2 ? W.muda : y > 1.36 && abs(x) < .08 ? W.gelap : W.dasar), bulu);
+  pasang(leher, cat(urat([[0, 1.04, .28], [0, 1.20, .42], [0, 1.33, .52], [0, 1.40, .57]], [[.25, .25], [.22, .23], [.18, .19], [.135, .145]], 18, 14), (x, y, z) => z > .46 && y < 1.3 ? W.muda : W.dasar), bulu);
 
   // ---- kepala berbidang ----
   const warnaKepala = (x, y, z) => y < 1.30 || (y < 1.345 && abs(x) > .055 && z > .55) ? W.muda : y > 1.45 && abs(x) < .035 ? W.gelap : W.dasar;
@@ -84,31 +84,31 @@ export function createAnimeWolfRig({ warna = 'ungu', garis = true, tebal = 1 } =
   for (const [y, z, p] of [[1.57, .55, .17], [1.55, .47, .2]]) helai(kepala, [0, y, z], [0, y + .03, z - p], .06, [0, 1, .2], W.dasar, W.gelap);
 
   // ---- surai: (c) punggung, sisi leher, (b) oto dada ----
-  for (let i = 0; i < 7; i++) { const t = i / 6, y = lerp(1.49, 1.24, t), z = lerp(.40, -.04, t), lebar = lerp(.11, .17, sin(t * PI)), pj = lerp(.24, .16, t);
+  for (let i = 0; i < 7; i++) { const t = i / 6, y = lerp(1.49, 1.24, t), z = lerp(.40, -.04, t), lebar = lerp(.14, .22, sin(t * PI)), pj = lerp(.24, .16, t);
     for (const k of [-1, 0, 1]) helai(i < 3 ? surai : dada, [k * lebar, y - abs(k) * .09, z + .05 + abs(k) * .03], [k * lebar * 1.3, y - abs(k) * .11 + (k ? .0 : .075) * (1 - t * .6), z - pj + abs(k) * .02], .06 - abs(k) * .004, [k || 1, .6, 0], k ? W.dasar : W.gelap, W.dasar); }
-  for (const s of [-1, 1]) for (const [y, z, n, pj, c] of [[1.33, .42, 3, .2, W.dasar], [1.21, .46, 4, .22, W.dasar], [1.08, .49, 4, .2, W.tengah]]) for (let i = 0; i < n; i++) { const q = i / (n - 1), x = lerp(.13, .2, q), zz = z - q * .26, yy = y - q * .03; helai(surai, [s * x, yy + .04, zz + .03], [s * (x + .07), yy - .06 - (1 - q) * .05, zz - pj * (.35 + .65 * q)], .06, [s, .25, .35 * (1 - q)], c, q < .5 ? W.tengah : c); }
-  for (const [y, z, lebar, n, pj, c] of [[1.24, .565, .09, 3, .19, W.muda], [1.15, .60, .15, 5, .2, W.muda], [1.04, .60, .175, 5, .22, W.muda], [.93, .565, .15, 4, .21, W.tengah], [.83, .50, .09, 3, .22, W.tengah]]) for (let i = 0; i < n; i++) { const k = i / (n - 1) * 2 - 1; helai(dada, [k * lebar, y + .02, z - k * k * .07], [k * lebar * 1.22, y - pj * (1 - abs(k) * .28), z + .045 - k * k * .09], .058, [k * .8, 0, 1], c, W.tengah); }
+  for (const s of [-1, 1]) for (const [y, z, n, pj, c] of [[1.33, .42, 3, .2, W.dasar], [1.21, .46, 4, .22, W.dasar], [1.08, .49, 4, .2, W.tengah]]) for (let i = 0; i < n; i++) { const q = i / (n - 1), x = lerp(.17, .27, q), zz = z - q * .26, yy = y - q * .03; helai(surai, [s * x, yy + .04, zz + .03], [s * (x + .07), yy - .06 - (1 - q) * .05, zz - pj * (.35 + .65 * q)], .06, [s, .25, .35 * (1 - q)], c, q < .5 ? W.tengah : c); }
+  for (const [y, z, lebar, n, pj, c] of [[1.24, .60, .12, 3, .19, W.muda], [1.15, .645, .20, 5, .2, W.muda], [1.04, .65, .235, 6, .22, W.muda], [.92, .615, .205, 5, .22, W.tengah], [.81, .55, .13, 4, .23, W.tengah]]) for (let i = 0; i < n; i++) { const k = i / (n - 1) * 2 - 1; helai(dada, [k * lebar, y + .02, z - k * k * .07], [k * lebar * 1.22, y - pj * (1 - abs(k) * .28), z + .045 - k * k * .09], .058, [k * .8, 0, 1], c, W.tengah); }
   // jumbai perut dan paha
-  for (const s of [-1, 1]) { for (const [y, z] of [[.68, .24], [.70, .12]]) helai(dada, [s * .14, y + .06, z + .03], [s * .15, y - .075, z - .07], .045, [s, 0, .3], W.tengah);
-    for (const [y, z] of [[.92, -.66], [.82, -.64], [1.02, -.68]]) helai(pelvis, [s * .13, y + .06, z + .08], [s * .13, y - .09, z - .06], .045, [s, 0, -.6], W.dasar); }
+  for (const s of [-1, 1]) { for (const [y, z] of [[.68, .24], [.70, .12]]) helai(dada, [s * .19, y + .02, z + .03], [s * .20, y - .12, z - .07], .045, [s, 0, .3], W.tengah);
+    for (const [y, z] of [[.92, -.66], [.82, -.64], [1.02, -.68]]) helai(pelvis, [s * .19, y + .06, z + .06], [s * .19, y - .09, z - .08], .045, [s, 0, -.6], W.dasar); }
 
   // kepala diperbesar sedikit terhadap pangkal tengkorak
   kepala.scale.setScalar(1.11);
 
   // ---- kaki ----
-  const tapak = (j, x, z) => { pasang(j, cat(urat([[x, .095, z - .06], [x, .062, z + .02], [x, .044, z + .075]], [[.064, .064], [.08, .058], [.072, .042]], 12, 8, .85), () => W.tengah), bulu, .007);
-    for (const [dx, dz] of [[-.045, .075], [-.016, .098], [.016, .098], [.045, .075]]) { pasang(j, cat(urat([[x + dx * .7, .05, z + dz - .04], [x + dx, .034, z + dz], [x + dx, .024, z + dz + .025]], [[.022], [.022], [.015]], 8, 6), () => W.tengah), bulu, .005); pasang(j, urat([[x + dx, .03, z + dz + .02], [x + dx, .016, z + dz + .047], [x + dx, .002, z + dz + .056]], [[.009], [.007], [.001]], 6, 5), mHitam, 0); } };
+  const tapak = (j, x, z) => { const L = 1.3; pasang(j, cat(urat([[x, .095, z - .06], [x, .062, z + .02], [x, .044, z + .075]], [[.064 * L, .064], [.08 * L, .062], [.072 * L, .044]], 12, 8, .85), () => W.tengah), bulu, .007);
+    for (const [dx, dz] of [[-.058, .078], [-.021, .104], [.021, .104], [.058, .078]]) { pasang(j, cat(urat([[x + dx * .7, .05, z + dz - .04], [x + dx, .034, z + dz], [x + dx, .024, z + dz + .025]], [[.028], [.029], [.019]], 8, 6), () => W.tengah), bulu, .005); pasang(j, urat([[x + dx, .03, z + dz + .02], [x + dx, .016, z + dz + .047], [x + dx, .002, z + dz + .056]], [[.009], [.007], [.001]], 6, 5), mHitam, 0); } };
   const warnaKaki = (x, y) => y < .30 ? W.tengah : y < .48 ? '#' + new T.Color(W.tengah).lerp(new T.Color(W.dasar), (y - .30) / .18).getHexString() : W.dasar;
-  const tungkai = (j, P, R, t = .0045) => pasang(j, cat(urat(P, R.map(([a, b]) => [a * 1.16, b * 1.14]), 16, 18), warnaKaki), bulu, t);
+  const tungkai = (j, P, R, t = .0045) => pasang(j, cat(urat(P, R.map(([a, b], i) => [a * (i ? 1.52 : 1.3), b * (i ? 1.42 : 1.2)]), 16, 18), warnaKaki), bulu, t);
   for (const [s, sisi, geser] of [[1, 'R', 0], [-1, 'L', .10]]) {
-    const x = s * .2, ks = [x, .62, .31 + geser * .5], pg = [x * .94, .23, .33 + geser * .8], tp = [x * .95, .075, .35 + geser];
+    const x = s * .235, ks = [x, .62, .31 + geser * .5], pg = [x * .94, .23, .33 + geser * .8], tp = [x * .95, .075, .35 + geser];
     const kaki = sendi('frontLeg' + sisi, dada, [x, 1.09, .44]), bawah = sendi('forearm' + sisi, kaki, ks), pgl = sendi('wrist' + sisi, bawah, pg), cakar = sendi('frontPaw' + sisi, pgl, tp);
     tungkai(kaki, [[x * .8, 1.10, .38], [x, .93, .37], [x, .76, .33 + geser * .25], ks], [[.075, .12], [.085, .11], [.07, .085], [.055, .065]]);
     tungkai(bawah, [[x, .66, .31 + geser * .5], [x * .97, .44, .31 + geser * .65], pg], [[.054, .064], [.046, .049], [.038, .041]]);
     tungkai(pgl, [[x * .94, .28, .327 + geser * .78], [x * .95, .14, .345 + geser * .9], tp], [[.032, .034], [.038, .041], [.048, .05]]);
     tapak(cakar, x * .95, .36 + geser);
     for (const [y, pj] of [[.66, .12], [.58, .10]]) helai(kaki, [x, y + .06, .27 + geser * .4], [x * 1.04, y - .04, .27 + geser * .5 - pj], .03, [0, -.3, -1], W.dasar);
-    const h = s * .18, g2 = geser * 2.3, lutut = [h, .66, -.43 + g2 * .55], hk = [h * .97, .37, -.70 + g2], tb = [h * .96, .075, -.675 + g2 * 1.12];
+    const h = s * .215, g2 = geser * 2.3, lutut = [h, .66, -.43 + g2 * .55], hk = [h * .97, .37, -.70 + g2], tb = [h * .96, .075, -.675 + g2 * 1.12];
     const paha = sendi('hindLeg' + sisi, pelvis, [h, 1.04, -.57]), betis = sendi('shin' + sisi, paha, lutut), hok = sendi('hock' + sisi, betis, hk), cakarB = sendi('hindPaw' + sisi, hok, tb);
     tungkai(paha, [[h * .7, 1.09, -.54], [h, .96, -.52 + g2 * .1], [h, .81, -.46 + g2 * .35], lutut], [[.07, .12], [.082, .142], [.072, .112], [.055, .07]], .004);
     tungkai(betis, [[h, .70, -.44 + g2 * .55], [h, .55, -.55 + g2 * .72], [h * .98, .44, -.65 + g2 * .9], hk], [[.057, .083], [.046, .062], [.038, .046], [.037, .047]]);
@@ -119,12 +119,12 @@ export function createAnimeWolfRig({ warna = 'ungu', garis = true, tebal = 1 } =
   // ---- ekor: tiga ruas membentuk S ke atas, lebar di tengah, ujung seperti lidah api ----
   const ekor = sendi('tailBase', pelvis, [0, 1.14, -.70]), tengah = sendi('tailMid', ekor, [0, 1.19, -.81]), ujungE = sendi('tailTip', tengah, [0.02, 1.67, -.69]);
   const warnaEkor = (x, y, z) => y > 1.83 ? W.api : z < -.9 ? W.tengah : y > 1.4 && z > -.68 ? W.tengah : W.dasar;
-  const ruas = (j, P, R) => pasang(j, cat(urat(P, R, 18, 20), warnaEkor), bulu);
+  const ruas = (j, P, R) => pasang(j, cat(urat(P, R.map(([a, b], i) => i === R.length - 1 ? [a, b] : [a * 1.22, b * 1.18]), 18, 20), warnaEkor), bulu);
   ruas(ekor, [[0, 1.02, -.54], [0, 1.08, -.69], [0, 1.19, -.81], [0, 1.25, -.84]], [[.05, .06], [.085, .11], [.12, .16], [.11, .14]]);
   ruas(tengah, [[0, 1.15, -.78], [0, 1.36, -.85], [.01, 1.53, -.80], [.02, 1.67, -.69], [.03, 1.72, -.66]], [[.11, .14], [.15, .2], [.15, .19], [.11, .14], [.09, .11]]);
   ruas(ujungE, [[.02, 1.62, -.72], [.03, 1.78, -.64], [.04, 1.88, -.65], [.05, 2.0, -.73]], [[.09, .12], [.085, .11], [.055, .07], [.002, .002]]);
   for (const [j, y, z, ty, tz, w, c] of [[ekor, 1.08, -.72, 1.14, -1.05, .075, W.tengah], [tengah, 1.16, -.90, 1.40, -1.10, .095, W.tengah], [tengah, 1.33, -.96, 1.64, -1.06, .1, W.tengah], [tengah, 1.52, -.90, 1.83, -.90, .085, W.tengah], [ujungE, 1.68, -.74, 1.99, -.80, .065, W.dasar], [ekor, 1.12, -.68, 1.02, -.90, .055, W.dasar], [tengah, 1.30, -.74, 1.56, -.62, .075, W.tengah], [tengah, 1.50, -.68, 1.76, -.52, .08, W.tengah], [ujungE, 1.70, -.60, 1.95, -.55, .055, W.dasar]])
-    for (const s of [-1, 1]) helai(j, [s * .075, y, z], [s * .03, ty, tz], w, [s, 0, 0], c, W.api, .005);
+    for (const s of [-1, 1]) helai(j, [s * .095, y, z], [s * .04, ty, tz], w, [s, 0, 0], c, W.api, .005);
   for (const [j, a, b, w] of [[tengah, [0, 1.40, -.97], [0, 1.68, -1.08], .075], [ujungE, [0, 1.74, -.70], [0, 2.02, -.62], .055]]) helai(j, a, b, w, [1, 0, 0], W.dasar, W.api);
 
   // ---- pose ----
