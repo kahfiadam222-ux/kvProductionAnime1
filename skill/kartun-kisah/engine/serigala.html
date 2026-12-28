@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Serigala anime</title>
+<style>body{margin:0;background:#dcdce2;font:14px sans-serif;overflow:hidden}nav{position:fixed;top:8px;left:8px;display:flex;gap:6px}button{padding:6px 10px}</style>
+<nav><button data-p="netral">Pose netral</button><button data-p="hero">Pose melangkah</button><button id="lampu">Lampu studio / api</button></nav>
+<script type="module">
+import * as T from './lib/three.module.js';
+import { createAnimeWolfRig } from './serigala.js';
+const q = new URLSearchParams(location.search), r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+const s = new T.Scene(); s.background = new T.Color('#dcdce2');
+s.add(new T.HemisphereLight('#ffffff', '#8a8496', 1.5)); const d = new T.DirectionalLight('#ffffff', 1.5); d.position.set(2, 4, 3); s.add(d);
+const h = 1.32, a = innerWidth / innerHeight, cam = new T.OrthographicCamera(-h * a, h * a, h, -h, .1, 40);
+const garis = new T.Group(); for (const y of [0, .39, .665, 1.03, 1.71]) garis.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(-4, y, 0), new T.Vector3(4, y, 0)]), new T.LineBasicMaterial({ color: '#b4b4bc', depthTest: false }))); 
+const lantai = new T.Group(); s.add(lantai);
+const warna = q.get('warna') || 'ungu', rigs = [];
+const buat = (x, yaw) => { const w = createAnimeWolfRig({ warna }); w.setPose(q.get('pose') || 'netral'); w.setRim(q.get('rim') !== '0'); const g = new T.Group(); g.position.x = x; g.rotation.y = yaw; g.add(w.root); s.add(g); rigs.push(w); };
+if (q.has('lembar')) { buat(-1.55, Math.PI / 2); buat(.22, 0); buat(1.7, -50 * Math.PI / 180); garis.children.forEach((l) => { l.renderOrder = -1; }); s.add(garis); }
+else buat(0, +(q.get('yaw') ?? 40) * Math.PI / 180);
+let yaw = 0, tarik = null; addEventListener('pointerdown', (e) => { tarik = e.clientX; }); addEventListener('pointerup', () => { tarik = null; }); addEventListener('pointermove', (e) => { if (tarik != null) { yaw += (e.clientX - tarik) * .01; tarik = e.clientX; } });
+let rim = q.get('rim') !== '0'; document.getElementById('lampu').onclick = () => { rim = !rim; rigs.forEach((w) => w.setRim(rim)); };
+document.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => rigs.forEach((w) => w.setPose(b.dataset.p)); });
+if (q.has('foto')) document.querySelector('nav').remove();
+const gambar = (ms) => { if (!q.has('foto')) { rigs.forEach((w) => w.update(ms / 1000)); if (!q.has('lembar')) rigs[0].root.parent.rotation.y = 40 * Math.PI / 180 + yaw; }
+  cam.position.set(0, 1.05, 10); cam.lookAt(0, 1.05, 0); r.render(s, cam); window.siap = 1; if (!q.has('foto')) requestAnimationFrame(gambar); };
+requestAnimationFrame(gambar);
+</script>
