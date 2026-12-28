@@ -8,10 +8,10 @@ const { sin, cos, PI, max } = Math;
 // ---------- JALAN: telapak menapak bergerak mundur rata, telapak yang berayun terangkat lalu maju. ----------
 const kaki = (p, S, L, N) => { p = ((p % 1) + 1) % 1; if (p < N) return [S * (.5 - p / N), 0]; const u = (p - N) / (1 - N), v = u * u * (3 - 2 * u), m = S / N * (1 - N); return [-S / 2 + S * v - m * u * (1 - u) * (1 - 2 * u), L * sin(PI * u) ** 1.3]; };
 /** S panjang langkah, L angkatan kaki, T detik satu siklus, N bagian menapak. Laju maju = S / (N * T) cm/dtk. */
-const jalan = ({ S = 44, L = 13, T = 1.05, N = .6, hy = 83, naik = 1.2, ayun = 15, tangan = 80, cd = .06, lebar = 0, n = 3, ubah, ...o }) => {
+const jalan = ({ S = 44, L = 13, T = 1.05, N = .6, hy = 88, naik = 1.4, ayun = 19, lengan = 67, tekukDepan = 4, cd = .06, lebar = 0, n = 3, ubah, ...o }) => {
   const J = [], K = 40;
   for (let i = 0; i <= n * K; i++) { const f = i / K, c = cos(2 * PI * f), c2 = cos(4 * PI * f), s = sin(2 * PI * f);
-    const p = { hx: 0, hy: hy - naik * c2, cd, kp: .02 * c2, pd: -.12 * c, kr: kaki(f, S, L, N), kl: kaki(f + .5, S, L, N), zkl: lebar, zkr: lebar, tl: [-2 + ayun * c, tangan + 3 * max(0, c)], tr: [2 - ayun * c, tangan + 3 * max(0, -c)], zl: 16, zr: 16, jl: 'lemas', jr: 'lemas', ...o };
+    const Y = hy - naik * c2, ay1 = (x) => { const th = Math.asin(x / lengan), r = lengan - tekukDepan * max(0, x) / max(1, ayun); return [43.5 * sin(cd) + r * sin(th), Y + 43.5 * cos(cd) - r * cos(th)]; }; const p = { hx: 0, hy: Y, cd, kp: .02 * c2, pd: -.12 * c, kr: kaki(f, S, L, N), kl: kaki(f + .5, S, L, N), zkl: lebar, zkr: lebar, tl: ay1(ayun * c), tr: ay1(-ayun * c), zl: 17, zr: 17, jl: 'lemas', jr: 'lemas', ...o };
     J.push([f * T, P(ubah ? ubah(p, f, c, s) : p), 'lurus']); }
   return J;
 };
@@ -20,10 +20,10 @@ const J = (nama, o) => { LAJU[nama] = +(((o.S ?? 44) / ((o.N ?? .6) * (o.T ?? 1.
 
 // ---------- DASAR ----------
 /** Berdiri santai; semua gerak tangan berangkat dari sini. */
-const B = P({ hx: 0, hy: 85, kl: [-9, 0], kr: [11, 0], zkl: 3, zkr: 3, tl: [-4, 80], tr: [6, 82], zl: 15, zr: 15, jl: 'lemas', jr: 'lemas', alis: .2 });
+const B = P({ hx: 0, hy: 85, kl: [-7, 0], kr: [9, 0], zkl: 1, zkr: 1, tl: [-2, 61], tr: [4, 61], zl: 17, zr: 17, jl: 'lemas', jr: 'lemas', alis: .2 });
 const b = (o = {}) => ({ ...B, ...o });
 /** Kuda-kuda tarung. */
-const C = { ...G['C-02'], hx: 0 }, c = (o = {}) => ({ ...C, ...o });
+const C = { ...G['C-02'], hx: 0, tl: [56, 110], tr: [45, 101], bkl: .25, bkr: .25 }, c = (o = {}) => ({ ...C, ...o });
 /** Rangkai dari B ke B: [[waktu, ubahan, gerak]]. */
 const dari = (dasar) => (lama, isi) => [[0, dasar()], ...isi.map(([t, o, m]) => [t, dasar(o), m]), [lama, dasar()]];
 const R = dari(b), T = dari(c);
@@ -33,15 +33,15 @@ const bolak = (t0, dt, n, a, z) => [...Array(n)].map((_, i) => [t0 + i * dt, i %
 export const GERAK50 = {
   // ---- BERJALAN (10)
   jalan_santai: J('jalan_santai', {}),
-  jalan_cepat: J('jalan_cepat', { S: 50, L: 14, T: .8, hy: 82, cd: .12, ayun: 24, tangan: 90, hadap: 30 }),
-  jalan_gagah: J('jalan_gagah', { S: 48, L: 17, T: 1.15, hy: 83, cd: -.03, ayun: 19, tangan: 84, zl: 19, zr: 19, kp: -.03, jl: 'kepal', jr: 'kepal' }),
-  jalan_mengendap: J('jalan_mengendap', { S: 50, L: 18, T: 1.6, N: .68, hy: 62, naik: 1, cd: .38, ayun: 7, tangan: 82, zl: 20, zr: 20, jl: 'siap', jr: 'siap', ubah: (p) => ({ ...p, kp: -.24, tl: [p.tl[0] + 24, p.tl[1]], tr: [p.tr[0] + 28, p.tr[1]] }) }),
-  jalan_mundur: J('jalan_mundur', { S: 38, L: 10, T: 1.15, mundur: true, ayun: 9, cd: .02 }),
-  jalan_lelah: J('jalan_lelah', { S: 34, L: 7, T: 1.5, N: .66, hy: 78, naik: 2.4, cd: .22, ayun: 6, tangan: 74, kp: -.28, alis: -.3, mata: .6 }),
-  jalan_waspada: J('jalan_waspada', { S: 40, L: 11, T: 1.2, hy: 74, cd: .16, ayun: 4, ubah: (p, f) => ({ ...p, tl: [26 + 2 * cos(4 * PI * f), 108], tr: [22 - 2 * cos(4 * PI * f), 98], jl: 'siap', jr: 'siap', toleh: .5 * sin(2 * PI * f / 3) }) }),
-  jalan_riang: J('jalan_riang', { S: 40, L: 19, T: .9, hy: 82, naik: 3, ayun: 28, tangan: 90, kp: -.06, mulut: .4, jl: 'buka', jr: 'buka' }),
-  jalan_memikul: J('jalan_memikul', { S: 36, L: 8, T: 1.35, N: .66, hy: 74, cd: .24, naik: 2.2, ubah: (p, f) => ({ ...p, tl: [2, 124 - 1.5 * cos(4 * PI * f)], tr: [2, 122 - 1.5 * cos(4 * PI * f)], zl: 24, zr: 26, jl: 'genggam', jr: 'genggam', pd: -.05 * cos(2 * PI * f) }) }),
-  lari_kecil: J('lari_kecil', { S: 50, L: 24, T: .68, N: .42, hy: 80, naik: 3, cd: .16, ayun: 20, tangan: 102, jl: 'kepal', jr: 'kepal', n: 5 }),
+  jalan_cepat: J('jalan_cepat', { S: 50, L: 14, T: .8, hy: 87, naik: 1.6, cd: .1, ayun: 26, lengan: 63, tekukDepan: 9, hadap: 30 }),
+  jalan_gagah: J('jalan_gagah', { S: 48, L: 17, T: 1.15, hy: 87.5, cd: -.03, ayun: 21, zl: 20, zr: 20, kp: -.03, jl: 'kepal', jr: 'kepal' }),
+  jalan_mengendap: J('jalan_mengendap', { S: 50, L: 18, T: 1.6, N: .68, hy: 72, naik: 1, cd: .36, ayun: 7, zl: 20, zr: 20, jl: 'siap', jr: 'siap', ubah: (p) => ({ ...p, kp: -.24, tl: [p.tl[0] + 22, p.tl[1] + 18], tr: [p.tr[0] + 26, p.tr[1] + 18] }) }),
+  jalan_mundur: J('jalan_mundur', { S: 38, L: 10, T: 1.15, mundur: true, hy: 88, ayun: 11, cd: .02 }),
+  jalan_lelah: J('jalan_lelah', { S: 34, L: 7, T: 1.5, N: .66, hy: 85, naik: 2, cd: .18, ayun: 7, tekukDepan: 1, kp: -.28, alis: -.3, mata: .6 }),
+  jalan_waspada: J('jalan_waspada', { S: 40, L: 11, T: 1.2, hy: 83, cd: .12, ayun: 4, ubah: (p, f) => ({ ...p, tl: [50 + 2 * cos(4 * PI * f), 108], tr: [42 - 2 * cos(4 * PI * f), 96], jl: 'siap', jr: 'siap', toleh: .5 * sin(2 * PI * f / 3) }) }),
+  jalan_riang: J('jalan_riang', { S: 40, L: 19, T: .9, hy: 87, naik: 2.4, ayun: 30, lengan: 63, tekukDepan: 10, kp: -.06, mulut: .4, jl: 'buka', jr: 'buka' }),
+  jalan_memikul: J('jalan_memikul', { S: 36, L: 8, T: 1.35, N: .66, hy: 83, cd: .16, naik: 1.8, ubah: (p, f) => ({ ...p, tl: [2, 124 - 1.5 * cos(4 * PI * f)], tr: [2, 122 - 1.5 * cos(4 * PI * f)], zl: 24, zr: 26, jl: 'genggam', jr: 'genggam', pd: -.05 * cos(2 * PI * f) }) }),
+  lari_kecil: J('lari_kecil', { S: 50, L: 24, T: .68, N: .42, hy: 85, naik: 3, cd: .14, ayun: 20, lengan: 42, tekukDepan: 8, jl: 'kepal', jr: 'kepal', n: 5 }),
 
   // ---- TANGAN DAN TELAPAK (15)
   lambai: R(3.2, [[.35, { tr: [20, 118], zr: 24 }], [.7, { tr: [-8, 158], zr: 40, jr: 'buka', mulut: .5 }], ...bolak(.92, .22, 6, { tr: [-14, 160], zr: 48, jr: 'lambai', mulut: .4 }, { tr: [-2, 156], zr: 34, jr: 'lambai', mulut: .4 }), [2.5, { tr: [6, 144], zr: 34, jr: 'buka' }]]),
@@ -73,8 +73,8 @@ export const GERAK50 = {
   lunge: R(3.8, [[.4, { hx: -4, hy: 80, kr: [20, 14] }], [1, { hx: 8, hy: 56, kl: [-36, 0], kr: [44, 0], cd: .06, tr: [34, 96], tl: [30, 96], zr: 6, zl: 6, jr: 'genggam', jl: 'genggam' }], [2.2, { hx: 12, hy: 52, kl: [-36, 0], kr: [44, 0], cd: -.02, tr: [24, 160], tl: [22, 160], zr: 14, zl: 14, jr: 'buka', jl: 'buka', kp: .1 }], [3.1, { hx: 2, hy: 78, kr: [26, 12] }]]),
 
   // ---- TARUNG (15)
-  jab: T(1.9, [[.4, { hx: -3, pd: .14, hy: 67 }], [.52, { tl: [60, 118], tr: [22, 112], zl: 4, cd: .22, pd: -.40, hx: 5 }, 'cepat'], [.72, { pd: -.18, tl: [42, 117], hx: 2 }], [1.05, {}], [1.4, { hy: 66 }]]),
-  silang: T(2.1, [[.42, { hx: -4, pd: -.28, hy: 66 }], [.58, { tr: [66, 118], tl: [20, 112], zr: 4, cd: .30, pd: .48, hx: 9, bkl: .1, mulut: .7 }, 'cepat'], [.86, { tr: [44, 114], pd: .22, hx: 5 }], [1.2, {}], [1.6, { hy: 66 }]]),
+  jab: T(1.9, [[.4, { hx: -3, pd: .14, hy: 67 }], [.52, { tl: [84, 116], zl: 4, cd: .22, pd: -.40, hx: 5 }, 'cepat'], [.72, { pd: -.18, tl: [66, 113], hx: 2 }], [1.05, {}], [1.4, { hy: 66 }]]),
+  silang: T(2.1, [[.42, { hx: -4, pd: -.28, hy: 66 }], [.58, { tr: [86, 114], zr: 4, cd: .30, pd: .48, hx: 9, mulut: .7 }, 'cepat'], [.86, { tr: [44, 114], pd: .22, hx: 5 }], [1.2, {}], [1.6, { hy: 66 }]]),
   kait: T(2.1, [[.45, { pd: .3, hy: 64, tl: [22, 108], zl: 24 }], [.63, { tl: [44, 120], tr: [20, 114], zl: 4, cd: .16, pd: -.55, el: [0, .3, 1, .9], mulut: .6, hx: 3 }, 'cepat'], [.95, { pd: -.25, tl: [32, 114] }], [1.4, {}]]),
   uppercut: T(2.2, [[.5, { hy: 56, cd: .34, tr: [18, 80], pd: -.3 }], [.68, { hy: 76, cd: -.08, tr: [38, 144], zr: 6, pd: .4, hx: 5, mulut: .8, kp: .08 }, 'cepat'], [.98, { hy: 74, tr: [34, 136], pd: .28 }], [1.5, {}]]),
   siku: T(2.1, [[.45, { hx: -4, pd: -.35, tr: [16, 114], zr: 24 }], [.62, { hx: 14, cd: .3, pd: .6, tr: [28, 116], zr: -2, mulut: .7 }, 'cepat'], [.95, { hx: 9, pd: .3, tr: [28, 114], zr: 10 }], [1.45, {}]]),
@@ -87,8 +87,14 @@ export const GERAK50 = {
   elak_belakang: T(2, [[.3, { hx: 3, hy: 70 }], [.52, { hx: -18, hy: 66, cd: -.34, kp: -.16, tl: [20, 118], tr: [14, 110], mulut: .4 }, 'cepat'], [.9, { hx: -16, hy: 66, cd: -.28, kp: -.12, tl: [22, 118], tr: [16, 110] }], [1.45, {}]]),
   elak_runduk: T(2.3, [[.35, { hy: 70 }], [.58, { hx: -4, hy: 44, cd: .42, kp: -.22, tl: [34, 90], tr: [30, 84], pd: -.3 }, 'cepat'], [.92, { hx: 6, hy: 44, cd: .46, kp: -.2, tl: [44, 90], tr: [40, 84], pd: .25 }], [1.5, {}]]),
   dorong_telapak: T(2.6, [[.55, { hx: -9, hy: 64, cd: -.04, tr: [2, 100], tl: [2, 96], zr: 14, zl: 14, jr: 'siap', jl: 'siap' }], [.78, { hx: 12, hy: 62, cd: .28, tr: [60, 112], tl: [58, 108], zr: 8, zl: 8, jr: 'tadah', jl: 'tadah', mulut: .9 }, 'cepat'], [1.45, { hx: 11, hy: 62, cd: .26, tr: [59, 112], tl: [57, 108], zr: 8, zl: 8, jr: 'tadah', jl: 'tadah' }], [2, {}]]),
-  kombinasi: T(4.2, [[.35, { hx: -3, pd: .14 }], [.47, { tl: [60, 118], zl: 4, cd: .22, pd: -.40, hx: 5 }, 'cepat'], [.66, { pd: -.15 }], [.8, { tr: [66, 118], zr: 4, cd: .30, pd: .48, hx: 9, mulut: .7 }, 'cepat'], [1.04, { pd: .2, hx: 6 }], [1.24, { tl: [44, 120], zl: 4, pd: -.55, el: [0, .3, 1, .9], hx: 6 }, 'cepat'], [1.55, { pd: -.2 }], [1.85, { hx: -5, hy: 72 }], [2.1, { hx: -4, hy: 82, cd: -.1, kr: [30, 60], naikR: .5 }], [2.28, { hx: -2, hy: 82, cd: -.34, kr: [70, 78], naikR: 1.1, tr: [-6, 104], mulut: .9 }, 'cepat'], [2.55, { hy: 82, cd: -.2, kr: [34, 56], naikR: .5 }], [2.95, { kr: [20, 0], hy: 68 }], [3.5, { hy: 66 }]]),
+  kombinasi: T(4.2, [[.35, { hx: -3, pd: .14 }], [.47, { tl: [82, 116], zl: 4, cd: .22, pd: -.40, hx: 5 }, 'cepat'], [.66, { pd: -.15 }], [.8, { tr: [86, 114], zr: 4, cd: .30, pd: .48, hx: 9, mulut: .7 }, 'cepat'], [1.04, { pd: .2, hx: 6 }], [1.24, { tl: [44, 120], zl: 4, pd: -.55, el: [0, .3, 1, .9], hx: 6 }, 'cepat'], [1.55, { pd: -.2 }], [1.85, { hx: -5, hy: 72 }], [2.1, { hx: -4, hy: 82, cd: -.1, kr: [30, 60], naikR: .5 }], [2.28, { hx: -2, hy: 82, cd: -.34, kr: [70, 78], naikR: 1.1, tr: [-6, 104], mulut: .9 }, 'cepat'], [2.55, { hy: 82, cd: -.2, kr: [34, 56], naikR: .5 }], [2.95, { kr: [20, 0], hy: 68 }], [3.5, { hy: 66 }]]),
 };
+// Tinggi pinggul dinaikkan ke ukuran manusia (lutut nyaris lurus saat berdiri). Tangan ikut naik bersama badan. Jongkok dan runduk tetap rendah.
+const peta = (T, x) => { if (x <= T[0][0]) return x + T[0][1] - T[0][0]; for (let i = 1; i < T.length; i++) if (x <= T[i][0]) return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return T.at(-1)[1] + x - T.at(-1)[0]; };
+const SANTAI = [[46, 46], [58, 61], [66, 74], [76, 83], [80, 87], [85, 89.5]], TARUNG = [[44, 48], [56, 70], [62, 78], [68, 83], [72, 84.5], [76, 86], [82, 88]];
+const BERTARUNG = ['jab', 'silang', 'kait', 'uppercut', 'siku', 'lutut', 'tendang_depan', 'tendang_samping', 'tendang_tinggi', 'tangkis_atas', 'tangkis_bawah', 'elak_belakang', 'elak_runduk', 'dorong_telapak', 'kombinasi'];
+for (const [n, J] of Object.entries(GERAK50)) if (!LAJU[n]) for (const k of J) { const p = k[1], hy = peta(BERTARUNG.includes(n) ? TARUNG : SANTAI, p.hy), d = hy - p.hy, naik = (q) => (q[1] > 40 ? [q[0], q[1] + d, ...q.slice(2)] : q); k[1] = { ...p, hy, tl: naik(p.tl), tr: naik(p.tr) }; }
+
 // Siku memakai arah yang halus di semua sudut (lengan tidak terlipat rapat), dan tangan kiri tidak tersedot ke gagang senjata. Latihan ini tangan kosong: senjata disimpan (simpan: 1).
 for (const q of Object.values(GERAK50)) for (const k of q) { delete k[1].KL; k[1] = { bebasL: 1, sikuHalus: 1, simpan: 1, ...k[1] }; }
 Object.assign(RANGKAI, GERAK50);
