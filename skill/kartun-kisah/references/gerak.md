@@ -100,3 +100,9 @@ Untuk tokoh dan warga di adegan cerita. Satu pose berulang sepanjang adegan terl
 - Saat menghadap penonton, tangan di dekat wajah harus digeser ke samping (`zr` 20 ke atas) supaya wajah tidak tertutup.
 - **Melempar dan menangkap**: pelempar memakai `barang: {"jenis":"karung","lempar":[1.25,1.70],"ke":"penangkap","busur":26}`, penangkap memakai `nama:"penangkap"`, `arah:-1`, dan `barang: {"jenis":"karung","dari":1.70}`. Titik lepas dan titik tangkap dihitung dari tangan keduanya, jadi jangan menulis koordinat sendiri. Pose pelempar `karung`, `karungAyun`, `lempar`; penangkap `siapTangkap` sampai barang tiba, lalu `tangkap`, lalu `karung`. Pastikan keduanya berhadapan dan berada di dalam bingkai.
 - **Lengan**: tangan bebas otomatis tidak menembus kepala dan badan. Untuk tokoh yang menghadap kamera, atur letak tangan ke samping lewat `zl`/`zr` (cm dari tengah badan) dan arah siku lewat `el`/`er` [x, y, keluar, kuat]; `tl`/`tr` hanya mengatur depan-belakang dan tinggi.
+
+## 50 gerakan latihan (engine/gerak50.js)
+
+Semua tokoh bisa memakainya lewat `rangkai`: berjalan (10), tangan dan telapak (15), kaki dan badan (10), tarung tangan kosong (15). Nama ada di `GERAK50`. Untuk jalan, pasangkan dengan `jx` memakai laju di `LAJU` (m/dtk) supaya telapak tidak meluncur.
+
+Gerakan ini memakai `sikuHalus`, `bebasL`, dan `simpan` supaya siku tidak berbalik atau terlipat dan tangan tidak tersedot ke senjata. Sesudah menambah gerakan, jalankan `node scripts/periksa_gerak.mjs`, lalu lihat dengan `node scripts/lembar_gerak.mjs --out <folder>` atau `scripts/demo_gerak.mjs`.

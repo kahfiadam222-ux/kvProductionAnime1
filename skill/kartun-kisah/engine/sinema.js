@@ -12,7 +12,7 @@ import { NYALA } from './senjata2d.js';
 import { GAYA, nilai, susun, keadaan, tempat, bilah, kurvaWaktu, iramaKena } from './jurus.js';
 import { Dunia, F_LAPIS, proyeksi, kawanan, RS, AWAL, PX, PY, PW, PH } from './dunia2d.js';
 import { Tubuh3D } from './tubuh3d.js';
-import { GERAK80, RANGKAI } from './gerak80.js'; export { GERAK80, RANGKAI };
+import { GERAK80, RANGKAI } from './gerak80.js'; import './gerak50.js'; export { GERAK80, RANGKAI };
 import { TANGAN } from './tangan3d.js'; export { TANGAN };
 import { defBentuk, WUJUD } from './bentuk.js'; export { WUJUD };
 import { buatWarga, gambarWarga, sambungLempar, KERJA } from './warga.js';
