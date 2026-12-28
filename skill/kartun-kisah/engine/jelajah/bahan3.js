@@ -2,9 +2,11 @@
 // sehingga bayangan, pantulan langit, dan kabut bawaan three.js tetap dipakai.
 import * as T from '../lib/three.module.js';
 import { BISING, SUMBER } from '../dunia/bahan.js';
+import { tekstur } from './lapisan.js';
 const F = SUMBER.benda[1], RINCI = F.slice(F.indexOf('float pudar('), F.indexOf('float bayangK('));
 /** Nilai bersama semua bahan. malam 0..1; detail = jarak (m) pola halus digambar; tutup = salju/lumut di sisi atas. */
-export const U = { waktu: { value: 0 }, malam: { value: 0 }, detail: { value: 120 }, tutup: { value: new T.Vector4(1, 1, 1, 0) }, alir: { value: null }, alirK: { value: new T.Vector4(0, 0, 0, 0) }, pantulP: { value: null }, pantulM: { value: new T.Matrix4() }, pantulK: { value: new T.Vector2() }, gradA: { value: new T.Vector3() }, gradB: { value: new T.Vector3() }, gradK: { value: new T.Vector4(0, 1, 0, 0) } };
+const TK = tekstur();
+export const U = { tkBatu: { value: TK.batu }, tkKayu: { value: TK.kayu }, tkTanah: { value: TK.tanah }, waktu: { value: 0 }, malam: { value: 0 }, detail: { value: 120 }, tutup: { value: new T.Vector4(1, 1, 1, 0) }, alir: { value: null }, alirK: { value: new T.Vector4(0, 0, 0, 0) }, pantulP: { value: null }, pantulM: { value: new T.Matrix4() }, pantulK: { value: new T.Vector2() }, gradA: { value: new T.Vector3() }, gradB: { value: new T.Vector3() }, gradK: { value: new T.Vector4(0, 1, 0, 0) } };
 const VK = `attribute vec3 warna; attribute vec4 sifat; attribute float pola; varying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA; flat varying float vPl; uniform float waktu;\n`;
 const VP = `#include <project_vertex>
   vec4 wq = vec4(transformed, 1.); vec3 nq = objectNormal; vA = 0.;
@@ -37,14 +39,22 @@ const FM = (tanah) => `
   else { float k = 1. - smoothstep(detail * .6, detail, jrk); if (k > .01 || kP == 14 || kP == 21) { vec3 w0 = wA; float r0 = rR, h0 = 0.; rinci(kP, vUu, vP, Nd, wA, rR, rM, rE, rH, rT); if (kP != 14 && kP != 21) { wA = mix(w0 * (.74 + .4 * n3(vP * .21)), wA, k); rR = mix(r0, rR, k); rH *= k; } } else { wA *= .74 + .4 * n3(vP * .21); if (kP == 6) rT = .6; }
     if (kP != 14) lampu = mix(.16, 1.25, malam);
     if (tutup.a > 0. && vSf.z <= 0. && kP != 16 && kP != 13 && kP != 9 && kP != 17) { float q = smoothstep(.98 - tutup.a * .85, 1.16 - tutup.a * .85, Nd.y * .62 + n3(vP * 1.3 + 5.) * .5 + .12); wA = mix(wA, tutup.rgb * (.8 + .3 * n3(vP * 3.7)), q); rR = mix(rR, .9, q); } }
+  // texture mapping + normal mapping: batu, kayu, tanah dipetakan menurut sisi yang dihadapi
+  vec3 nTk = vec3(0.);
+  { bool bt = kP == 1 || kP == 2 || kP == 8 || kP == 25 || kP == 7, ky = kP == 3 || kP == 4 || kP == 5, tn = kP == 12 || kP == 13 || kP == 0;
+    if ((bt || ky || tn) && rE <= 0.) { vec3 aN = abs(Nd); vec2 q; vec3 tx, ty; if (aN.y > .6) { q = vP.xz; tx = vec3(1., 0., 0.); ty = vec3(0., 0., 1.); } else if (aN.x > aN.z) { q = vP.zy; tx = vec3(0., 0., 1.); ty = vec3(0., 1., 0.); } else { q = vP.xy; tx = vec3(1., 0., 0.); ty = vec3(0., 1., 0.); }
+      vec3 s = bt ? texture2D(tkBatu, q * .62).rgb : ky ? texture2D(tkKayu, q.yx * .9).rgb : texture2D(tkTanah, q * .45).rgb;
+      float k = 1. - smoothstep(30., 90., jrk), kuat = bt ? 1. : ky ? .75 : kP == 0 ? .45 : .8;
+      wA *= mix(1., .55 + .9 * s.b, k * kuat * .8); vec2 g = (s.rg * 2. - 1.) * kuat * k * .9; nTk = ky ? tx * g.y + ty * g.x : tx * g.x + ty * g.y; rR = clamp(rR + (.5 - s.b) * .35 * k, .05, 1.); } }
   diffuseColor.rgb = clamp(wA, 0., 1.);`;
 const FN = `#include <normal_fragment_maps>
+  normal = normalize(normal + mat3(viewMatrix) * nTk);
   if (kP == 15) normal = normalize((viewMatrix * vec4(nC, 0.)).xyz);
   else if (rH != 0.) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1); vec3 g = sign(dt) * (dFdx(rH) * r1 + dFdy(rH) * r2); vec3 q = abs(dt) * normal - g; if (dot(q, q) > 1e-16) normal = normalize(mix(normal, normalize(q), .85)); }`;
 export const bahan = (peta) => { const m = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 1, metalness: 0 }); m.defines = { ...m.defines, USE_UV: '' };
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U, peta || {});
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VK).replace('#include <begin_vertex>', VB).replace('#include <project_vertex>', VP);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA; flat varying float vPl; uniform float waktu, malam, detail; uniform vec4 tutup; uniform sampler2D pantulP; uniform mat4 pantulM; uniform vec2 pantulK;' + (peta ? 'uniform sampler2D petaP; uniform float luasP; uniform vec2 polaP; uniform vec3 warnaJ, warnaG, warnaL;' : '') + BISING + RINCI + CAIR)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA; flat varying float vPl; uniform float waktu, malam, detail; uniform vec4 tutup; uniform sampler2D tkBatu, tkKayu, tkTanah; uniform sampler2D pantulP; uniform mat4 pantulM; uniform vec2 pantulK;' + (peta ? 'uniform sampler2D petaP; uniform float luasP; uniform vec2 polaP; uniform vec3 warnaJ, warnaG, warnaL;' : '') + BISING + RINCI + CAIR)
       .replace('#include <map_fragment>', FM(peta)).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(rR, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rM;')
       .replace('#include <opaque_fragment>', `if (!(dot(outgoingLight, vec3(1.)) >= 0.)) outgoingLight = wA * .25; outgoingLight = clamp(outgoingLight, 0., 60.); if (pantulK.x > .5 && rE <= 0. && (kP == 15 || kP == 9 || kP == 20) && vNd.y * vNd.y > .9 && abs(vP.y - pantulK.y) < .22) { vec4 pq = pantulM * vec4(vP, 1.); vec2 pu = pq.xy / pq.w; float pj = length(vViewPosition); if (kP == 15) pu += nC.xz * .085 * clamp(16. / pj, .18, 1.); else pu += (vec2(n3(vP * 2.1), n3(vP * 2.1 + 9.)) - .5) * .012; vec3 pr = texture2D(pantulP, clamp(pu, .002, .998)).rgb; float pf = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.); pf = kP == 15 ? .10 + .78 * pf * pf * pf : .06 + .5 * pf * pf * pf; outgoingLight = mix(outgoingLight, pr, pf * (1. - .8 * smoothstep(.1, .5, rR) * float(kP == 15))); }
 #include <opaque_fragment>`).replace('#include <normal_fragment_maps>', FN).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += wA * (rE * lampu + rT * .10 * (1. - malam));'); };
