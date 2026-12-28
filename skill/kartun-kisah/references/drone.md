@@ -30,4 +30,9 @@ Adegan yang punya kunci `drone` digambar di dunia 3D yang sama dengan `engine/je
 `irigasi: {x, z, buka, laju, tepi, mata}` membangun selokan, pintu air, kincir bambu, talang, pancuran teras, petak sawah, dan padi. `buka` adalah detik pintu air diangkat. Tempat yang sudah dicoba: `x: -208.2, z: -4` di Dlaga. Petak yang ada pohonnya dilewati sendiri.
 
 ## Kamera
-`kunci: [{t, p: [x, _, z], atas, ke: [x, y, z] | 'nama', naik, fov, gerak}]` atau `kutub: 1` dengan `putar: [sudut, jarak, tinggi]`. `atas` adalah tinggi di atas tanah. Periksa selalu dahan pohon di dekat jalur kamera dengan `--lihat` di beberapa detik.
+`kunci: [{t, p: [x, _, z], atas, ke: [x, y, z] | 'nama', naik, fov, miring, gerak}]` atau `kutub: 1` dengan `putar: [sudut, jarak, tinggi]`. `atas` adalah tinggi di atas tanah; setel `"rendah": 0.08` pada `kamera` bila ingin bidikan tanah mendongak (`atas: 0.18..0.38`, bawaannya dibatasi `0.25` m). Periksa selalu dahan pohon di dekat jalur kamera dengan `--lihat` di beberapa detik.
+
+### Disiplin Anti-Full-Drone (Wajib)
+- Jangan menjadikan seluruh episode `drone` terbang tinggi: bidikan udara `atas > 4.0` m dibatasi **paling banyak 1–2 adegan pembuka wilayah (`<= 10%` episode)**.
+- Dilarang mengakhiri adegan emosional atau tegang dengan *crane-up* menaikkan `atas` ke atas ubun-ubun kepala tokoh (`[1.4 -> 8.0]`); dorong mendekat setinggi mata (`atas: 1.35..1.55`, `fov: 40 -> 30`) supaya ekspresi wajah tetap terbaca.
+- Untuk pertarungan jarak dekat, tebasan senjata, adu elemen, dan transisi `cambuk`, campurkan dengan adegan studio `sinema` (`lakon` + `bidik` + `klip`) sesuai `references/sinematografi-laga-anti-drone.md` dan uji dengan `node scripts/periksa_sinema.mjs episode.json`.
