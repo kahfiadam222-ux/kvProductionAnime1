@@ -159,7 +159,8 @@
     "n": 5,
     "p": 92
    },
-   "besar": 1.08
+   "besar": 1.08,
+   "pedangPinggang": 2
   },
   "komandan": {
    "unsur": "angin",
@@ -501,7 +502,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -1013,7 +1018,8 @@
         "lurus",
         {
          "mata": 1.1,
-         "alis": 1
+         "alis": 1,
+         "dua": 1
         }
        ]
       ],
@@ -13746,7 +13752,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -15208,7 +15218,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -16609,7 +16623,8 @@
         "lembut",
         {
          "mata": 1.1,
-         "alis": 1
+         "alis": 1,
+         "dua": 1
         }
        ],
        [
@@ -16617,12 +16632,35 @@
         "ancang",
         "cepat",
         {
-         "alis": 1
+         "alis": 1,
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
         }
        ],
        [
         1.2,
-        "ancang"
+        "ancang",
+        "lembut",
+        {
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
+        }
        ]
       ],
       "bicara": {
@@ -17196,19 +17234,46 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         0.25,
         "ancang",
         "cepat",
         {
-         "alis": 1
+         "alis": 1,
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
         }
        ],
        [
         0.55,
-        "ancang"
+        "ancang",
+        "lembut",
+        {
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
+        }
        ],
        [
         0.66,
@@ -17216,21 +17281,33 @@
         "cepat",
         {
          "mulut": 0.6,
-         "alis": 1
+         "alis": 1,
+         "dua": 1
         }
        ],
        [
         0.8,
-        "tebas"
+        "tebas",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         1.6,
         "tebas",
-        "lurus"
+        "lurus",
+        {
+         "dua": 1
+        }
        ],
        [
         2.1,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -18814,7 +18891,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -19431,19 +19512,46 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         0.25,
         "ancang",
         "cepat",
         {
-         "alis": 1
+         "alis": 1,
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
         }
        ],
        [
         0.55,
-        "ancang"
+        "ancang",
+        "lembut",
+        {
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
+        }
        ],
        [
         0.66,
@@ -19451,21 +19559,33 @@
         "cepat",
         {
          "mulut": 0.6,
-         "alis": 1
+         "alis": 1,
+         "dua": 1
         }
        ],
        [
         0.8,
-        "tebas"
+        "tebas",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         1.6,
         "tebas",
-        "lurus"
+        "lurus",
+        {
+         "dua": 1
+        }
        ],
        [
         2.1,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -20211,24 +20331,45 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         0.2,
         "ancang",
-        "cepat"
+        "cepat",
+        {
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
+        }
        ],
        [
         0.42,
         "tebas",
         "cepat",
         {
-         "mulut": 0.6
+         "mulut": 0.6,
+         "dua": 1
         }
        ],
        [
         1.1,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -21131,7 +21272,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -21832,7 +21977,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -23025,7 +23174,11 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
@@ -24691,24 +24844,45 @@
       "laku": [
        [
         0,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ],
        [
         0.2,
         "ancang",
-        "cepat"
+        "cepat",
+        {
+         "dua": 1,
+         "tr": [
+          8,
+          108
+         ],
+         "tl": [
+          6,
+          97
+         ],
+         "th": 1.95
+        }
        ],
        [
         0.42,
         "tebas",
         "cepat",
         {
-         "mulut": 0.6
+         "mulut": 0.6,
+         "dua": 1
         }
        ],
        [
         1.1,
-        "siaga"
+        "siaga",
+        "lembut",
+        {
+         "dua": 1
+        }
        ]
       ],
       "bicara": {
