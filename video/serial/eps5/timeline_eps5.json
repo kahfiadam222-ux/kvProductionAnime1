@@ -1,0 +1,254 @@
+[
+ {
+  "s": "narator",
+  "teks": "Kemarin malam, rumah Kai kedatangan tamu. Namanya Paman Darsa, sahabat ayahnya dari kecil.",
+  "mulai": 0.082,
+  "selesai": 6.427,
+  "adegan": "makan"
+ },
+ {
+  "s": "ibu",
+  "teks": "Sini, Darsa, nambah lagi nasinya.",
+  "mulai": 6.729,
+  "selesai": 9.194,
+  "adegan": "makan"
+ },
+ {
+  "s": "darsa",
+  "teks": "Aduh, kalau makan di sini, aku jadi malas pulang.",
+  "mulai": 9.478,
+  "selesai": 13.68,
+  "adegan": "makan"
+ },
+ {
+  "s": "narator",
+  "teks": "Hangat banget, ya? Tapi malam itu, ada yang dia sembunyikan.",
+  "mulai": 13.68,
+  "selesai": 18.235,
+  "adegan": "makan"
+ },
+ {
+  "s": "kyui",
+  "teks": "Eh, malam itu dia pinjam lentera, kan?",
+  "mulai": 18.762,
+  "selesai": 21.413,
+  "adegan": "buku"
+ },
+ {
+  "s": "kai",
+  "teks": "Iya. Tapi kok baliknya dari ruang buku?",
+  "mulai": 21.7,
+  "selesai": 24.51,
+  "adegan": "buku"
+ },
+ {
+  "s": "narator",
+  "teks": "Belum sempat dibahas, di luar sudah ribut. Gudang beras kebakaran!",
+  "mulai": 25.014,
+  "selesai": 29.462,
+  "adegan": "api"
+ },
+ {
+  "s": "warga",
+  "teks": "Ini pasti gara-gara Kai! Usir saja dia!",
+  "mulai": 29.763,
+  "selesai": 32.412,
+  "adegan": "api"
+ },
+ {
+  "s": "narator",
+  "teks": "Kenshin sudah siap cabut pedang, tapi Kai menahannya. Kai tahu, mereka cuma panik.",
+  "mulai": 32.721,
+  "selesai": 38.349,
+  "adegan": "api"
+ },
+ {
+  "s": "ayah",
+  "teks": "Mau usir anakku? Lewat aku dulu!",
+  "mulai": 39.378,
+  "selesai": 42.0,
+  "adegan": "api"
+ },
+ {
+  "s": "ibu",
+  "teks": "Marahnya nanti! Ambil ember, cepat!",
+  "mulai": 42.0,
+  "selesai": 44.88,
+  "adegan": "api"
+ },
+ {
+  "s": "narator",
+  "teks": "Satu desa langsung diam, terus lari ambil air.",
+  "mulai": 44.88,
+  "selesai": 47.98,
+  "adegan": "api"
+ },
+ {
+  "s": "kai",
+  "teks": "Tunggu. Ini sengaja, biar kita semua lihat ke sini.",
+  "mulai": 49.342,
+  "selesai": 52.788,
+  "adegan": "pikir"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Terus, yang nggak kita lihat apa?",
+  "mulai": 53.138,
+  "selesai": 55.69,
+  "adegan": "pikir"
+ },
+ {
+  "s": "kai",
+  "teks": "Jalan ke bukit.",
+  "mulai": 55.69,
+  "selesai": 56.514,
+  "adegan": "pikir"
+ },
+ {
+  "s": "narator",
+  "teks": "Dan benar saja. Ada yang buru-buru naik ke bukit, pakai sandal anyaman. Ternyata, itu Paman Darsa.",
+  "mulai": 57.092,
+  "selesai": 64.287,
+  "adegan": "bukit"
+ },
+ {
+  "s": "ayah",
+  "teks": "Darsa? Kemarin kita masih makan bareng, lho.",
+  "mulai": 64.583,
+  "selesai": 67.463,
+  "adegan": "bukit"
+ },
+ {
+  "s": "darsa",
+  "teks": "Maaf. Anakku dibawa mereka. Aku nggak punya pilihan.",
+  "mulai": 67.717,
+  "selesai": 71.884,
+  "adegan": "bukit"
+ },
+ {
+  "s": "narator",
+  "teks": "Selama ini dia diancam, sama orang yang mukanya saja nggak pernah dia lihat.",
+  "mulai": 72.241,
+  "selesai": 77.14,
+  "adegan": "bukit"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Kai! Awas di belakang!",
+  "mulai": 77.14,
+  "selesai": 78.573,
+  "adegan": "bukit"
+ },
+ {
+  "s": "narator",
+  "teks": "Tiga bayangan loncat dari balik batu! Yang mereka incar Darsa, biar dia nggak bisa cerita.",
+  "mulai": 79.577,
+  "selesai": 84.98,
+  "adegan": "laga"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Dua buat aku. Satunya?",
+  "mulai": 84.98,
+  "selesai": 86.98,
+  "adegan": "laga"
+ },
+ {
+  "s": "kai",
+  "teks": "Giring ke kiri! Tanahnya masih becek!",
+  "mulai": 86.98,
+  "selesai": 88.844,
+  "adegan": "laga"
+ },
+ {
+  "s": "narator",
+  "teks": "Sekali kilat, dua langsung tumbang! Yang satu lagi? Nyangkut di lumpur.",
+  "mulai": 95.714,
+  "selesai": 99.811,
+  "adegan": "laga"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Oke. Cara mainmu lumayan juga.",
+  "mulai": 100.694,
+  "selesai": 103.339,
+  "adegan": "usai"
+ },
+ {
+  "s": "kai",
+  "teks": "Berarti sudah percaya, nih?",
+  "mulai": 103.714,
+  "selesai": 105.367,
+  "adegan": "usai"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Hampir.",
+  "mulai": 105.728,
+  "selesai": 106.429,
+  "adegan": "usai"
+ },
+ {
+  "s": "kai",
+  "teks": "Siapa yang nyuruh kalian?",
+  "mulai": 107.891,
+  "selesai": 109.186,
+  "adegan": "asap"
+ },
+ {
+  "s": "bayangan",
+  "teks": "Orang yang baca buku itu duluan.",
+  "mulai": 109.68,
+  "selesai": 111.491,
+  "adegan": "asap"
+ },
+ {
+  "s": "narator",
+  "teks": "Habis bilang begitu, dia hilang, jadi asap.",
+  "mulai": 111.967,
+  "selesai": 115.1,
+  "adegan": "asap"
+ },
+ {
+  "s": "narator",
+  "teks": "Paginya, Darsa sudah pasrah kalau bakal dibenci. Tapi keluarga Kai memang beda.",
+  "mulai": 116.587,
+  "selesai": 122.722,
+  "adegan": "fajar"
+ },
+ {
+  "s": "ayah",
+  "teks": "Kita jemput anakmu, bareng-bareng.",
+  "mulai": 123.215,
+  "selesai": 125.288,
+  "adegan": "fajar"
+ },
+ {
+  "s": "ibu",
+  "teks": "Kursimu masih ada kok, di rumah.",
+  "mulai": 125.643,
+  "selesai": 128.021,
+  "adegan": "fajar"
+ },
+ {
+  "s": "narator",
+  "teks": "Lalu Darsa mengaku satu hal. Kai jangan sampai baca halaman berikutnya. Kai langsung buka bukunya.",
+  "mulai": 128.655,
+  "selesai": 134.936,
+  "adegan": "akhir"
+ },
+ {
+  "s": "kyui",
+  "teks": "Lho, halamannya disobek!",
+  "mulai": 135.236,
+  "selesai": 136.705,
+  "adegan": "akhir"
+ },
+ {
+  "s": "narator",
+  "teks": "Dan di atas bukit, ada yang lagi pegang halaman itu. Isinya cuma satu nama. Nama ayah mereka.",
+  "mulai": 137.455,
+  "selesai": 143.943,
+  "adegan": "akhir"
+ }
+]
