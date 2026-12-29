@@ -84,20 +84,20 @@ export const UNSUR = {
   es: { benda: ['kristal', 'es', 22, 'edar'], duri: 'es', tapak: ['es', ['#5aaee0', '#bfe8fb', '#ffffff'], 88], salju: 1 },
   air: { pita: ['air', ['#0f5aa8', '#4cc0f0', '#f0fdff'], 5, 60, .16], benda: ['bola', 'tetes', 34, 'naik'], tapak: ['air', ['#1a5ab0', '#7fd8ff', '#ffffff'], 96] },
   angin: { pita: ['angin', ['#5cc8b8', '#a8f0e2', '#ffffff'], 18, 44, .16], daun: [26, ['#5d7a2a', '#7f8f34', '#a98a36', '#4d6a2c'], 7, 1] },
-  alam: { pita: ['racun', ['#23401a', '#5f8f34', '#cfe88a'], 6, 60, .05], sulur: 1, daun: [54, ['#3f6b22', '#5d8a2c', '#7c9a35', '#2f5520', '#e8a83c'], 8.5, .7], kunang: 1, bara: ['#d8ff8a', 18] },
+  alam: { pita: ['racun', ['#23401a', '#5f8f34', '#cfe88a'], 4, 60, .05], sulur: 1, daun: [54, ['#3f6b22', '#5d8a2c', '#7c9a35', '#2f5520', '#e8a83c'], 8.5, .7], kunang: 1, bara: ['#d8ff8a', 18] },
   gelap: { pita: ['bayang', ['#030106', '#2a1450', '#a870ff'], 13, 26, .22], tapak: ['gelap', ['#020104', '#1c0c38', '#9a5cff'], 90], bara: ['#a86cff', 18] },
   racun: { pita: ['racun', ['#143a06', '#6cc414', '#eaff9a'], 5, 60, .14], benda: ['bola', 'gelembung', 30, 'naik'], tapak: ['racun', ['#143a06', '#58a812', '#d8ff6a'], 82] },
   cermin: { benda: ['kaca', 'kaca', 30, 'edar'], pita: ['sinar', ['#8fb0ff', '#c8dcff', '#ffffff'], 7, 6, .35], kilau: 1, tapak: ['es', ['#7088c0', '#c4d2f0', '#ffffff'], 74], bara: ['#ffffff', 22] },
   cahaya: { pita: ['sinar', ['#ffb83c', '#ffdc84', '#fff8dc'], 22, 6, .55], benda: ['bulu', 'sinar', 20, 'naik'], tapak: ['cahaya', ['#c8801c', '#ffd060', '#fff6d0'], 92] },
   manipulasi: { pita: ['sutra', ['#5a0a1c', '#d8283c', '#f0c860'], 4, 60, .06], tapak: ['rune', ['#5a0a20', '#ff5a74', '#ffe0e4'], 84] },
   lentur: { pita: ['sutra', ['#b03064', '#ff9ac0', '#fff0f6'], 5, 64, .06], daun: [40, ['#ff8ab8', '#ffc0d8', '#e0407c', '#ffe4ee'], 6.5, .8] },
-  meniru: { pita: ['gaung', ['#ff7ad0', '#5ac8ff', '#ffffff'], 7, 90, .6], tapak: ['bunyi', ['#3a2aa0', '#7fd8ff', '#ffffff'], 100] },
+  meniru: { pita: ['gaung', ['#ff7ad0', '#5ac8ff', '#ffffff'], 3, 90, .6], tapak: ['bunyi', ['#3a2aa0', '#7fd8ff', '#ffffff'], 100] },
   kuat: { pita: ['tenaga', ['#c81810', '#ff5a34', '#fff0d0'], 26, 12, .42], benda: ['batu', 'kerikil', 20, 'angkat'], tapak: ['tekan', ['#5a1410', '#ff7a50', '#ffd8b8'], 84] },
 };
 const SAMA = { emas: 'cahaya', mekar: 'lentur', gaung: 'meniru' };
 export const adaUnsur = (u) => !!UNSUR[SAMA[u] || u];
 export class AuraUnsur {
-  constructor(unsur, nb = 0) { const u = this.u = SAMA[unsur] || unsur, a = this.a = UNSUR[u]; this.nb = nb; const G = this.grup = new T.Group(), k = this.kb = [.55, .7, .85, 1][nb], ps = (o) => (G.add(o.mesh), o), n = (x) => max(2, Math.round(x * k));
+  constructor(unsur, nb = 0) { const u = this.u = SAMA[unsur] || unsur, a = this.a = UNSUR[u]; this.nb = nb; const G = this.grup = new T.Group(), k = this.kb = [.5, .6, .8, 1.2][nb], ps = (o) => (G.add(o.mesh), o), n = (x) => max(2, Math.round(x * k));
     if (a.tapak) this.tp = ps(new Tapak(a.tapak[0], a.tapak[1], a.tapak[2] * (.8 + .2 * k))); if (a.pita) this.pt = ps(new Pita(n(a.pita[2]), a.pita[3], a.pita[0], a.pita[1], a.pita[4])); if (a.api) { this.f = ps(new Kepul(n(a.api[2]) + 8, 'api')); this.fw = warnaA(a.api[0]); }
     if (a.benda) this.bd = ps(new Melayang(a.benda[0], a.benda[1], n(a.benda[2]))); if (a.duri) this.dr = ps(new Melayang('duri', a.duri, n(26))); if (a.salju) this.sj = ps(new Melayang('bola', 'es', n(60))); if (a.daun) this.dn = ps(new Daun(n(a.daun[0]), a.daun[1]));
     if (a.bara) { const m = new T.MeshBasicMaterial({ color: a.bara[0] }); m.color.convertLinearToSRGB(); m.toneMapped = false; m.userData = { asli: 1 }; const q = this.br = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), m, n(a.bara[1])); q.frustumCulled = false; q.castShadow = false; G.add(q); this.o = new T.Object3D(); } }
@@ -106,7 +106,7 @@ export class AuraUnsur {
     const pj = ruas.map(([p, q, r]) => p.distanceTo(q) + r * 1.6), jm = pj.reduce((x, y) => x + y, 0), titik = (s, bawah) => { let x = ac(s) * jm, i = 0; if (bawah) i = [4, 5, 8, 9][floor(ac(s) * 4)]; else while (i < ruas.length - 1 && x > pj[i]) x -= pj[i++]; const [p, q, r] = ruas[i], w = ac(s + 1.3), th = ac(s + 2.7) * TAU; return [p.clone().lerp(q, w).add(V(cos(th) * r, (ac(s + 5) - .5) * r, sin(th) * r)), cos(th), sin(th)]; }, daur = (i, T0, acak = .5, f = 3.7) => { const Tp = T0 * (1 - acak / 2 + acak * ac(i + 40)), x = t / Tp + ac(i * f), c = floor(x); return [x - c, i * 17.3 + (c % 97) * 5.1]; };
     /** lilitan mengitari badan: a0 awal, pt jumlah putaran, R jari-jari, y0..y1. */
     const lilit = (n, a0, pt, R, y0, y1, gy = 0, mir = 0) => [...Array(n + 1)].map((_, j) => { const v = j / n, w = a0 + pt * TAU * v, g = L(.10 + .25 * (1 - v)), r = typeof R === 'function' ? R(v) : R; return V(hx + cos(w) * r + g[0] * .7, max(1.5, y0 + (y1 - y0) * v + gy * sin(w * 2 + t * 2) + mir * cos(w) + g[1] * .4), sin(w) * r); });
-    if (this.tp) this.tp.atur(t, hx, .45 + .55 * kt, hal(0, .3, kt) * (1 - .7 * hal(10, 60, lt)));
+    if (this.tp) { this.tp.atur(t, hx, .45 + .55 * kt, hal(0, .3, kt) * (1 - .7 * hal(10, 60, lt))); this.tp.mesh.position.y += this.lantai || 0; }
     if (this.f) { const [, inti, , z0, kaki] = a.api, K = this.f, N = K.N - 8; K.mulai(); for (let i = 0; i < N; i++) { const Tp = .85 + .5 * ac(i + 20), x = t / Tp + ac(i * 5.1), c = floor(x), v = x - c, s = i * 13.7 + (c % 89) * 3.3, [p, dx, dz] = titik(s, kaki && i % 3), g = L(.16), k = hal(0, .22, v) * (1 - hal(.6, 1, v)); p.x += dx * 3; p.z += dz * 3; const dp = depan(p); if (dp > -8 && ac(s + 9) > .14) { p.x -= vx * (dp + 13); p.z -= vz * (dp + 13); const sg = (p.x - hx) * vz - p.z * vx < 0 ? -1 : 1, w = sg * (5 + 11 * ac(s + 12)); p.x += vz * w; p.z -= vx * w; } const z = z0 * bs * (.55 + .75 * ac(s + 3)) * (.55 + .8 * mo) * (dp > -8 && depan(p) > -8 ? .55 : 1); p.y = max(1, p.y - z * .10); K.tambah(p, z, (t * .92 + ac(i)) % 1, i % 8, k * (.45 + .55 * mo), -g[0] * .035 + (ac(s + 4) - .5) * .28, this.fw, [0, 0, 0], inti, .5); }
       for (const h of [ruas[3], ruas[7]]) if (h && !kaki) for (let i = 0; i < 4; i++) K.tambah(V(h[1].x + (i - 1.5) * 1.6, h[1].y + 1, h[1].z + (i % 2 - .5) * 3), (13 + 5 * (i % 3)) * (.4 + .9 * mo), (t * .95 + i * .27) % 1, i * 2 + 1, .9 * kt, (i - 1.5) * .07, this.fw, [0, 0, 0], inti, .5); K.selesai(hd); }
     if (this.pt) { const P = this.pt, N = P.N, n = P.n; P.mulai(t, hd); for (let i = 0; i < N; i++) { const s = ac(i * 3.1 + 1);

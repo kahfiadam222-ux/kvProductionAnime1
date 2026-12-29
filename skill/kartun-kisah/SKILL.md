@@ -1,6 +1,6 @@
 ---
 name: kartun-kisah
-description: Membuat video pendek vertikal 9:16 (Reels, TikTok, Shorts) kartun berbahasa Indonesia dengan suara narasi, subtitle, musik, dan efek suara. Dua gaya - kartun kisah (tokoh 2D di set 3D hangat, untuk sejarah, kisah nyata, fakta unik) dan sinema pertarungan ala anime (16 petarung stick tabung 3D bersenjata yang bisa dilihat dari segala arah; api, air, petir, angin, tanah, es, cahaya, kegelapan, alam, magma, cermin, racun, kekuatan, lentur, manipulasi, meniru; unsur simulasi fluida), lengkap dengan empat bentuk transformasi per tokoh, evolusi senjata, dan dunia 17 wilayah berpenduduk beserta serial Kai dari Dlaga. Gunakan setiap kali pengguna minta "video seperti ini" dengan link Instagram atau TikTok, "bikin episode baru", video storytelling kartun, video anime, duel, jurus, elemen, senjata, transformasi, season, peta dunia, jelajah dunia 3D, lanjutan serial Kai, atau aset karakter, latar, dan efek unsur dari gaya ini, walaupun nama skill tidak disebut. Bukan untuk memotong atau mengedit rekaman video yang sudah ada.
+description: Membuat video pendek vertikal 9:16 (Reels, TikTok, Shorts) kartun berbahasa Indonesia dengan suara narasi, subtitle, musik, dan efek suara. Dua gaya - kartun kisah (tokoh 2D di set 3D hangat, untuk sejarah, kisah nyata, fakta unik) dan sinema pertarungan ala anime (16 petarung stick tabung 3D bersenjata; api, air, petir, angin, tanah, es, cahaya, kegelapan, alam, magma, cermin, racun, kekuatan, lentur, manipulasi, meniru; unsur simulasi fluida), lengkap dengan empat bentuk transformasi per tokoh, evolusi senjata, dan dunia 17 wilayah berpenduduk beserta serial Kai dari Dlaga. Gunakan setiap kali pengguna minta "video seperti ini" dengan link Instagram atau TikTok, "bikin episode baru", video storytelling kartun, video anime, duel, jurus, elemen, senjata, transformasi, season, peta dunia, jelajah dunia 3D, lanjutan serial Kai, atau aset karakter, latar, dan efek unsur dari gaya ini, walaupun nama skill tidak disebut. Bukan untuk memotong atau mengedit rekaman video yang sudah ada.
 ---
 
 # Kartun Kisah
@@ -25,6 +25,8 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/gerak.md` lari, lompat, pukulan, kata pedang, panjat, jatuh, dan tangan lima jari: 80 pose dan rangkaian siap pakai, dan akting lincah tokoh cerita (`laku`, `pindah`, `barang`)
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
 - `references/evolusi.md` busana evolusi 3, roh, dan aura: konsep tiap tokoh dan cara mengubahnya
+- `references/tampilan-laga.md` kapan aura dan kekuatan keluar, partikel gesekan tiap petarung, kamera laga, color grading, panggung 3D
+- `references/dampak-kekuatan.md`: efek kekuatan ke lawan (setrum, bakar, hempas, tenggelam, ikat, racun, pantul, dan lainnya) yang meluas menurut evolusi.
 - `references/jelajah.md` penjelajah dunia 3D 17 wilayah (drone, jalan kaki, empat waktu, interior) untuk mencari sudut kamera dan mengambil gambar latar HD
 - `references/drone.md` adegan drone: tokoh 3D di dunia jelajah, kamera terbang, genggaman tangan, siluet, irigasi
 - `references/gaya-bertarung.md` jurus per tokoh untuk duel berjurus (`lakon`), laga lincah Kai, kamera `bidik`, gerak halus 24 fps (`kaburGerak`, `lebur`), latar menyala saat puncak (`sorot`), dan bunyi laga otomatis

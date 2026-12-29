@@ -13,16 +13,16 @@ Tiap petarung punya empat bentuk. Datanya di `engine/bentuk.js` (`WUJUD`), bagia
 |---|---|---|---|
 | bara | Bara Terjaga | Lidah Api | Raga Api |
 | tirta | Arus Pasang | Palung | Naga Palung |
-| guntur | Kilat Pertama | Badai Terikat | Harimau Halilintar |
-| bayu | Angin Naik | Pusaran | Serigala Topan |
+| guntur | Kilat Pertama | Badai Terikat | Naga Halilintar |
+| bayu | Angin Naik | Pusaran | Roh Topan |
 | wira | Batu Bangun | Zirah Basal | Tangan Gunung |
 | salju | Es Tipis | Kristal Enam | Raga Es |
 | surya | Cahaya Siang | Zenit | Lingkar Matahari |
 | malam | Bayang Panjang | Gerhana | Jubah Seribu Tangan |
 | rimba | Ranting | Tajuk | Rimba Tua |
 | kawah | Celah Panas | Iblis Obsidian | Ratu Gunung Api |
-| mira | Retak Halus | Seribu Faset | Kucing Seribu Kaca |
-| upas | Bisa | Sisik Racun | Ular Semesta |
+| mira | Retak Halus | Seribu Faset | Kawanan Seribu Kaca |
+| upas | Bisa | Sisik Racun | Sarang Ular |
 | baja | Urat Baja | Tekanan | Empat Lengan |
 | liuk | Pita | Lilitan | Sayap Pita |
 | dalang | Lima Benang | Panggung | Gunungan |

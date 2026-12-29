@@ -1,0 +1,43 @@
+// Color grading dengan aturan pewarnaan animasi. Dipakai bersama oleh episode (sinema.js), klip kanvas (Grader), dan penjelajah dunia.
+// Aturannya:
+// 1. Naskah warna: tiap adegan hanya punya tiga arah warna (bayang, tengah, terang), dipilih dari suasana, bukan dari benda.
+// 2. Bayangan bergeser rona ke warna dingin atau lawan warna cahaya, bukan menjadi hitam. Hitam pekat hanya untuk garis dan mata.
+// 3. Jenuh tertinggi di nada tengah. Di bayangan dalam dan sorot tertinggi warnanya melemah, seperti film.
+// 4. Warna neon dibatasi: kanal yang meluap ditarik ke badan warnanya, jadi efek tetap berwarna dan tidak menjadi bidang putih atau plastik.
+// 5. Kulit dilindungi dari pergeseran supaya wajah tetap terbaca di semua cahaya.
+// 6. Sorot meluber hangat (halasi), pinggir meredup sedikit, butir film berganti 24 kali per detik.
+const hx = (w) => [1, 3, 5].map((i) => parseInt(w.slice(i, i + 2), 16) / 255);
+/** [bayang, tengah, terang, {k: kuat geser, j: jenuh, s: kontras, h: hitam terangkat, e: pajanan}] */
+export const NASKAH = {
+  netral: ['#26314e', '#8c8480', '#fff0d8', {}],
+  merah: ['#3a0a24', '#8a4a44', '#ffb080', { k: 1.1, s: .28 }],
+  pagi: ['#3a4a78', '#a89a8a', '#ffe3b8', { h: .022, s: .16 }], siang: ['#2c4a78', '#8f9088', '#fff4dc', { s: .22 }], senja: ['#2c2a5e', '#a07a68', '#ffcf96', { k: .95, j: .76, s: .26 }], malam: ['#14204e', '#5a6a98', '#cfe0ff', { k: .95, j: .84, s: .22, h: .016 }],
+  api: ['#221c4a', '#98644a', '#ffc98c', { k: 1.0, j: .84, s: .28 }], air: ['#12285a', '#4a86a0', '#e4f6ff', { k: 1.1 }], petir: ['#1c1650', '#74709c', '#f4ecdc', { k: .95, j: .88, s: .28 }], angin: ['#17404a', '#7aa08c', '#f2ffe8', {}], tanah: ['#2e2a44', '#a07a54', '#ffe2b0', { k: 1.05 }], es: ['#22427a', '#8fb0c8', '#fbf6ee', { j: .95, s: .20 }], cahaya: ['#3c3058', '#b8925a', '#fff2c4', { k: 1.05 }], gelap: ['#120c30', '#605878', '#ece2ea', { k: .9, j: .72, s: .38 }],
+  alam: ['#1c3a4c', '#80965a', '#fff0c0', { k: 1.05 }], magma: ['#241238', '#a04a34', '#ffb070', { k: 1.25, s: .32 }], cermin: ['#2c3656', '#98a2b6', '#fffaf2', { j: .90 }], racun: ['#1a2444', '#6e8a48', '#f0f6c0', { k: 1.15, s: .26 }], kuat: ['#1e2044', '#a0604c', '#ffd8b0', { k: 1.1, s: .30 }], lentur: ['#33285a', '#b07a88', '#ffe6d4', {}], manipulasi: ['#201a4c', '#8478a8', '#f2e8ff', { k: 1.1 }], meniru: ['#222c50', '#8892a8', '#f6f6ff', { j: .96 }],
+};
+/** Naskah warna bawaan tiap negeri. */
+export const NEGERI = { dlaga: 'netral', suluh: 'api', arus: 'air', halilintar: 'petir', layang: 'angin', basal: 'tanah', beku: 'es', zenit: 'cahaya', gerhana: 'gelap', tajuk: 'alam', kawah: 'magma', kaca: 'cermin', upas: 'racun', tempa: 'kuat', pita: 'lentur', panggung: 'manipulasi', gema: 'meniru' };
+export const GLSL_GRADE = `uniform vec3 gBay, gTen, gTer; uniform vec4 gK; uniform float gH;
+vec3 nilaiWarna(vec3 c){ vec3 LM = vec3(.299, .587, .114); vec3 a0 = c; c *= gK.w; float l = dot(c, LM);
+  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), sat = (mx - mn) / max(mx, 1e-3), rona = (c.g - c.b) / max(c.r - c.b, 1e-3);
+  float kulit = step(c.g, c.r) * step(c.b, c.g) * smoothstep(.18, .34, rona) * smoothstep(.80, .62, rona) * smoothstep(.10, .22, sat) * smoothstep(.72, .52, sat) * smoothstep(.30, .50, l);
+  float by = 1. - smoothstep(.02, .46, l), tr = smoothstep(.52, .98, l), tg = max(0., 1. - by - tr), k = gK.x * (1. - .62 * kulit);
+  c += ((gBay - dot(gBay, LM)) * by * .20 + (gTen - dot(gTen, LM)) * tg * .13 + (gTer - dot(gTer, LM)) * tr * .16) * k;
+  float l1 = dot(c, LM), j = gK.y * (.86 + .26 * tg - .10 * tr - .06 * by) + .12 * (1. - sat) * tg; c = mix(vec3(l1), c, j);
+  vec3 q = clamp(c, 0., 1.); c = mix(c, q * q * (3. - 2. * q), gK.z);
+  mx = max(c.r, max(c.g, c.b)); float ml = max(0., mx - .92); if (ml > 0.) { float t = ml / (ml + .30); c = mix(c, vec3(dot(c, LM)), t * .22); c *= (.92 + .08 * (1. - exp(-ml * 9.))) / max(mx, 1e-3); }
+  mn = min(c.r, min(c.g, c.b)); mx = max(c.r, max(c.g, c.b)); float s2 = (mx - mn) / max(mx, 1e-3); c = mix(c, vec3(dot(c, LM)), .30 * smoothstep(.80, 1., s2) * smoothstep(.35, .9, mx));
+  c = c * (1. - gH) + (gBay * .55 + .10) * gH; return clamp(c, 0., 1.); }`;
+/** Angka uniform untuk satu naskah, atau campuran dua naskah (k 0..1). */
+export const seragamGrade = (a = 'netral', b = null, k = 0) => { const A = NASKAH[a] || NASKAH.netral, B = NASKAH[b] || A, w = (i) => { const p = hx(A[i]), q = hx(B[i]); return p.map((v, j) => v + (q[j] - v) * k); }, n = (x, d) => { const p = A[3][x] ?? d, q = B[3][x] ?? d; return p + (q - p) * k; }; return { gBay: w(0), gTen: w(1), gTer: w(2), gK: [n('k', 1), n('j', 1), n('s', .20), n('e', 1)], gH: n('h', .006) }; };
+/** Lintasan WebGL untuk gambar kanvas 2D: halasi, grading, pinggir redup, butir film. */
+export class Grader {
+  constructor(w, h) { const q = this.cv = document.createElement('canvas'); q.width = w; q.height = h; const g = this.gl = q.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, antialias: false }), V = '#version 300 es\nprecision highp float; out vec2 u; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); u = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }', mk = (f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; in vec2 u; out vec4 o;\n' + f]]) { const s0 = g.createShader(t); g.shaderSource(s0, s); g.compileShader(s0); if (!g.getShaderParameter(s0, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s0)); g.attachShader(p, s0); } g.linkProgram(p); return p; };
+    this.pB = mk('uniform sampler2D t; uniform vec2 d; uniform float a; void main(){ vec3 s = vec3(0.); float w = 0.; for (int i = -9; i <= 9; i++) { float k = exp(-float(i * i) / 30.); vec3 v = texture(t, u + d * float(i)).rgb; float l = max(v.r, max(v.g, v.b)); s += v * (a > 0. ? smoothstep(a, 1., l) : 1.) * k; w += k; } o = vec4(s / w, 1.); }');
+    this.pA = mk(`uniform sampler2D t, b; uniform float benih, pinggir, butir, luber; ${GLSL_GRADE} float ak(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+      void main(){ vec3 c = texture(t, u).rgb, h = texture(b, u).rgb; c += h * vec3(1., .62, .42) * luber * (1. - c); c = nilaiWarna(c); vec2 e = u - .5; c *= 1. - pinggir * smoothstep(.12, .62, dot(e, e) * 1.25); vec2 px = gl_FragCoord.xy; float n = ak(px + benih * 37.) * .6 + ak(floor(px * .5) + benih * 11.) * .4 - .5, l = dot(c, vec3(.3, .59, .11)); c += n * butir * (1. - abs(l - .42) * 1.1); o = vec4(c, 1.); }`);
+    const tx = (w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); return t; }; this.T = tx(); this.s = [w >> 2, h >> 2]; this.F = [0, 1].map(() => { const t = tx(...this.s), f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); return { t, f }; }); g.bindVertexArray(g.createVertexArray()); }
+  /** Kembalikan kanvas yang sudah dinilai. n = nama naskah atau [a, b, k]; t = detik. */
+  pakai(sumber, n = 'netral', t = 0, o = {}) { const { gl: g, pA, pB, F, s } = this, S = (p, q) => { for (const k in q) { const l = g.getUniformLocation(p, k), v = q[k]; Array.isArray(v) ? g['uniform' + v.length + 'fv'](l, v) : g.uniform1f(l, v); } }, ke = (f, w, h) => { g.bindFramebuffer(g.FRAMEBUFFER, f); g.viewport(0, 0, w, h); g.drawArrays(g.TRIANGLES, 0, 3); }; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.T); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, sumber);
+    g.useProgram(pB); g.uniform1i(g.getUniformLocation(pB, 't'), 0); S(pB, { d: [1.6 / s[0], 0], a: .74 }); ke(F[0].f, ...s); g.bindTexture(g.TEXTURE_2D, F[0].t); S(pB, { d: [0, 1.6 / s[1]], a: 0 }); ke(F[1].f, ...s);
+    g.useProgram(pA); g.bindTexture(g.TEXTURE_2D, this.T); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, F[1].t); g.uniform1i(g.getUniformLocation(pA, 't'), 0); g.uniform1i(g.getUniformLocation(pA, 'b'), 1); const sg = seragamGrade(...[n].flat()), kg = o.k ?? 1; sg.gK = [sg.gK[0] * kg, 1 + (sg.gK[1] - 1) * kg, sg.gK[2] * kg, sg.gK[3]]; S(pA, { ...sg, benih: Math.floor(t * 24) % 97, pinggir: o.pinggir ?? .34, butir: o.butir ?? .030, luber: o.luber ?? .30 }); ke(null, this.cv.width, this.cv.height); return this.cv; } }

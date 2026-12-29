@@ -56,6 +56,8 @@ Semua petarung, Kai, keluarganya, dan warga adalah model 3D: badan dan anggota t
 | `nama.js` | nama tampil; `namaLengkap(id)` untuk perkenalan |
 | `asap.js` | asap, api, dan daun dari simulasi fluida |
 | `auraUnsur.js` | aura tiap kekuatan sebagai unsurnya sendiri |
+| `roh2.js` | naga petir, roh angin kecil, kawanan kucing kristal |
+| `agung.js` | sarang ular, gudang senjata melayang, lengan akar |
 
 Aturan rupa yang sudah disepakati: potongan baju mengikuti pakaian laga anime, bukan rok lebar bermotif atau selempang kain; proporsi berbeda-beda tetapi tidak ada yang gemuk; tangan ramping; partikel hanya pada momen tertentu, selebihnya aura.
 

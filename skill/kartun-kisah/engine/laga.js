@@ -115,6 +115,8 @@ export function jejakLincah(c, g, o, t, W) { const f = o.f, lama = .10; for (con
 
 // ---------- KAMERA BIDIK ----------
 const TINGGI = { mata: 1.52, kepala: 1.42, dada: 1.18, badan: .95, kaki: .35 };
+/** Kamera mengejar (kejar 0..1): mengitari petarung bolak-balik, berganti sisi di tiap benturan, tanpa potongan. Kembalikan sudut kamera (radian) menurut waktu aksi. */
+export function putarKejar(kena, kuat = 1) { const H = []; for (const k of kena) if (k.balas && (!H.length || k.t - H.at(-1) > .30)) H.push(k.t); const M = H.map((_, i) => (i % 2 ? -1 : 1) * (.62 + .38 * Math.abs(sin(i * 12.99 + 1.3)))); return (t) => { let v = -.7; for (let i = 0; i < H.length; i++) { const u = jepit((t - H[i] + .13) / .50); if (u <= 0) break; v = campur(v, M[i], u * u * u * (u * (u * 6 - 15) + 10)); } return .25 * kuat * (v + .10 * sin(t * 1.7)); }; }
 /** bidik: [{t, ikut:'kiri'|'kanan'|'dua', ke:'mata'|'kepala'|'dada'|'badan'|'kaki', lebar:[a,b], dx:[a,b], dy, miring:[a,b], pandang, ayun, pakai:'cambuk'}]
  *  Tiap bidikan berlaku sampai bidikan berikutnya. t memakai waktu aksi, jadi potongan tetap pas walau ada jeda hantaman. */
 export function kameraBidik(B, F, akhir) { const dua = (q, i) => (Array.isArray(q) ? q[i] : q), J = {}, blok = B.map((b, i) => (i && !b.potong ? null : i)); for (let i = 1; i < blok.length; i++) blok[i] ??= blok[i - 1];

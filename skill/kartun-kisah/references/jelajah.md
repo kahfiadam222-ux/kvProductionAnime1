@@ -41,4 +41,8 @@ Bentuk permintaan `wilayah:waktu:sudut`. Waktu `pagi siang senja malam`. Sudut: 
 - Bahan yang membaca pantulan tidak boleh digambar ke tekstur pantulan itu sendiri. `cermin` menggantinya dengan tekstur kosong selama menggambar.
 - Sampel pantulan yang rusak (NaN) menjadi bercak hitam setelah bloom, jadi cahaya keluar dijepit di `bahan3.js`.
 - Volumetrik malam di atas .15 membuat gambar pucat.
-- Warga belum ada di penjelajah, dan adegan episode masih memakai latar `dunia:` dari `scripts/dunia.mjs`.
+- Adegan episode masih memakai latar `dunia:` dari `scripts/dunia.mjs`.
+
+## Detail kota
+`engine/jelajah/rincian3.js` mengisi alun-alun dan jalan: lapak, bangku, pot, gerobak, tong, peti, lentera, panji, serakan daun atau kerikil, dan 84 warga (34 di HP). Tengah alun-alun dan jalur utara sengaja kosong supaya tokoh bisa berdiri di sana.
+Warna akhirnya memakai naskah yang sama dengan video, lihat `tampilan-laga.md`. `scripts/jelajah.mjs` mencetak `GALAT SHADER` bila ada shader yang gagal.

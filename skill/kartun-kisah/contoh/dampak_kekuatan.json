@@ -1,0 +1,3294 @@
+{
+ "gaya": "sinema",
+ "nama": "dampak_kekuatan",
+ "fps": 24,
+ "naskah": [],
+ "durasi": 86.4,
+ "tanpaSubtitle": 1,
+ "modern": 1,
+ "hidup": 1,
+ "kaburGerak": 1,
+ "lebur": 0.15,
+ "musik": {
+  "bpm": 140,
+  "fase": [
+   [
+    0,
+    0.4
+   ],
+   [
+    1.4,
+    0.9
+   ],
+   [
+    85.2,
+    0.3
+   ]
+  ]
+ },
+ "musikDb": -21,
+ "sfxDb": -1,
+ "mantap": 1,
+ "adegan": [
+  {
+   "mulai": 0,
+   "latar": "dunia:halilintar",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "guntur",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "bara",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tigaTaring"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.75,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.3,
+     "n": "hisap",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.8,
+     "n": "hantam_berat",
+     "g": 1.12,
+     "oto": 1
+    },
+    {
+     "t": 0.8,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.871,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.69,
+     "n": "desing_berat",
+     "g": 0.92,
+     "oto": 1
+    },
+    {
+     "t": 0.71,
+     "n": "bilah",
+     "g": 0.49,
+     "oto": 1
+    },
+    {
+     "t": 0.7,
+     "n": "guntur",
+     "g": 0.5,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "guntur",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 2.35,
+   "latar": "dunia:halilintar",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "guntur",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "bara",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tigaTaring"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.75,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.3,
+     "n": "hisap",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.8,
+     "n": "hantam_berat",
+     "g": 1.12,
+     "oto": 1
+    },
+    {
+     "t": 0.8,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.871,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.69,
+     "n": "desing_berat",
+     "g": 0.92,
+     "oto": 1
+    },
+    {
+     "t": 0.71,
+     "n": "bilah",
+     "g": 0.49,
+     "oto": 1
+    },
+    {
+     "t": 0.7,
+     "n": "guntur",
+     "g": 0.5,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "guntur",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 5.15,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bara",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "salju",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "seretApi"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.03,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.36,
+     "n": "desing_berat",
+     "g": 0.6,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "bilah",
+     "g": 0.12,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.68,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "api",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 7.46,
+   "latar": "dunia:basal",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bara",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "salju",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "seretApi"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.03,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.36,
+     "n": "desing_berat",
+     "g": 0.6,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "bilah",
+     "g": 0.12,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.68,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "api",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 10.22,
+   "latar": "dunia:layang",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bayu",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "wira",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "gandaKibas"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.9099999999999999,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.72,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.988,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.4,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "angin",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 12.73,
+   "latar": "dunia:layang",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bayu",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "wira",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "gandaKibas"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.9099999999999999,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.72,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.988,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.4,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "angin",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 15.69,
+   "latar": "dunia:arus",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "tirta",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "kawah",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "pasang"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.98,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.53,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 1.058,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.4,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.42,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.908,
+     "n": "desing_berat",
+     "g": 0.83,
+     "oto": 1
+    },
+    {
+     "t": 0.928,
+     "n": "bilah",
+     "g": 0.39,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "air",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 18.27,
+   "latar": "dunia:arus",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "tirta",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "kawah",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "pasang"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.98,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.53,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 1.058,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.4,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.42,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.908,
+     "n": "desing_berat",
+     "g": 0.83,
+     "oto": 1
+    },
+    {
+     "t": 0.928,
+     "n": "bilah",
+     "g": 0.39,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "air",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 21.3,
+   "latar": "dunia:tajuk",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "rimba",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "guntur",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "akarNaik"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "akar",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 23.63,
+   "latar": "dunia:tajuk",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "rimba",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "guntur",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "akarNaik"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "akar",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 26.41,
+   "latar": "dunia:upas",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "upas",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "baja",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "gigitUlar"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 1.25,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.58,
+     "n": "hantam",
+     "g": 0.85,
+     "oto": 1
+    },
+    {
+     "t": 1.088,
+     "n": "hantam",
+     "g": 0.85,
+     "oto": 1
+    },
+    {
+     "t": 1.356,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "desis",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 29.26,
+   "latar": "dunia:upas",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "upas",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "baja",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "gigitUlar"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 1.25,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.58,
+     "n": "hantam",
+     "g": 0.85,
+     "oto": 1
+    },
+    {
+     "t": 1.088,
+     "n": "hantam",
+     "g": 0.85,
+     "oto": 1
+    },
+    {
+     "t": 1.356,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "desis",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 32.56,
+   "latar": "dunia:kaca",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bara",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "mira",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "seretApi"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.03,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.36,
+     "n": "desing_berat",
+     "g": 0.6,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "bilah",
+     "g": 0.12,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.68,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "api",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 34.87,
+   "latar": "dunia:kaca",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "bara",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "mira",
+     "x": 1.4,
+     "bentuk": 3
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "seretApi"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.03,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.36,
+     "n": "desing_berat",
+     "g": 0.6,
+     "oto": 1
+    },
+    {
+     "t": 0.38,
+     "n": "bilah",
+     "g": 0.12,
+     "oto": 1
+    },
+    {
+     "t": 0.66,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.68,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "api",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 37.63,
+   "latar": "dunia:panggung",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "rimba",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "liuk",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "akarNaik"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.73,
+     "n": "kibas",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.75,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "akar",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 39.96,
+   "latar": "dunia:panggung",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "rimba",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "liuk",
+     "x": 1.4,
+     "bentuk": 3
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "akarNaik"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.73,
+     "n": "kibas",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.75,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "akar",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 42.74,
+   "latar": "dunia:tempa",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "wira",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "surya",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "sapuPalu"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.8799999999999999,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.7,
+     "n": "hantam",
+     "g": 0.91,
+     "oto": 1
+    },
+    {
+     "t": 0.958,
+     "n": "hantam_berat",
+     "g": 1.09,
+     "oto": 1
+    },
+    {
+     "t": 0.958,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.029,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.62,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.848,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.868,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "batu",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 45.22,
+   "latar": "dunia:tempa",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "wira",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "surya",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "sapuPalu"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.8799999999999999,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.7,
+     "n": "hantam",
+     "g": 0.91,
+     "oto": 1
+    },
+    {
+     "t": 0.958,
+     "n": "hantam_berat",
+     "g": 1.09,
+     "oto": 1
+    },
+    {
+     "t": 0.958,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.029,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.62,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.848,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.868,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "batu",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 48.15,
+   "latar": "dunia:beku",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "salju",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "bayu",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "barisEs"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.46,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.48,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "beku",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 50.46,
+   "latar": "dunia:beku",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "salju",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "bayu",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "barisEs"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.46,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.48,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "beku",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 53.22,
+   "latar": "dunia:zenit",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "surya",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "malam",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "satuPanah"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam",
+     "g": 0.94,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "suci",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 55.55,
+   "latar": "dunia:zenit",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "surya",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "malam",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "satuPanah"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.73,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam",
+     "g": 0.94,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "suci",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 58.33,
+   "latar": "dunia:gerhana",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "malam",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "surya",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "sabitGelap"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.8300000000000001,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.88,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.62,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "hampa",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 60.76,
+   "latar": "dunia:gerhana",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "malam",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "surya",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "sabitGelap"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.8300000000000001,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.88,
+     "n": "hantam",
+     "g": 0.97,
+     "oto": 1
+    },
+    {
+     "t": 0.62,
+     "n": "desing_berat",
+     "g": 0.8,
+     "oto": 1
+    },
+    {
+     "t": 0.64,
+     "n": "bilah",
+     "g": 0.35,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "hampa",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 63.64,
+   "latar": "dunia:kawah",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "kawah",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "upas",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "belah"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.06,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.67,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.69,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.796,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "lava",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 65.95,
+   "latar": "dunia:kawah",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "kawah",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "upas",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "belah"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.71,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.76,
+     "n": "hantam_berat",
+     "g": 1.06,
+     "oto": 1
+    },
+    {
+     "t": 0.76,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.67,
+     "n": "desing_berat",
+     "g": 0.86,
+     "oto": 1
+    },
+    {
+     "t": 0.69,
+     "n": "bilah",
+     "g": 0.42,
+     "oto": 1
+    },
+    {
+     "t": 0.796,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.5,
+     "n": "lava",
+     "g": 0.55,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 68.71,
+   "latar": "dunia:suluh",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "dalang",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "tirta",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tigaIsyarat"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 1.47,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam_ringan",
+     "g": 0.79,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "hantam_berat",
+     "g": 1.07,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 71.78,
+   "latar": "dunia:suluh",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "dalang",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "tirta",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tigaIsyarat"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 1.47,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.78,
+     "n": "hantam_ringan",
+     "g": 0.79,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "hantam_berat",
+     "g": 1.07,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.52,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 75.3,
+   "latar": "dunia:pita",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "baja",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "dalang",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "empat"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.94,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.485,
+     "n": "hantam_ringan",
+     "g": 0.83,
+     "oto": 1
+    },
+    {
+     "t": 0.615,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.803,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 1.046,
+     "n": "hantam_berat",
+     "g": 1.1,
+     "oto": 1
+    },
+    {
+     "t": 1.046,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.117,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.45,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.47,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.57,
+     "n": "desing_berat",
+     "g": 0.74,
+     "oto": 1
+    },
+    {
+     "t": 0.59,
+     "n": "bilah",
+     "g": 0.28,
+     "oto": 1
+    },
+    {
+     "t": 0.758,
+     "n": "desing_berat",
+     "g": 0.74,
+     "oto": 1
+    },
+    {
+     "t": 0.778,
+     "n": "bilah",
+     "g": 0.28,
+     "oto": 1
+    },
+    {
+     "t": 0.966,
+     "n": "desing_berat",
+     "g": 0.89,
+     "oto": 1
+    },
+    {
+     "t": 0.986,
+     "n": "bilah",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.996,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 77.84,
+   "latar": "dunia:pita",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "baja",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "dalang",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "empat"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.94,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.485,
+     "n": "hantam_ringan",
+     "g": 0.83,
+     "oto": 1
+    },
+    {
+     "t": 0.615,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.803,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 1.046,
+     "n": "hantam_berat",
+     "g": 1.1,
+     "oto": 1
+    },
+    {
+     "t": 1.046,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 1.117,
+     "n": "gemuruh",
+     "g": 0.7,
+     "oto": 1
+    },
+    {
+     "t": 0.45,
+     "n": "desing_berat",
+     "g": 0.71,
+     "oto": 1
+    },
+    {
+     "t": 0.47,
+     "n": "bilah",
+     "g": 0.24,
+     "oto": 1
+    },
+    {
+     "t": 0.57,
+     "n": "desing_berat",
+     "g": 0.74,
+     "oto": 1
+    },
+    {
+     "t": 0.59,
+     "n": "bilah",
+     "g": 0.28,
+     "oto": 1
+    },
+    {
+     "t": 0.758,
+     "n": "desing_berat",
+     "g": 0.74,
+     "oto": 1
+    },
+    {
+     "t": 0.778,
+     "n": "bilah",
+     "g": 0.28,
+     "oto": 1
+    },
+    {
+     "t": 0.966,
+     "n": "desing_berat",
+     "g": 0.89,
+     "oto": 1
+    },
+    {
+     "t": 0.986,
+     "n": "bilah",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.996,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 80.83,
+   "latar": "dunia:gema",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "gema",
+     "x": -1.4,
+     "bentuk": 1
+    },
+    "kanan": {
+     "id": "guntur",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tiru"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.6,
+      3.4
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.96,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      3.2,
+      3
+     ],
+     "dy": 0.1,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.52,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.768,
+     "n": "hantam",
+     "g": 0.91,
+     "oto": 1
+    },
+    {
+     "t": 1.066,
+     "n": "hantam_berat",
+     "g": 1.06,
+     "oto": 1
+    },
+    {
+     "t": 1.066,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.45,
+     "n": "desing_berat",
+     "g": 0.72,
+     "oto": 1
+    },
+    {
+     "t": 0.47,
+     "n": "bilah",
+     "g": 0.26,
+     "oto": 1
+    },
+    {
+     "t": 0.718,
+     "n": "desing_berat",
+     "g": 0.77,
+     "oto": 1
+    },
+    {
+     "t": 0.738,
+     "n": "bilah",
+     "g": 0.32,
+     "oto": 1
+    },
+    {
+     "t": 0.956,
+     "n": "desing_berat",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.976,
+     "n": "bilah",
+     "g": 0.44,
+     "oto": 1
+    },
+    {
+     "t": 1.102,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  },
+  {
+   "mulai": 83.39,
+   "latar": "dunia:gema",
+   "wargaBawaan": 0,
+   "burung": 0,
+   "udara": "debu",
+   "fokus": 4.5,
+   "lakon": {
+    "kiri": {
+     "id": "gema",
+     "x": -1.4,
+     "bentuk": 3
+    },
+    "kanan": {
+     "id": "guntur",
+     "x": 1.4,
+     "bentuk": 1
+    },
+    "urut": [
+     {
+      "t": 0.2,
+      "siapa": "kiri",
+      "jurus": "tiru"
+     }
+    ],
+    "dampak": 1
+   },
+   "bidik": [
+    {
+     "t": 0,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.5,
+      4.3
+     ],
+     "dy": 0.2,
+     "miring": [
+      0.03,
+      -0.02
+     ],
+     "pandang": -0.15
+    },
+    {
+     "t": 0.96,
+     "ikut": "dua",
+     "ke": "badan",
+     "lebar": [
+      4.1,
+      3.9
+     ],
+     "dy": 0.25,
+     "miring": [
+      -0.05,
+      0.03
+     ],
+     "pandang": -0.12,
+     "alir": 0.3
+    }
+   ],
+   "kejar": 0.45,
+   "sfx": [
+    {
+     "t": 0.52,
+     "n": "hantam",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.768,
+     "n": "hantam",
+     "g": 0.91,
+     "oto": 1
+    },
+    {
+     "t": 1.066,
+     "n": "hantam_berat",
+     "g": 1.06,
+     "oto": 1
+    },
+    {
+     "t": 1.066,
+     "n": "kilatan",
+     "g": 0.45,
+     "oto": 1
+    },
+    {
+     "t": 0.45,
+     "n": "desing_berat",
+     "g": 0.72,
+     "oto": 1
+    },
+    {
+     "t": 0.47,
+     "n": "bilah",
+     "g": 0.26,
+     "oto": 1
+    },
+    {
+     "t": 0.718,
+     "n": "desing_berat",
+     "g": 0.77,
+     "oto": 1
+    },
+    {
+     "t": 0.738,
+     "n": "bilah",
+     "g": 0.32,
+     "oto": 1
+    },
+    {
+     "t": 0.956,
+     "n": "desing_berat",
+     "g": 0.88,
+     "oto": 1
+    },
+    {
+     "t": 0.976,
+     "n": "bilah",
+     "g": 0.44,
+     "oto": 1
+    },
+    {
+     "t": 1.102,
+     "n": "batu",
+     "g": 0.7,
+     "oto": 1
+    }
+   ]
+  }
+ ]
+}
