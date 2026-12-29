@@ -1,0 +1,350 @@
+[
+ {
+  "s": "narator",
+  "teks": "Malam itu, pendekar Halilintar akhirnya menampakkan wajahnya.",
+  "mulai": 0.3,
+  "selesai": 4.15
+ },
+ {
+  "s": "narator",
+  "teks": "Namanya Kenshin Kurogane.",
+  "mulai": 4.8,
+  "selesai": 6.67
+ },
+ {
+  "s": "kenshin",
+  "teks": "Aku sudah lihat patok itu. Kamu tidak bohong.",
+  "mulai": 7.32,
+  "selesai": 10.12
+ },
+ {
+  "s": "kai",
+  "teks": "Jadi sekarang kamu percaya?",
+  "mulai": 10.77,
+  "selesai": 12.6
+ },
+ {
+  "s": "kenshin",
+  "teks": "Belum. Aku cuma berhenti percaya pada mereka.",
+  "mulai": 13.25,
+  "selesai": 16.03
+ },
+ {
+  "s": "kai",
+  "teks": "Itu sudah cukup.",
+  "mulai": 16.68,
+  "selesai": 17.91
+ },
+ {
+  "s": "kenshin",
+  "teks": "Cukup untuk apa?",
+  "mulai": 18.56,
+  "selesai": 19.55
+ },
+ {
+  "s": "kai",
+  "teks": "Untuk mencari siapa yang membukakan pintu.",
+  "mulai": 20.2,
+  "selesai": 22.55
+ },
+ {
+  "s": "narator",
+  "teks": "Besok paginya, orang-orang mulai saling curiga.",
+  "mulai": 24.15,
+  "selesai": 26.96
+ },
+ {
+  "s": "warga",
+  "teks": "Pasti pedagang dari luar!",
+  "mulai": 27.61,
+  "selesai": 29.19
+ },
+ {
+  "s": "warga",
+  "teks": "Kalian lihat sendiri, Kai jalan ke arah musuh.",
+  "mulai": 29.84,
+  "selesai": 32.45
+ },
+ {
+  "s": "kyui",
+  "teks": "Kai, mereka menuduhmu. Kamu diam saja?",
+  "mulai": 33.1,
+  "selesai": 35.88
+ },
+ {
+  "s": "kai",
+  "teks": "Kalau aku marah, pembocornya menang.",
+  "mulai": 36.53,
+  "selesai": 38.73
+ },
+ {
+  "s": "kyui",
+  "teks": "Terus kita mau apa?",
+  "mulai": 39.38,
+  "selesai": 40.65
+ },
+ {
+  "s": "kai",
+  "teks": "Balik ke bukit.",
+  "mulai": 41.3,
+  "selesai": 42.04
+ },
+ {
+  "s": "narator",
+  "teks": "Di sana patoknya masih berdiri. Tapi ada yang aneh.",
+  "mulai": 43.64,
+  "selesai": 47.37
+ },
+ {
+  "s": "kyui",
+  "teks": "Lihat. Semuanya lurus, satu garis.",
+  "mulai": 48.02,
+  "selesai": 50.51
+ },
+ {
+  "s": "kai",
+  "teks": "Tepat di atas jalur kristal.",
+  "mulai": 51.16,
+  "selesai": 52.74
+ },
+ {
+  "s": "kenshin",
+  "teks": "Memangnya siapa yang tahu jalur itu?",
+  "mulai": 53.39,
+  "selesai": 55.05
+ },
+ {
+  "s": "kyui",
+  "teks": "Warga Dlaga saja tidak tahu.",
+  "mulai": 55.7,
+  "selesai": 57.49
+ },
+ {
+  "s": "kai",
+  "teks": "Penambang tidak mungkin menebak setepat ini.",
+  "mulai": 58.14,
+  "selesai": 60.33
+ },
+ {
+  "s": "kenshin",
+  "teks": "Berarti mereka diberi tahu.",
+  "mulai": 60.98,
+  "selesai": 62.68
+ },
+ {
+  "s": "kyui",
+  "teks": "Tunggu. Di tanah ini ada jejak.",
+  "mulai": 63.33,
+  "selesai": 65.23
+ },
+ {
+  "s": "kenshin",
+  "teks": "Bukan sepatu prajurit.",
+  "mulai": 65.88,
+  "selesai": 67.06
+ },
+ {
+  "s": "kai",
+  "teks": "Itu sandal anyaman. Buatan Dlaga.",
+  "mulai": 67.71,
+  "selesai": 69.96
+ },
+ {
+  "s": "narator",
+  "teks": "Tanah di bawah mereka bergetar. Mesin gali Tempa naik dari sisi timur.",
+  "mulai": 71.56,
+  "selesai": 75.54
+ },
+ {
+  "s": "komandan",
+  "teks": "Minggir! Bukit ini sudah punya pemilik.",
+  "mulai": 76.19,
+  "selesai": 79.14
+ },
+ {
+  "s": "kai",
+  "teks": "Pemiliknya tidur di kampung bawah. Kalian belum tanya mereka.",
+  "mulai": 79.79,
+  "selesai": 82.87
+ },
+ {
+  "s": "komandan",
+  "teks": "Nyalakan cahaya. Habisi.",
+  "mulai": 83.52,
+  "selesai": 85.33
+ },
+ {
+  "s": "kai",
+  "teks": "Kenshin, kamu percaya aku?",
+  "mulai": 85.98,
+  "selesai": 87.66
+ },
+ {
+  "s": "kenshin",
+  "teks": "Sudah kubilang, belum.",
+  "mulai": 88.31,
+  "selesai": 90.07
+ },
+ {
+  "s": "kai",
+  "teks": "Bagus. Awasi aku terus, tapi sambil bantu.",
+  "mulai": 90.72,
+  "selesai": 93.86
+ },
+ {
+  "s": "kenshin",
+  "teks": "Kamu banyak bicara untuk orang tanpa pedang.",
+  "mulai": 94.51,
+  "selesai": 96.83
+ },
+ {
+  "s": "kai",
+  "teks": "Makanya aku pinjam pedangmu.",
+  "mulai": 97.48,
+  "selesai": 99.16
+ },
+ {
+  "s": "narator",
+  "teks": "Satu tebasan, lampu pertama mati.",
+  "mulai": 100.76,
+  "selesai": 102.97
+ },
+ {
+  "s": "kyui",
+  "teks": "Kai, kiri!",
+  "mulai": 103.62,
+  "selesai": 104.54
+ },
+ {
+  "s": "kenshin",
+  "teks": "Menunduk!",
+  "mulai": 105.19,
+  "selesai": 105.76
+ },
+ {
+  "s": "narator",
+  "teks": "Dua tebasan, roda mesin gali terbelah.",
+  "mulai": 106.41,
+  "selesai": 108.91
+ },
+ {
+  "s": "kenshin",
+  "teks": "Masih ada lima mesin. Aku tidak bisa menahan semuanya.",
+  "mulai": 109.56,
+  "selesai": 112.67
+ },
+ {
+  "s": "kai",
+  "teks": "Tidak usah. Tahan mereka sampai hitungan dua puluh.",
+  "mulai": 113.32,
+  "selesai": 116.03
+ },
+ {
+  "s": "kenshin",
+  "teks": "Kamu mau ke mana?",
+  "mulai": 116.68,
+  "selesai": 117.62
+ },
+ {
+  "s": "kai",
+  "teks": "Ke pintu air.",
+  "mulai": 118.27,
+  "selesai": 119.07
+ },
+ {
+  "s": "kyui",
+  "teks": "Tanah bukit ini lunak kalau basah!",
+  "mulai": 119.72,
+  "selesai": 121.58
+ },
+ {
+  "s": "kai",
+  "teks": "Dan mereka tidak tahu itu.",
+  "mulai": 122.23,
+  "selesai": 123.97
+ },
+ {
+  "s": "kenshin",
+  "teks": "Delapan belas. Cepat, Kai!",
+  "mulai": 124.62,
+  "selesai": 126.26
+ },
+ {
+  "s": "kai",
+  "teks": "Sekarang!",
+  "mulai": 126.91,
+  "selesai": 127.66
+ },
+ {
+  "s": "narator",
+  "teks": "Air turun dan mesin Tempa amblas sampai setengah badan.",
+  "mulai": 129.26,
+  "selesai": 132.24
+ },
+ {
+  "s": "komandan",
+  "teks": "Mundur! Semua mundur!",
+  "mulai": 132.89,
+  "selesai": 134.67
+ },
+ {
+  "s": "kenshin",
+  "teks": "Kamu tidak membunuh satu orang pun.",
+  "mulai": 135.32,
+  "selesai": 137.28
+ },
+ {
+  "s": "kai",
+  "teks": "Mereka cuma disuruh.",
+  "mulai": 137.93,
+  "selesai": 139.23
+ },
+ {
+  "s": "narator",
+  "teks": "Malam itu, Kai membuka lagi catatan sejarah tua.",
+  "mulai": 140.83,
+  "selesai": 143.96
+ },
+ {
+  "s": "kai",
+  "teks": "Halaman jalur kristal. Ada bekas lipatan.",
+  "mulai": 144.61,
+  "selesai": 147.14
+ },
+ {
+  "s": "kyui",
+  "teks": "Itu bukan lipatanku.",
+  "mulai": 147.79,
+  "selesai": 149.03
+ },
+ {
+  "s": "kai",
+  "teks": "Bukan lipatanku juga.",
+  "mulai": 149.68,
+  "selesai": 151.03
+ },
+ {
+  "s": "kyui",
+  "teks": "Kai, siapa lagi yang pernah baca halaman ini?",
+  "mulai": 151.68,
+  "selesai": 154.09
+ },
+ {
+  "s": "kai",
+  "teks": "Cuma satu orang.",
+  "mulai": 154.74,
+  "selesai": 155.66
+ },
+ {
+  "s": "kyui",
+  "teks": "Siapa?",
+  "mulai": 156.31,
+  "selesai": 156.88
+ },
+ {
+  "s": "kai",
+  "teks": "Orang yang kemarin makan malam di rumah kita.",
+  "mulai": 157.53,
+  "selesai": 159.81
+ }
+]
