@@ -99,6 +99,8 @@ for (const berkas of files) {
       }
       if (s.drone.kilatan?.length) jmlKilasanTransisi++;
       for (const a of s.drone.aktor || []) {
+        if (!a.pindah && !a.jalur && ((a.laku || []).some((l) => /^~(jalan|lari)/.test(l[1])) || ['jalan', 'pikul', 'panggul', 'gerobak', 'lari'].includes(a.kerja) && !a.laku))
+          peringatan.push(`Adegan #${idx + 1} (${s.drone.nama || 'drone'}): ${a.nama || a.tokoh || 'tokoh'} berjalan/berlari di tempat. Beri 'pindah' atau 'jalur', atau ganti dengan gerakan diam.`);
         if (a.toleh !== undefined || JSON.stringify(a.laku || []).match(/alis|mata|mulut|kaget|sinis|riang|lesu/)) {
           jmlEkspresi++;
         }
