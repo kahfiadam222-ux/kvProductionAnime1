@@ -23,6 +23,17 @@ Setiap kali membuat, merevisi, atau merender episode/video di repository ini, pa
 6. **Kecepatan Non-Linear, Speed-Ramp, Hit-Stop, & 24 FPS Rana 180°**:
    - Gunakan gerak `"cepat"`, `"masuk"`, `"pantul"` (hindari `"lurus"` pada pukulan), pasang `lakon.lambat` & `lakon.henti` (`2–4` frame *hit-stop* terpisah dari `guncang` kamera), dan **wajib aktifkan `"kaburGerak": 1`** pada render akhir `24 fps` / `30 fps`.
 
+## Aturan Grafik (Semua Episode)
+
+1. **Bangunan tidak boleh polos**: tekstur permukaan (serat kayu, bata, genteng, batu, plester retak, lumut), ornamen (kusen, daun jendela, tiang, kanopi, atap berlapis), benda penghuni (pot, jemuran, papan nama, lentera, tumpukan barang), dan bekas pemakaian (noda, tambalan, rumput di sela). Sudah terpasang lewat `hias()` di `engine/dunia/kota.js`.
+2. **Gaya**: desa yang agak modern, tidak terlalu kekinian, motif tidak ramai.
+3. **Alam rinci**: daun, kayu, air, rumput, tanah, dan batu tidak boleh berupa bidang rata. Sebar kerikil, batu berlumut, rumpun rumput, bunga liar, semak, dan daun gugur (`engine/jelajah/alam.js`, otomatis di setiap bidikan dunia).
+4. **Partikel**: tiap adegan dunia punya partikel udara sesuai waktu (daun dan serbuk, kunang-kunang, bara), ditambah percikan pada aksi.
+5. **Render**: texture dan normal mapping, shadow mapping, depth of field pada momen penting, parallax, camera projection, sprite animation, color grading dan shading yang pas. Kain bertekstur, tidak licin.
+6. **Tokoh bicara**: mulut gaya anime mengikuti suara (`aktor.bicara`), diam saat narator, disertai alis, kedipan, anggukan, dan gerak tangan tanpa siku tertekuk aneh.
+7. **Lokasi**: satu episode memakai beberapa lokasi syuting, bukan satu tempat saja.
+8. **Periksa sebelum dikirim**: gerakan ngawur, anggota badan tertekuk, benda tidak terpegang, warna dan bayangan. Durasi akhir di bawah 179 detik termasuk penutup.
+
 ## Gerbang Pemeriksaan Wajib Sebelum Render Penuh
 Selalu jalankan perintah ini dan pastikan lulus sebelum merender MP4 penuh:
 ```bash
