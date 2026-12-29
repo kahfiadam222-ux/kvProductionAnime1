@@ -1,0 +1,386 @@
+DAFTAR PROMPT SFX @kv1media
+Setelan ElevenLabs Sound Effects: durasi sesuai angka, prompt influence 45%, looping hanya untuk suasana kota.
+
+
+== SENJATA ==
+
+Tebasan katana cepat  |  bilah_katana  |  1 detik
+Fast katana slash whoosh with a sharp bright metallic ring, dry, close, punchy, no music
+
+Tebasan dua pedang beruntun  |  bilah_ganda  |  1.2 detik
+Two rapid sword slashes in quick succession, sharp air cuts, thin steel ring, dry, no music
+
+Cabut pedang dari sarung  |  tarik_pedang  |  1.2 detik
+Katana drawn slowly from wooden scabbard then a crisp metallic shing, close, clean, no music
+
+Pedang masuk sarung, klik  |  sarung_klik  |  0.8 detik
+Katana sliding into scabbard ending with a small precise click, very dry, close, no music
+
+Ayunan golok api besar  |  golok_besar  |  1.4 detik
+Huge heavy greatsword swing, deep low air whoosh with fire trailing behind it, no music
+
+Ayunan palu raksasa  |  palu_ayun  |  1.4 detik
+Giant stone hammer swinging through the air, very low heavy whoosh, massive weight, no music
+
+Palu menghantam tanah  |  palu_hantam  |  2.5 detik
+Massive hammer smashing the ground, crunchy rock cracking, deep sub bass boom, small debris falling, no music
+
+Ayunan sabit gelap  |  sabit_ayun  |  1.3 detik
+Large scythe sweeping in a wide arc, thin sharp air cut with a dark eerie tail, no music
+
+Tusukan trisula atau tombak  |  tombak_tusuk  |  1 detik
+Fast spear thrust, quick piercing air stab with a short metallic tip ring, no music
+
+Tali busur ditarik  |  panah_tarik  |  1.5 detik
+Bow string being drawn back slowly, wooden creak and rising tension, close, no music
+
+Panah cahaya lepas  |  panah_lepas  |  1.2 detik
+Bow string snap release, then a glowing magical arrow flying away with a long bright shimmering trail, no music
+
+Kipas perang mengibas  |  kipas_kibas  |  1 detik
+Large war fan snapping open and sweeping, sharp fabric flap and strong wind gust, no music
+
+Rantai dilempar dan melilit  |  rantai_lempar  |  1.6 detik
+Metal chain thrown fast, rattling links whipping through the air then wrapping tight, no music
+
+Lecutan pita lentur  |  cambuk_lecut  |  1 detik
+Long leather whip swinging through the air with a clear swish and then one loud whip crack with a short echo, no music
+
+Tongkat kayu berputar  |  tongkat_putar  |  1.5 detik
+Wooden staff spinning fast, repeating rhythmic whooshes speeding up, no music
+
+Dua pedang beradu  |  adu_bilah  |  1.2 detik
+Two swords clashing hard, bright metal impact with sparks and ringing tail, no music
+
+Tangkisan senjata berat  |  tangkis_berat  |  1.4 detik
+Heavy weapon block, deep metal clang, strong resonance, sparks, no music
+
+
+== BENTURAN ==
+
+Pukulan tinju padat  |  tonjok  |  0.8 detik
+Hard punch impact to the body, tight thick thud with a snap, dry, close, no music
+
+Tendangan memutar mengenai badan  |  tendang  |  1 detik
+Spinning kick whoosh ending in a heavy body impact, tight and punchy, no music
+
+Pukulan ke atas dengan dentum  |  uppercut  |  1.2 detik
+Powerful uppercut impact, sharp crack followed by a short deep bass boom, no music
+
+Hantaman pamungkas  |  hantam_pamungkas  |  3 detik
+Cinematic finishing blow, short silence then an enormous explosive impact with deep sub bass and long rumbling tail, no music
+
+Dentum rendah untuk lapisan  |  dentam  |  1.5 detik
+Deep clean sub bass impact boom, very low, short attack, smooth decay, no music
+
+Gelombang kejut meluas  |  gelombang_kejut  |  2.5 detik
+Shockwave blast expanding outward across the ground, deep boom then rushing air and dust, no music
+
+Badan terpental dan jatuh  |  terpental  |  1.8 detik
+Body flying backwards through the air then crashing and rolling on dirt ground, no music
+
+Menabrak dan menghancurkan tembok  |  tembus_tembok  |  2.5 detik
+Body crashing through a stone wall, bricks bursting and rubble falling, no music
+
+
+== GERAK ==
+
+Lari cepat di tanah  |  lari_tanah  |  2 detik
+Fast light footsteps sprinting on dirt, close, dry, no music
+
+Melesat dalam sekejap  |  lesat  |  0.8 detik
+Super fast dash burst, short sharp air whoosh, tight, no music
+
+Lompatan kuat  |  lompat  |  0.9 detik
+Powerful jump takeoff, foot push and quick upward air whoosh, no music
+
+Mendarat keras  |  mendarat_kuat  |  1.2 detik
+Heavy superhero landing on dirt, solid thud with dust and small stones, no music
+
+Jubah berkibar  |  jubah_kibas  |  1.8 detik
+Heavy cloth cape flapping in strong wind, close, detailed fabric, no music
+
+Kaki terseret mengerem  |  seret_kaki  |  1.3 detik
+Shoes skidding to a stop on gravel and dirt, sliding friction, no music
+
+
+== UNSUR ==
+
+Petir menyambar  |  petir_serang  |  2.2 detik
+Close lightning strike, violent electric crack then rolling thunder, no music
+
+Lawan tersetrum  |  setrum  |  1.8 detik
+Strong electric shock buzzing and crackling around a body, unstable arcs, no music
+
+Semburan api besar  |  api_semburan  |  2.2 detik
+Large fire blast erupting, roaring flames bursting forward, deep and hot, no music
+
+Lawan terbakar  |  api_bakar  |  2 detik
+Flames wrapping around a target, fierce crackling fire and hiss, no music
+
+Ombak menghantam  |  air  |  2.4 detik
+Huge wave crashing down hard, heavy water impact and splashing foam, no music
+
+Tergulung dan tenggelam  |  tenggelam  |  2.4 detik
+Pulled underwater inside a swirling whirlpool, muffled deep water and rushing bubbles, no music
+
+Hempasan angin  |  angin  |  2 detik
+Violent wind blast pushing everything away, powerful gust with a howling tail, no music
+
+Angin puyuh  |  angin_pusar  |  3 detik
+Small tornado spinning fast, whirling wind and flying leaves, no music
+
+Tanah pecah dan batu naik  |  batu_naik  |  2.4 detik
+Ground splitting open, thick rock slabs rising and grinding, deep earthquake rumble, no music
+
+Es membeku cepat  |  beku  |  1.8 detik
+Ice freezing rapidly over a surface, crisp crackling frost spreading and tightening, no music
+
+Es pecah berhamburan  |  es_pecah  |  1.6 detik
+Thick ice shattering into many sharp pieces, bright crisp crack and falling shards, no music
+
+Cahaya suci turun  |  suci  |  2.4 detik
+Radiant holy light beam descending, bright shimmering swell and warm resonant impact, no music
+
+Tangan bayangan mencengkeram  |  bayangan  |  2.4 detik
+Dark shadow hands crawling and grabbing, low distorted suction and whispery drone, no music
+
+Akar tumbuh dan mengikat  |  akar  |  2.2 detik
+Thick tree roots bursting from soil and twisting tight, creaking wood and cracking earth, no music
+
+Daun tajam berputar  |  daun_badai  |  2 detik
+Swarm of sharp leaves swirling fast, dry rustling and slicing air, no music
+
+Magma meletus  |  lava  |  2.8 detik
+Magma erupting from cracked ground, deep volcanic burst, thick bubbling lava and falling rocks, no music
+
+Kabut racun menyebar  |  racun  |  2.2 detik
+Toxic gas hissing out and spreading, wet bubbling poison and corrosive sizzle, no music
+
+Cairan racun menggelegak  |  racun_cair  |  2 detik
+Thick poisonous liquid bubbling and dripping, wet and sticky, no music
+
+Cermin pecah  |  kaca  |  1.8 detik
+Large mirror shattering, sharp crystalline crack and glass shards ringing on the floor, no music
+
+Serangan terpantul cermin  |  cermin_pantul  |  1.6 detik
+Energy attack hitting magical glass and reflecting back, crystal ping and reversed swoosh, no music
+
+Benang menegang dan mengikat  |  benang  |  1.8 detik
+Many thin metal wires shooting out one after another, long high pitched zipping strings, then all pulled tight with a ringing tense twang, no music
+
+Badan lentur memantul  |  lentur  |  1.2 detik
+Tight elastic band stretching far then snapping back quickly, rubbery and punchy, no music
+
+Ledakan tenaga dalam  |  tenaga  |  2 detik
+Raw power burst from the body, deep air pressure boom and vibrating ground, no music
+
+Kekuatan ditiru  |  gaung  |  2.2 detik
+Magical echo copying a sound, reversed swell then three pulsing resonant waves, no music
+
+
+== ROH ==
+
+Naga petir meraung  |  roh_naga_raung  |  3 detik
+Spectral lightning dragon roar, deep monstrous growl layered with crackling electricity, no music
+
+Naga petir menghantam  |  roh_naga_serang  |  2.6 detik
+Lightning dragon diving and striking, fast electric rush, huge thunder impact, no music
+
+Naga air meraung  |  roh_air_raung  |  3 detik
+Giant water dragon roar, deep bellow gurgling through rushing water, no music
+
+Naga air menghantam  |  roh_air_serang  |  2.8 detik
+Water dragon surging forward and crashing down, massive wave impact and heavy spray, no music
+
+Roh angin datang  |  roh_angin_muncul  |  2.2 detik
+Wind spirit appearing, airy whistling call with soft breathy swirl, no music
+
+Roh angin menerjang  |  roh_angin_serang  |  2 detik
+Three wind spirits rushing past fast, sharp howling gusts and slicing air, no music
+
+Kucing kaca muncul  |  roh_kucing_muncul  |  2 detik
+Ghostly cat growl made of ringing crystal, glassy shimmer and soft hiss, no music
+
+Kucing kaca mencakar  |  roh_kucing_serang  |  2 detik
+Glass cats pouncing, quick claw slashes with sharp crystal breaking and a snarl, no music
+
+Kawanan ular mendesis  |  roh_ular_muncul  |  2.4 detik
+Many snakes hissing together, slithering scales on stone, menacing and close, no music
+
+Ular racun menggigit  |  roh_ular_serang  |  1.8 detik
+Snakes striking fast, sharp hiss, quick bite snaps and wet venom sizzle, no music
+
+Roh kembali ke pemilik  |  roh_pulang  |  1.8 detik
+Spirit energy being pulled back into a body, reversed ghostly suction ending in a soft thump, no music
+
+
+== KELEBAT EVOLUSI ==
+
+Lenyap seketika  |  kelebat_lenyap  |  0.7 detik
+Teleport vanish, quick reverse suction and a tiny sharp air pop, no music
+
+Muncul di titik lain  |  kelebat_muncul  |  0.7 detik
+Teleport reappear, sudden air burst snap with a bright energy flick, no music
+
+Pindah sekejap dengan petir  |  kelebat_petir  |  0.8 detik
+Instant electric teleport, tight lightning zap and crackle, no music
+
+Pindah lewat cermin  |  kelebat_kaca  |  0.9 detik
+Teleport through a mirror, quick glass shimmer and tiny crystal crack, no music
+
+Pindah lewat bayangan  |  kelebat_bayang  |  0.9 detik
+Sinking into shadow and reappearing, dark smoky whoosh, no music
+
+Evolusi pertama  |  evolusi_1  |  2.5 detik
+Power up transformation, rising energy swell ending in a solid medium impact, no music
+
+Evolusi kedua  |  evolusi_2  |  3.5 detik
+Strong transformation, growing vibration and wind, energy building to a big explosive burst, no music
+
+Evolusi ketiga  |  evolusi_3  |  5 detik
+Ultimate transformation, ground trembling, huge energy rising to a brief silence then a colossal explosion with long rumble, no music
+
+Aura menyala  |  aura_muncul  |  1.8 detik
+Energy aura igniting around a body, deep whoomph then a steady humming flame, no music
+
+
+== LINGKUNGAN ==
+
+Bumi terbelah  |  tanah_belah  |  3.5 detik
+Earth cracking open in a long line, crunchy rock fractures and deep rumble, no music
+
+Gempa bergemuruh  |  gempa  |  4 detik
+Strong earthquake rumble, shaking ground and loose stones rattling, no music
+
+Bangunan runtuh  |  reruntuhan  |  3.5 detik
+Stone building collapsing, heavy blocks falling and dust cloud, no music
+
+Kerikil berjatuhan  |  kerikil_jatuh  |  1.8 detik
+Small rocks and gravel falling and settling after an explosion, dry, no music
+
+Bendungan jebol  |  bendungan_jebol  |  4 detik
+Huge dam breaking, concrete cracking then a roaring flood of water, no music
+
+Guntur jauh  |  guntur_jauh  |  4 detik
+Distant rolling thunder in a stormy sky, deep and wide, no music
+
+
+== SUASANA ==
+
+Dlaga: kampung halaman Kai  |  suasana_dlaga  |  10 detik  |  looping
+Peaceful village ambience in the morning, birds, distant people chatting, light breeze, seamless background, no music
+
+Halilintar: kota badai  |  suasana_halilintar  |  10 detik  |  looping
+Stormy city ambience, distant thunder, electric hum, light rain and wind, seamless background, no music
+
+Basal: kota batu panas  |  suasana_basal  |  10 detik  |  looping
+Hot desert stone city ambience, dry wind, distant torches burning, faint market, seamless background, no music
+
+Layang: kota angin  |  suasana_layang  |  10 detik  |  looping
+Highland wind ambience, windmills creaking slowly, flags flapping, birds, seamless background, no music
+
+Arus: kota air  |  suasana_arus  |  10 detik  |  looping
+Water town ambience, waterfalls and canals flowing, gentle splashes, calm, seamless background, no music
+
+Tajuk: kota pohon  |  suasana_tajuk  |  10 detik  |  looping
+Dense forest treetop ambience, leaves rustling, insects and birds, creaking wood, seamless background, no music
+
+Upas: rawa racun  |  suasana_upas  |  10 detik  |  looping
+Eerie swamp ambience, bubbling mud, frogs and insects, low mist, seamless background, no music
+
+Kaca: kota kristal  |  suasana_kaca  |  10 detik  |  looping
+Crystal city ambience, soft glass chimes ringing in light wind, airy, seamless background, no music
+
+Panggung: kota sirkus  |  suasana_panggung  |  10 detik  |  looping
+Old theatre district at night, curtains moving, ropes creaking, distant audience murmur, seamless background, no music
+
+Tempa: kota pabrik  |  suasana_tempa  |  10 detik  |  looping
+Heavy ironworks ambience, furnaces roaring, distant hammering and steam, seamless background, no music
+
+Beku: negeri salju  |  suasana_beku  |  10 detik  |  looping
+Cold arctic village ambience, snowy wind, faint ice cracking, seamless background, no music
+
+Zenit: kota matahari  |  suasana_zenit  |  10 detik  |  looping
+Bright temple city ambience, warm breeze, distant bells and doves, seamless background, no music
+
+Gerhana: kota gelap  |  suasana_gerhana  |  10 detik  |  looping
+Gothic city at night ambience, low wind, crows far away, eerie calm, seamless background, no music
+
+Kawah: kota lava  |  suasana_kawah  |  10 detik  |  looping
+Volcanic crater ambience, bubbling lava, low rumble, falling embers, seamless background, no music
+
+Suluh: kota senja  |  suasana_suluh  |  10 detik  |  looping
+Evening fortress town ambience, crackling lanterns, crickets, distant people, seamless background, no music
+
+Pita: gurun kain  |  suasana_pita  |  10 detik  |  looping
+Desert festival ambience, large cloth canopies flapping in wind, light sand blowing, seamless background, no music
+
+Gema: kota gaung  |  suasana_gema  |  10 detik  |  looping
+Vast empty hall ambience, long soft echoes, low resonant hum, seamless background, no music
+
+
+== CERITA ==
+
+Langkah di lantai kayu  |  langkah_kayu  |  2 detik
+Calm footsteps walking on a wooden floor, close, natural, no music
+
+Pintu kayu dibuka  |  pintu_buka  |  1.8 detik
+Old wooden door opening slowly with a gentle creak, no music
+
+Membetulkan kacamata  |  kacamata  |  0.6 detik
+Thin metal eyeglasses being adjusted, tiny soft click, no music
+
+Membuka lembar buku  |  buka_buku  |  1.5 detik
+Old book pages turning, soft paper rustle, close, no music
+
+Menumis di wajan  |  masak_tumis  |  3 detik
+Vegetables sizzling in a hot wok, spatula scraping, home kitchen, no music
+
+Piring dan gelas di meja  |  gelas_piring  |  1.8 detik
+Several ceramic plates and drinking glasses being set down one after another on a wooden dining table, clinking, no music
+
+Pandai besi menempa  |  tempa_besi  |  2.4 detik
+Blacksmith hammer hitting hot iron on an anvil, three clear strikes, no music
+
+Burung terbang  |  burung_terbang  |  1.8 detik
+Small flock of birds taking off, fluttering wings, no music
+
+Daun tertiup angin  |  daun_gugur  |  2.5 detik
+Soft breeze rustling leaves in a tree, gentle and calm, no music
+
+Detak jantung tegang  |  detak_jantung  |  3 detik
+Slow deep heartbeat, tense and close, no music
+
+Bisik-bisik orang  |  bisik_fitnah  |  3 detik
+Crowd of people whispering gossip in the background, unintelligible, uneasy, no music
+
+Warga bersorak  |  sorak  |  3 detik
+Village crowd cheering happily outdoors, clapping, no music
+
+
+== TRANSISI ==
+
+Pindah adegan halus  |  wus_lembut  |  0.9 detik
+Soft smooth cinematic whoosh transition, airy, no music
+
+Kamera menyapu cepat  |  wus_cambuk  |  0.7 detik
+Fast cinematic whip pan whoosh, full airy sweep from left to right, no music
+
+Ketegangan naik  |  naik_tegang  |  3 detik
+Cinematic riser building tension, rising noise and tone, cut off suddenly, no music
+
+Judul muncul  |  hentak_judul  |  2.5 detik
+Deep cinematic title hit, big low impact with a metallic shimmer tail, no music
+
+Siluet terbuka  |  siluet_buka  |  2 detik
+Mysterious reveal, low reversed swell opening into a soft bright shimmer, no music
+
+Waktu melambat  |  lambat_waktu  |  2 detik
+Time slowing down, pitch dropping whoosh into deep muffled ambience, no music
+
+Waktu kembali cepat  |  balik_cepat  |  1 detik
+Time snapping back to normal speed, quick rising reverse whoosh, no music
+
+Bunyi ajakan follow  |  ajakan_ikuti  |  0.8 detik
+Clean bright notification pop with a tiny sparkle, no music
