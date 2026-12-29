@@ -5,7 +5,7 @@ T='\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: 
 g('config','core.compression','1');g('config','http.postBuffer','524288000')
 F=[os.path.relpath(os.path.join(d,f),A) for d,_,fs in os.walk(A) for f in fs]
 G=[('Skill kartun-kisah, alat, dan dunia 3D',[f for f in F if not f.startswith(('aset/','video/'))])]
-for nm,p in [('Aset dunia','aset/dunia/'),('Aset gambar Kai','aset/tokoh/'),('Aset tokoh, senjata, dan unsur','aset/kartun-kisah/'),('Video pertarungan','video/pertarungan/'),('Video serial','video/serial/')]:
+for nm,p in [('Aset dunia','aset/dunia/'),('Aset gambar Kai','aset/tokoh/'),('Pustaka SFX ElevenLabs','aset/sfx_elevenlabs/'),('Aset tokoh, senjata, dan unsur','aset/kartun-kisah/'),('Video pertarungan','video/pertarungan/'),('Video serial','video/serial/')]:
     b=[];s=0;k=0;L=sorted(f for f in F if f.startswith(p));B=[]
     for f in L:
         z=os.path.getsize(A+'/'+f)

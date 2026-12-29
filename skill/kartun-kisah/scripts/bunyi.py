@@ -163,6 +163,18 @@ def pakai_rekaman(folder=None):
         if baru in kel: SFX[lama] = giliran(kel[baru])
     return sorted(kel)
 pakai_rekaman()
+# ---- pustaka buatan AI di aset/sfx_ai: dipanggil dengan awalan ai_ (ai_petir_serang), tidak pernah menggantikan rekaman pengguna ----
+def _muat_ai():
+    import pathlib, wave
+    simpan = {}
+    def baca(f):
+        def ambil():
+            if f not in simpan:
+                with wave.open(str(f)) as w: simpan[f] = (np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1) / 32768).astype(np.float32)
+            return simpan[f]
+        return ambil
+    for f in (pathlib.Path(__file__).resolve().parent.parent / "aset/sfx_ai").glob("*.wav"): SFX["ai_" + f.stem] = baca(f)
+_muat_ai()
 
 def _petik(f, d=.55, terang=.5):
     N = int(SR / f); b = np.random.default_rng(int(f)).uniform(-1, 1, N); b = b * terang + np.roll(b, 1) * (1 - terang); n = int(d * SR); out = np.empty(n); 
@@ -264,6 +276,8 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
     for t, nm, gg in acara:
         if nm not in SFX: raise SystemExit(f"SFX tidak dikenal: {nm}. Pilihan: {', '.join(SFX)}")
         x = SFX[nm](); i = int(max(0, t) * SR); n = min(len(x), N - i)
+        if nm.startswith("ai_suasana_"):  # suasana kota berhenti saat suasana berikutnya mulai
+            n = min(n, int((min([q[0] for q in acara if q[1].startswith("ai_suasana_") and q[0] > t + .01] or [durasi]) - t) * SR)); h = min(int(.2 * SR), n // 3); x = x[:n].copy(); x[:h] *= np.linspace(0, 1, h); x[-h:] *= np.linspace(1, 0, h)
         if n > 0: fx[i:i + n] += (x[:n] * g(sfx_db) * gg)[:, None]
     s = (s + _gaung(fx, ruang)[:N] * (.62 + .38 * duck[:, None])).astype(np.float32) if ruang else s
     return s * .4 if mantap else s  # sisakan ruang puncak; akhir() yang menaikkan

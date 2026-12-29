@@ -1,0 +1,828 @@
+{
+ "bilah_katana": {
+  "arti": "Tebasan katana cepat",
+  "kelompok": "01_senjata",
+  "lama": 0.51,
+  "puncak": 0.122,
+  "prompt": "Fast katana slash whoosh with a sharp bright metallic ring, dry, close, punchy"
+ },
+ "bilah_ganda": {
+  "arti": "Tebasan dua pedang beruntun",
+  "kelompok": "01_senjata",
+  "lama": 1.2,
+  "puncak": 0.014,
+  "prompt": "Two rapid sword slashes in quick succession, sharp air cuts, thin steel ring, dry"
+ },
+ "tarik_pedang": {
+  "arti": "Cabut pedang dari sarung",
+  "kelompok": "01_senjata",
+  "lama": 1.04,
+  "puncak": 0.995,
+  "prompt": "Katana drawn slowly from wooden scabbard then a crisp metallic shing, close, clean"
+ },
+ "sarung_klik": {
+  "arti": "Pedang masuk sarung, klik",
+  "kelompok": "01_senjata",
+  "lama": 0.4,
+  "puncak": 0.341,
+  "prompt": "Katana sliding into scabbard ending with a small precise click, very dry, close"
+ },
+ "golok_besar": {
+  "arti": "Ayunan golok api besar",
+  "kelompok": "01_senjata",
+  "lama": 1.11,
+  "puncak": 0.193,
+  "prompt": "Huge heavy greatsword swing, deep low air whoosh with fire trailing behind it"
+ },
+ "palu_ayun": {
+  "arti": "Ayunan palu raksasa",
+  "kelompok": "01_senjata",
+  "lama": 0.96,
+  "puncak": 0.245,
+  "prompt": "Giant stone hammer swinging through the air, very low heavy whoosh, massive weight"
+ },
+ "palu_hantam": {
+  "arti": "Palu menghantam tanah",
+  "kelompok": "01_senjata",
+  "lama": 2.18,
+  "puncak": 0.603,
+  "prompt": "Massive hammer smashing the ground, crunchy rock cracking, deep sub bass boom, small debris falling"
+ },
+ "sabit_ayun": {
+  "arti": "Ayunan sabit gelap",
+  "kelompok": "01_senjata",
+  "lama": 1.19,
+  "puncak": 0.205,
+  "prompt": "Large scythe sweeping in a wide arc, thin sharp air cut with a dark eerie tail"
+ },
+ "tombak_tusuk": {
+  "arti": "Tusukan trisula atau tombak",
+  "kelompok": "01_senjata",
+  "lama": 0.6,
+  "puncak": 0.334,
+  "prompt": "Fast spear thrust, quick piercing air stab with a short metallic tip ring"
+ },
+ "panah_tarik": {
+  "arti": "Tali busur ditarik",
+  "kelompok": "01_senjata",
+  "lama": 1.29,
+  "puncak": 0.709,
+  "prompt": "Bow string being drawn back slowly, wooden creak and rising tension, close"
+ },
+ "panah_lepas": {
+  "arti": "Panah cahaya lepas",
+  "kelompok": "01_senjata",
+  "lama": 1.2,
+  "puncak": 0.006,
+  "prompt": "Bow string snap release, then a glowing magical arrow flying away with a long bright shimmering trail"
+ },
+ "kipas_kibas": {
+  "arti": "Kipas perang mengibas",
+  "kelompok": "01_senjata",
+  "lama": 0.65,
+  "puncak": 0.016,
+  "prompt": "Large war fan snapping open and sweeping, sharp fabric flap and strong wind gust"
+ },
+ "rantai_lempar": {
+  "arti": "Rantai dilempar dan melilit",
+  "kelompok": "01_senjata",
+  "lama": 1.6,
+  "puncak": 0.663,
+  "prompt": "Metal chain thrown fast, rattling links whipping through the air then wrapping tight"
+ },
+ "cambuk_lecut": {
+  "arti": "Lecutan pita lentur",
+  "kelompok": "01_senjata",
+  "lama": 1.0,
+  "puncak": 0.04,
+  "prompt": "Long leather whip swinging through the air with a clear swish and then one loud whip crack with a short echo"
+ },
+ "tongkat_putar": {
+  "arti": "Tongkat kayu berputar",
+  "kelompok": "01_senjata",
+  "lama": 1.12,
+  "puncak": 0.479,
+  "prompt": "Wooden staff spinning fast, repeating rhythmic whooshes speeding up"
+ },
+ "adu_bilah": {
+  "arti": "Dua pedang beradu",
+  "kelompok": "01_senjata",
+  "lama": 1.2,
+  "puncak": 0.007,
+  "prompt": "Two swords clashing hard, bright metal impact with sparks and ringing tail"
+ },
+ "tangkis_berat": {
+  "arti": "Tangkisan senjata berat",
+  "kelompok": "01_senjata",
+  "lama": 1.36,
+  "puncak": 0.006,
+  "prompt": "Heavy weapon block, deep metal clang, strong resonance, sparks"
+ },
+ "tonjok": {
+  "arti": "Pukulan tinju padat",
+  "kelompok": "02_benturan",
+  "lama": 0.66,
+  "puncak": 0.021,
+  "prompt": "Hard punch impact to the body, tight thick thud with a snap, dry, close"
+ },
+ "tendang": {
+  "arti": "Tendangan memutar mengenai badan",
+  "kelompok": "02_benturan",
+  "lama": 1.0,
+  "puncak": 0.052,
+  "prompt": "Spinning kick whoosh ending in a heavy body impact, tight and punchy"
+ },
+ "uppercut": {
+  "arti": "Pukulan ke atas dengan dentum",
+  "kelompok": "02_benturan",
+  "lama": 1.2,
+  "puncak": 0.388,
+  "prompt": "Powerful uppercut impact, sharp crack followed by a short deep bass boom"
+ },
+ "hantam_pamungkas": {
+  "arti": "Hantaman pamungkas",
+  "kelompok": "02_benturan",
+  "lama": 2.09,
+  "puncak": 0.428,
+  "prompt": "Cinematic finishing blow, short silence then an enormous explosive impact with deep sub bass and long rumbling tail"
+ },
+ "dentam": {
+  "arti": "Dentum rendah untuk lapisan",
+  "kelompok": "02_benturan",
+  "lama": 1.48,
+  "puncak": 0.039,
+  "prompt": "Deep clean sub bass impact boom, very low, short attack, smooth decay"
+ },
+ "gelombang_kejut": {
+  "arti": "Gelombang kejut meluas",
+  "kelompok": "02_benturan",
+  "lama": 2.48,
+  "puncak": 0.047,
+  "prompt": "Shockwave blast expanding outward across the ground, deep boom then rushing air and dust"
+ },
+ "terpental": {
+  "arti": "Badan terpental dan jatuh",
+  "kelompok": "02_benturan",
+  "lama": 1.43,
+  "puncak": 0.987,
+  "prompt": "Body flying backwards through the air then crashing and rolling on dirt ground"
+ },
+ "tembus_tembok": {
+  "arti": "Menabrak dan menghancurkan tembok",
+  "kelompok": "02_benturan",
+  "lama": 2.22,
+  "puncak": 0.071,
+  "prompt": "Body crashing through a stone wall, bricks bursting and rubble falling"
+ },
+ "lari_tanah": {
+  "arti": "Lari cepat di tanah",
+  "kelompok": "03_gerak",
+  "lama": 1.83,
+  "puncak": 1.58,
+  "prompt": "Fast light footsteps sprinting on dirt, close, dry"
+ },
+ "lesat": {
+  "arti": "Melesat dalam sekejap",
+  "kelompok": "03_gerak",
+  "lama": 0.27,
+  "puncak": 0.046,
+  "prompt": "Super fast dash burst, short sharp air whoosh, tight"
+ },
+ "lompat": {
+  "arti": "Lompatan kuat",
+  "kelompok": "03_gerak",
+  "lama": 0.27,
+  "puncak": 0.13,
+  "prompt": "Powerful jump takeoff, foot push and quick upward air whoosh"
+ },
+ "mendarat_kuat": {
+  "arti": "Mendarat keras",
+  "kelompok": "03_gerak",
+  "lama": 0.52,
+  "puncak": 0.032,
+  "prompt": "Heavy superhero landing on dirt, solid thud with dust and small stones"
+ },
+ "jubah_kibas": {
+  "arti": "Jubah berkibar",
+  "kelompok": "03_gerak",
+  "lama": 1.38,
+  "puncak": 0.469,
+  "prompt": "Heavy cloth cape flapping in strong wind, close, detailed fabric"
+ },
+ "seret_kaki": {
+  "arti": "Kaki terseret mengerem",
+  "kelompok": "03_gerak",
+  "lama": 0.86,
+  "puncak": 0.065,
+  "prompt": "Shoes skidding to a stop on gravel and dirt, sliding friction"
+ },
+ "petir_serang": {
+  "arti": "Petir menyambar",
+  "kelompok": "04_unsur",
+  "lama": 2.12,
+  "puncak": 0.404,
+  "prompt": "Close lightning strike, violent electric crack then rolling thunder"
+ },
+ "setrum": {
+  "arti": "Lawan tersetrum",
+  "kelompok": "04_unsur",
+  "lama": 1.76,
+  "puncak": 0.539,
+  "prompt": "Strong electric shock buzzing and crackling around a body, unstable arcs"
+ },
+ "api_semburan": {
+  "arti": "Semburan api besar",
+  "kelompok": "04_unsur",
+  "lama": 1.76,
+  "puncak": 0.169,
+  "prompt": "Large fire blast erupting, roaring flames bursting forward, deep and hot"
+ },
+ "api_bakar": {
+  "arti": "Lawan terbakar",
+  "kelompok": "04_unsur",
+  "lama": 1.81,
+  "puncak": 0.945,
+  "prompt": "Flames wrapping around a target, fierce crackling fire and hiss"
+ },
+ "air": {
+  "arti": "Ombak menghantam",
+  "kelompok": "04_unsur",
+  "lama": 2.09,
+  "puncak": 0.063,
+  "prompt": "Huge wave crashing down hard, heavy water impact and splashing foam"
+ },
+ "tenggelam": {
+  "arti": "Tergulung dan tenggelam",
+  "kelompok": "04_unsur",
+  "lama": 2.25,
+  "puncak": 0.193,
+  "prompt": "Pulled underwater inside a swirling whirlpool, muffled deep water and rushing bubbles"
+ },
+ "angin": {
+  "arti": "Hempasan angin",
+  "kelompok": "04_unsur",
+  "lama": 1.7,
+  "puncak": 0.284,
+  "prompt": "Violent wind blast pushing everything away, powerful gust with a howling tail"
+ },
+ "angin_pusar": {
+  "arti": "Angin puyuh",
+  "kelompok": "04_unsur",
+  "lama": 2.55,
+  "puncak": 0.176,
+  "prompt": "Small tornado spinning fast, whirling wind and flying leaves"
+ },
+ "batu_naik": {
+  "arti": "Tanah pecah dan batu naik",
+  "kelompok": "04_unsur",
+  "lama": 2.09,
+  "puncak": 0.188,
+  "prompt": "Ground splitting open, thick rock slabs rising and grinding, deep earthquake rumble"
+ },
+ "beku": {
+  "arti": "Es membeku cepat",
+  "kelompok": "04_unsur",
+  "lama": 1.59,
+  "puncak": 0.29,
+  "prompt": "Ice freezing rapidly over a surface, crisp crackling frost spreading and tightening"
+ },
+ "es_pecah": {
+  "arti": "Es pecah berhamburan",
+  "kelompok": "04_unsur",
+  "lama": 1.3,
+  "puncak": 0.168,
+  "prompt": "Thick ice shattering into many sharp pieces, bright crisp crack and falling shards"
+ },
+ "suci": {
+  "arti": "Cahaya suci turun",
+  "kelompok": "04_unsur",
+  "lama": 2.1,
+  "puncak": 0.811,
+  "prompt": "Radiant holy light beam descending, bright shimmering swell and warm resonant impact"
+ },
+ "bayangan": {
+  "arti": "Tangan bayangan mencengkeram",
+  "kelompok": "04_unsur",
+  "lama": 2.16,
+  "puncak": 0.382,
+  "prompt": "Dark shadow hands crawling and grabbing, low distorted suction and whispery drone"
+ },
+ "akar": {
+  "arti": "Akar tumbuh dan mengikat",
+  "kelompok": "04_unsur",
+  "lama": 1.76,
+  "puncak": 0.59,
+  "prompt": "Thick tree roots bursting from soil and twisting tight, creaking wood and cracking earth"
+ },
+ "daun_badai": {
+  "arti": "Daun tajam berputar",
+  "kelompok": "04_unsur",
+  "lama": 1.49,
+  "puncak": 0.415,
+  "prompt": "Swarm of sharp leaves swirling fast, dry rustling and slicing air"
+ },
+ "lava": {
+  "arti": "Magma meletus",
+  "kelompok": "04_unsur",
+  "lama": 2.03,
+  "puncak": 0.669,
+  "prompt": "Magma erupting from cracked ground, deep volcanic burst, thick bubbling lava and falling rocks"
+ },
+ "racun": {
+  "arti": "Kabut racun menyebar",
+  "kelompok": "04_unsur",
+  "lama": 2.2,
+  "puncak": 0.138,
+  "prompt": "Toxic gas hissing out and spreading, wet bubbling poison and corrosive sizzle"
+ },
+ "racun_cair": {
+  "arti": "Cairan racun menggelegak",
+  "kelompok": "04_unsur",
+  "lama": 1.82,
+  "puncak": 0.188,
+  "prompt": "Thick poisonous liquid bubbling and dripping, wet and sticky"
+ },
+ "kaca": {
+  "arti": "Cermin pecah",
+  "kelompok": "04_unsur",
+  "lama": 1.11,
+  "puncak": 0.843,
+  "prompt": "Large mirror shattering, sharp crystalline crack and glass shards ringing on the floor"
+ },
+ "cermin_pantul": {
+  "arti": "Serangan terpantul cermin",
+  "kelompok": "04_unsur",
+  "lama": 1.6,
+  "puncak": 0.027,
+  "prompt": "Energy attack hitting magical glass and reflecting back, crystal ping and reversed swoosh"
+ },
+ "benang": {
+  "arti": "Benang menegang dan mengikat",
+  "kelompok": "04_unsur",
+  "lama": 1.65,
+  "puncak": 1.204,
+  "prompt": "Many thin metal wires shooting out one after another, long high pitched zipping strings, then all pulled tight with a ringing tense twang"
+ },
+ "lentur": {
+  "arti": "Badan lentur memantul",
+  "kelompok": "04_unsur",
+  "lama": 1.2,
+  "puncak": 0.098,
+  "prompt": "Tight elastic band stretching far then snapping back quickly, rubbery and punchy"
+ },
+ "tenaga": {
+  "arti": "Ledakan tenaga dalam",
+  "kelompok": "04_unsur",
+  "lama": 0.81,
+  "puncak": 0.02,
+  "prompt": "Raw power burst from the body, deep air pressure boom and vibrating ground"
+ },
+ "gaung": {
+  "arti": "Kekuatan ditiru",
+  "kelompok": "04_unsur",
+  "lama": 1.28,
+  "puncak": 0.999,
+  "prompt": "Magical echo copying a sound, reversed swell then three pulsing resonant waves"
+ },
+ "roh_naga_raung": {
+  "arti": "Naga petir meraung",
+  "kelompok": "05_roh",
+  "lama": 2.49,
+  "puncak": 0.897,
+  "prompt": "Spectral lightning dragon roar, deep monstrous growl layered with crackling electricity"
+ },
+ "roh_naga_serang": {
+  "arti": "Naga petir menghantam",
+  "kelompok": "05_roh",
+  "lama": 2.56,
+  "puncak": 0.326,
+  "prompt": "Lightning dragon diving and striking, fast electric rush, huge thunder impact"
+ },
+ "roh_air_raung": {
+  "arti": "Naga air meraung",
+  "kelompok": "05_roh",
+  "lama": 2.47,
+  "puncak": 0.531,
+  "prompt": "Giant water dragon roar, deep bellow gurgling through rushing water"
+ },
+ "roh_air_serang": {
+  "arti": "Naga air menghantam",
+  "kelompok": "05_roh",
+  "lama": 2.24,
+  "puncak": 0.367,
+  "prompt": "Water dragon surging forward and crashing down, massive wave impact and heavy spray"
+ },
+ "roh_angin_muncul": {
+  "arti": "Roh angin datang",
+  "kelompok": "05_roh",
+  "lama": 2.14,
+  "puncak": 0.604,
+  "prompt": "Wind spirit appearing, airy whistling call with soft breathy swirl"
+ },
+ "roh_angin_serang": {
+  "arti": "Roh angin menerjang",
+  "kelompok": "05_roh",
+  "lama": 1.9,
+  "puncak": 0.672,
+  "prompt": "Three wind spirits rushing past fast, sharp howling gusts and slicing air"
+ },
+ "roh_kucing_muncul": {
+  "arti": "Kucing kaca muncul",
+  "kelompok": "05_roh",
+  "lama": 1.41,
+  "puncak": 0.512,
+  "prompt": "Ghostly cat growl made of ringing crystal, glassy shimmer and soft hiss"
+ },
+ "roh_kucing_serang": {
+  "arti": "Kucing kaca mencakar",
+  "kelompok": "05_roh",
+  "lama": 1.54,
+  "puncak": 0.039,
+  "prompt": "Glass cats pouncing, quick claw slashes with sharp crystal breaking and a snarl"
+ },
+ "roh_ular_muncul": {
+  "arti": "Kawanan ular mendesis",
+  "kelompok": "05_roh",
+  "lama": 1.96,
+  "puncak": 0.938,
+  "prompt": "Many snakes hissing together, slithering scales on stone, menacing and close"
+ },
+ "roh_ular_serang": {
+  "arti": "Ular racun menggigit",
+  "kelompok": "05_roh",
+  "lama": 1.76,
+  "puncak": 0.538,
+  "prompt": "Snakes striking fast, sharp hiss, quick bite snaps and wet venom sizzle"
+ },
+ "roh_pulang": {
+  "arti": "Roh kembali ke pemilik",
+  "kelompok": "05_roh",
+  "lama": 0.85,
+  "puncak": 0.75,
+  "prompt": "Spirit energy being pulled back into a body, reversed ghostly suction ending in a soft thump"
+ },
+ "kelebat_lenyap": {
+  "arti": "Lenyap seketika",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 0.68,
+  "puncak": 0.63,
+  "prompt": "Teleport vanish, quick reverse suction and a tiny sharp air pop"
+ },
+ "kelebat_muncul": {
+  "arti": "Muncul di titik lain",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 0.61,
+  "puncak": 0.331,
+  "prompt": "Teleport reappear, sudden air burst snap with a bright energy flick"
+ },
+ "kelebat_petir": {
+  "arti": "Pindah sekejap dengan petir",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 0.8,
+  "puncak": 0.015,
+  "prompt": "Instant electric teleport, tight lightning zap and crackle"
+ },
+ "kelebat_kaca": {
+  "arti": "Pindah lewat cermin",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 0.88,
+  "puncak": 0.137,
+  "prompt": "Teleport through a mirror, quick glass shimmer and tiny crystal crack"
+ },
+ "kelebat_bayang": {
+  "arti": "Pindah lewat bayangan",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 0.75,
+  "puncak": 0.292,
+  "prompt": "Sinking into shadow and reappearing, dark smoky whoosh"
+ },
+ "evolusi_1": {
+  "arti": "Evolusi pertama",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 2.04,
+  "puncak": 1.976,
+  "prompt": "Power up transformation, rising energy swell ending in a solid medium impact"
+ },
+ "evolusi_2": {
+  "arti": "Evolusi kedua",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 3.07,
+  "puncak": 1.266,
+  "prompt": "Strong transformation, growing vibration and wind, energy building to a big explosive burst"
+ },
+ "evolusi_3": {
+  "arti": "Evolusi ketiga",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 3.2,
+  "puncak": 1.921,
+  "prompt": "Ultimate transformation, ground trembling, huge energy rising to a brief silence then a colossal explosion with long rumble"
+ },
+ "aura_muncul": {
+  "arti": "Aura menyala",
+  "kelompok": "06_kelebat_evolusi",
+  "lama": 1.68,
+  "puncak": 0.622,
+  "prompt": "Energy aura igniting around a body, deep whoomph then a steady humming flame"
+ },
+ "tanah_belah": {
+  "arti": "Bumi terbelah",
+  "kelompok": "07_lingkungan",
+  "lama": 2.95,
+  "puncak": 1.144,
+  "prompt": "Earth cracking open in a long line, crunchy rock fractures and deep rumble"
+ },
+ "gempa": {
+  "arti": "Gempa bergemuruh",
+  "kelompok": "07_lingkungan",
+  "lama": 4.0,
+  "puncak": 1.009,
+  "prompt": "Strong earthquake rumble, shaking ground and loose stones rattling"
+ },
+ "reruntuhan": {
+  "arti": "Bangunan runtuh",
+  "kelompok": "07_lingkungan",
+  "lama": 3.48,
+  "puncak": 0.007,
+  "prompt": "Stone building collapsing, heavy blocks falling and dust cloud"
+ },
+ "kerikil_jatuh": {
+  "arti": "Kerikil berjatuhan",
+  "kelompok": "07_lingkungan",
+  "lama": 1.43,
+  "puncak": 0.203,
+  "prompt": "Small rocks and gravel falling and settling after an explosion, dry"
+ },
+ "bendungan_jebol": {
+  "arti": "Bendungan jebol",
+  "kelompok": "07_lingkungan",
+  "lama": 3.16,
+  "puncak": 0.111,
+  "prompt": "Huge dam breaking, concrete cracking then a roaring flood of water"
+ },
+ "guntur_jauh": {
+  "arti": "Guntur jauh",
+  "kelompok": "07_lingkungan",
+  "lama": 3.61,
+  "puncak": 0.485,
+  "prompt": "Distant rolling thunder in a stormy sky, deep and wide"
+ },
+ "suasana_dlaga": {
+  "arti": "Dlaga: kampung halaman Kai",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 3.853,
+  "prompt": "Peaceful village ambience in the morning, birds, distant people chatting, light breeze"
+ },
+ "suasana_halilintar": {
+  "arti": "Halilintar: kota badai",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 0.217,
+  "prompt": "Stormy city ambience, distant thunder, electric hum, light rain and wind"
+ },
+ "suasana_basal": {
+  "arti": "Basal: kota batu panas",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 8.082,
+  "prompt": "Hot desert stone city ambience, dry wind, distant torches burning, faint market"
+ },
+ "suasana_layang": {
+  "arti": "Layang: kota angin",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 7.299,
+  "prompt": "Highland wind ambience, windmills creaking slowly, flags flapping, birds"
+ },
+ "suasana_arus": {
+  "arti": "Arus: kota air",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 5.113,
+  "prompt": "Water town ambience, waterfalls and canals flowing, gentle splashes, calm"
+ },
+ "suasana_tajuk": {
+  "arti": "Tajuk: kota pohon",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 9.758,
+  "prompt": "Dense forest treetop ambience, leaves rustling, insects and birds, creaking wood"
+ },
+ "suasana_upas": {
+  "arti": "Upas: rawa racun",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 7.864,
+  "prompt": "Eerie swamp ambience, bubbling mud, frogs and insects, low mist"
+ },
+ "suasana_kaca": {
+  "arti": "Kaca: kota kristal",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 9.228,
+  "prompt": "Crystal city ambience, soft glass chimes ringing in light wind, airy"
+ },
+ "suasana_panggung": {
+  "arti": "Panggung: kota sirkus",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 0.445,
+  "prompt": "Old theatre district at night, curtains moving, ropes creaking, distant audience murmur"
+ },
+ "suasana_tempa": {
+  "arti": "Tempa: kota pabrik",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 2.06,
+  "prompt": "Heavy ironworks ambience, furnaces roaring, distant hammering and steam"
+ },
+ "suasana_beku": {
+  "arti": "Beku: negeri salju",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 5.211,
+  "prompt": "Cold arctic village ambience, snowy wind, faint ice cracking"
+ },
+ "suasana_zenit": {
+  "arti": "Zenit: kota matahari",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 0.894,
+  "prompt": "Bright temple city ambience, warm breeze, distant bells and doves"
+ },
+ "suasana_gerhana": {
+  "arti": "Gerhana: kota gelap",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 9.44,
+  "prompt": "Gothic city at night ambience, low wind, crows far away, eerie calm"
+ },
+ "suasana_kawah": {
+  "arti": "Kawah: kota lava",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 2.183,
+  "prompt": "Volcanic crater ambience, bubbling lava, low rumble, falling embers"
+ },
+ "suasana_suluh": {
+  "arti": "Suluh: kota senja",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 1.535,
+  "prompt": "Evening fortress town ambience, crackling lanterns, crickets, distant people"
+ },
+ "suasana_pita": {
+  "arti": "Pita: gurun kain",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 1.082,
+  "prompt": "Desert festival ambience, large cloth canopies flapping in wind, light sand blowing"
+ },
+ "suasana_gema": {
+  "arti": "Gema: kota gaung",
+  "kelompok": "08_suasana",
+  "lama": 10.0,
+  "puncak": 7.316,
+  "prompt": "Vast empty hall ambience, long soft echoes, low resonant hum"
+ },
+ "langkah_kayu": {
+  "arti": "Langkah di lantai kayu",
+  "kelompok": "09_cerita",
+  "lama": 1.1,
+  "puncak": 0.853,
+  "prompt": "Calm footsteps walking on a wooden floor, close, natural"
+ },
+ "pintu_buka": {
+  "arti": "Pintu kayu dibuka",
+  "kelompok": "09_cerita",
+  "lama": 1.58,
+  "puncak": 0.092,
+  "prompt": "Old wooden door opening slowly with a gentle creak"
+ },
+ "kacamata": {
+  "arti": "Membetulkan kacamata",
+  "kelompok": "09_cerita",
+  "lama": 0.11,
+  "puncak": 0.062,
+  "prompt": "Thin metal eyeglasses being adjusted, tiny soft click"
+ },
+ "buka_buku": {
+  "arti": "Membuka lembar buku",
+  "kelompok": "09_cerita",
+  "lama": 1.44,
+  "puncak": 0.725,
+  "prompt": "Old book pages turning, soft paper rustle, close"
+ },
+ "masak_tumis": {
+  "arti": "Menumis di wajan",
+  "kelompok": "09_cerita",
+  "lama": 3.0,
+  "puncak": 0.018,
+  "prompt": "Vegetables sizzling in a hot wok, spatula scraping, home kitchen"
+ },
+ "gelas_piring": {
+  "arti": "Piring dan gelas di meja",
+  "kelompok": "09_cerita",
+  "lama": 0.62,
+  "puncak": 0.024,
+  "prompt": "Several ceramic plates and drinking glasses being set down one after another on a wooden dining table, clinking"
+ },
+ "tempa_besi": {
+  "arti": "Pandai besi menempa",
+  "kelompok": "09_cerita",
+  "lama": 1.94,
+  "puncak": 1.141,
+  "prompt": "Blacksmith hammer hitting hot iron on an anvil, three clear strikes"
+ },
+ "burung_terbang": {
+  "arti": "Burung terbang",
+  "kelompok": "09_cerita",
+  "lama": 1.49,
+  "puncak": 0.611,
+  "prompt": "Small flock of birds taking off, fluttering wings"
+ },
+ "daun_gugur": {
+  "arti": "Daun tertiup angin",
+  "kelompok": "09_cerita",
+  "lama": 2.37,
+  "puncak": 0.829,
+  "prompt": "Soft breeze rustling leaves in a tree, gentle and calm"
+ },
+ "detak_jantung": {
+  "arti": "Detak jantung tegang",
+  "kelompok": "09_cerita",
+  "lama": 1.96,
+  "puncak": 0.023,
+  "prompt": "Slow deep heartbeat, tense and close"
+ },
+ "bisik_fitnah": {
+  "arti": "Bisik-bisik orang",
+  "kelompok": "09_cerita",
+  "lama": 2.95,
+  "puncak": 0.522,
+  "prompt": "Crowd of people whispering gossip in the background, unintelligible, uneasy"
+ },
+ "sorak": {
+  "arti": "Warga bersorak",
+  "kelompok": "09_cerita",
+  "lama": 2.89,
+  "puncak": 1.371,
+  "prompt": "Village crowd cheering happily outdoors, clapping"
+ },
+ "wus_lembut": {
+  "arti": "Pindah adegan halus",
+  "kelompok": "10_transisi",
+  "lama": 0.69,
+  "puncak": 0.233,
+  "prompt": "Soft smooth cinematic whoosh transition, airy"
+ },
+ "wus_cambuk": {
+  "arti": "Kamera menyapu cepat",
+  "kelompok": "10_transisi",
+  "lama": 0.35,
+  "puncak": 0.197,
+  "prompt": "Fast cinematic whip pan whoosh, full airy sweep from left to right"
+ },
+ "naik_tegang": {
+  "arti": "Ketegangan naik",
+  "kelompok": "10_transisi",
+  "lama": 1.35,
+  "puncak": 1.324,
+  "prompt": "Cinematic riser building tension, rising noise and tone, cut off suddenly"
+ },
+ "hentak_judul": {
+  "arti": "Judul muncul",
+  "kelompok": "10_transisi",
+  "lama": 2.48,
+  "puncak": 0.035,
+  "prompt": "Deep cinematic title hit, big low impact with a metallic shimmer tail"
+ },
+ "siluet_buka": {
+  "arti": "Siluet terbuka",
+  "kelompok": "10_transisi",
+  "lama": 1.1,
+  "puncak": 1.017,
+  "prompt": "Mysterious reveal, low reversed swell opening into a soft bright shimmer"
+ },
+ "lambat_waktu": {
+  "arti": "Waktu melambat",
+  "kelompok": "10_transisi",
+  "lama": 1.62,
+  "puncak": 0.447,
+  "prompt": "Time slowing down, pitch dropping whoosh into deep muffled ambience"
+ },
+ "balik_cepat": {
+  "arti": "Waktu kembali cepat",
+  "kelompok": "10_transisi",
+  "lama": 1.0,
+  "puncak": 0.914,
+  "prompt": "Time snapping back to normal speed, quick rising reverse whoosh"
+ },
+ "ajakan_ikuti": {
+  "arti": "Bunyi ajakan follow",
+  "kelompok": "10_transisi",
+  "lama": 0.8,
+  "puncak": 0.01,
+  "prompt": "Clean bright notification pop with a tiny sparkle"
+ }
+}
