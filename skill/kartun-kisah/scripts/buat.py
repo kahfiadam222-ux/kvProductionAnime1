@@ -73,7 +73,7 @@ print(f"durasi {ep['durasi']}s | naskah cocok {w['mirip']:.0%} | " + "  ".join(f
 # 3. latar dunia dan film peta dipanggang sekali, lalu disimpan di tembolok (dunia sekitar 1-2 menit per tempat)
 if SN:
     TB = Path(os.environ.get("KARTUN_TEMBOLOK") or Path.home() / ".cache/kartun-kisah/dunia"); LT = [str(q.get("latar", "")) for q in ep["adegan"]]; DN = Path(__file__).parent / "dunia.mjs"
-    kurang = sorted({m[1] for q in LT if (m := re.match(r"dunia:(\w+)", q)) and not (TB / m[1] / "sidik").exists()})
+    kurang = sorted({m[1] for q in LT if (m := re.match(r"dunia:([\w@]+)", q)) and not (TB / m[1] / "sidik").exists()})
     if kurang: print("memanggang latar:", ", ".join(kurang), flush=True); subprocess.run(["node", str(DN), "--pelat", ",".join(kurang)], check=True)
     for n, k in sorted({(m[1], int(m[2])) for q in LT if (m := re.match(r"film:(\w+)/(\d+)", q))}):
         h = [i for i in range(k) if not (TB / "film" / n / f"{i}.webp").exists()]

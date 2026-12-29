@@ -1,0 +1,15 @@
+// Titik laga: tempat bertarung selain jalan utama. Latar "dunia:<wilayah>@b" (bagian lain kota) dan "dunia:<wilayah>@c" (pelataran tinggi).
+// b: [x, y, z, derajat hadap] titik tengah arena di dunia. c: tinggi pelataran, z, lalu bahan lantainya. rata = jari-jari tanah yang diratakan di titik b yang berbukit.
+import { fb, halus } from './rupa.js'; import * as B from './bangun.js';
+export const TITIK = {
+  halilintar: { b: [0, 0, -16, 0], c: [9, 4, 'tebing', '#6a7088'] }, basal: { b: [0, 0, -8, 70], c: [9, 4, 'balok', '#c08a58'] }, layang: { b: [0, 0, -16, 0], rata: 6.5, c: [9, 4, 'rumput', '#7aa84e'] }, arus: { b: [0, 0, -8, -70], c: [9, 4, 'papan', '#8a6a4a'] },
+  tajuk: { b: [0, 0, -16, 0], rata: 6.5, c: [9, 4, 'papan', '#6e5234'] }, upas: { b: [0, 0, -16, 0], c: [9, 4, 'tanah', '#6a6040'] }, kaca: { b: [0, 0, -8, 70], c: [9, 4, 'garam', '#dfe6f2'] }, panggung: { b: [0, 0, -16, 0], c: [9, 4, 'papan', '#a8703e'] },
+  tempa: { b: [0, 0, -16, 0], c: [9, 4, 'pelat', '#82787a'] }, beku: { b: [0, 0, -16, 0], rata: 6.5, c: [9, 4, 'salju', '#e6eef8'] }, zenit: { b: [0, 0, -12, 180], c: [9, 4, 'ubin', '#efe6d6'] }, gerhana: { b: [0, 0, -16, 0], rata: 6.5, c: [9, 4, 'balok', '#5a4c74'] },
+  kawah: { b: [-1.4, 0, -16, 0], c: [9, 4, 'tebing', '#6a5a58'] }, suluh: { b: [0, 0, -16, 0], c: [9, 4, 'balok', '#a05c3c'] }, pita: { b: [0, 0, -8, 70], c: [9, 4, 'pasir', '#e8a880'] }, gema: { b: [0, 0, -8, 70], c: [9, 4, 'tebing', '#aca8bc'] },
+};
+/** Kembalikan [x, y, z, sudut (rad)] titik itu; null = jalan utama. */
+export const letak = (id, n) => { const T = TITIK[id]; if (!n || !T) return null; if (n === 'c') return [0, T.c[0], T.c[1], 0]; const q = T[n]; if (!q) throw new Error(`Titik "${n}" tidak ada di ${id}`); return [q[0], q[1], q[2], q[3] * Math.PI / 180]; };
+/** Lantai pelataran tinggi: tepinya tidak rata, ada batu dan patahan di bibirnya. */
+export function pelataran(T, id) { const [y0, z0, pola, warna] = TITIK[id].c, tepi = (x) => -2.7 - 1.5 * fb(x * .35 + 4, 2) - .35 * fb(x * 1.7, 9), kasar = /balok|ubin|papan|pelat/.test(pola) ? .35 : 1, H = (x, z) => y0 + (fb(x * .7, z * .7, 1, 3) - .5) * .12 * kasar;
+  const R = T.rupa('lantai').cat(warna, { pola, kasar: pola === 'pelat' ? .45 : .85, ragam: 0 }); R.permukaan(120, 70, (u, v) => { const x = -17 + 34 * u, e = tepi(x), z = 6.5 + (e - 6.5) * v; return [x, H(x, z) - .10 * halus(.94, 1, v), z0 + z]; }, { uvf: (u, v, p) => [p[0], p[2]] });
+  const D = T.rupa('utama').cat(warna, { pola: /papan|pelat/.test(pola) ? pola : 'tebing', kasar: .9 }); D.permukaan(120, 8, (u, v) => { const x = -17 + 34 * u; return [x, H(x, tepi(x)) - .10 - v * 4, z0 + tepi(x) - .12 * v]; }, {}); const S = T.bentuk((r) => B.batu(r.cat(warna, { pola: 'tebing', kasar: .8 }), { b: 3, n: 16 })), q = T.r, L = []; for (let i = 0; i < 46; i++) { const x = -13 + 26 * q(); if (Math.abs(x) < 1.2) continue; const s = .10 + .34 * q() ** 2 * (Math.abs(x) > 3.4 ? 1.7 : .7); L.push({ x, y: y0 - .05, z: z0 + tepi(x) + .15 + .5 * q(), s: [s, s * (.6 + .5 * q()), s], ry: q() * 6 }); } T.instans(S, L); }
