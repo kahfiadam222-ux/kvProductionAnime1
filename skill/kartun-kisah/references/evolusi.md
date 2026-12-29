@@ -1,4 +1,4 @@
-# Evolusi 3: busana, roh, dan aura
+# Evolusi 2 dan 3: busana, roh, dan aura
 
 Bentuk 3 setiap tokoh punya konsep busana sendiri, bukan versi bentuk 2 yang ditambah sisik atau sayap. Baca ini sebelum mengubah rupa bentuk 3 atau membuat season baru.
 
@@ -7,7 +7,9 @@ Bentuk 3 setiap tokoh punya konsep busana sendiri, bukan versi bentuk 2 yang dit
 | Mau mengubah | Berkas |
 |---|---|
 | Data bentuk: warna, senjata, roh, aura | `engine/bentuk.js` (`WUJUD[id].k3`) |
-| Konsep busana tiap tokoh | `engine/konsep.js` |
+| Palet, rambut, dan jubah khusus bentuk 2 | `engine/evo2.js` (`K2B`) |
+| Bangunan 3D bentuk 2 | `engine/naik.js`; mendaftarkan `naik_<id>` |
+| Konsep busana bentuk 3 | `engine/konsep.js` |
 | Lapisan bahan (es, batu, magma, sisik, bulu, kaca) | `engine/puncak.js`; mendaftarkan `puncak_<id>` |
 | Kepingan 3D yang ikut gerak kain | `engine/keping.js` |
 | Haori rune dan palu Max | `engine/haori.js`, `engine/palurune.js` |
@@ -15,6 +17,31 @@ Bentuk 3 setiap tokoh punya konsep busana sendiri, bukan versi bentuk 2 yang dit
 | Roh | `engine/roh2.js`, `engine/agung.js`, `engine/rohair.js`; alat pahatnya di `engine/roh.js` |
 | Perlengkapan punggung (gudang senjata, lengan akar) | `engine/agung.js` |
 | Aura | `engine/auraUnsur.js` (`UNSUR`: ramuan tiap kekuatan) |
+
+## Konsep bentuk 2
+
+Bentuk 2 memakai baju dasar yang sama, lalu mendapat satu bangunan 3D besar yang mengubah siluetnya. `K2B` hanya berlaku di bentuk 2, jadi mengubahnya tidak menyentuh bentuk 3.
+
+| Tokoh | Konsep | Benda utama |
+|---|---|---|
+| Kenshin (guntur) | penabuh badai | tujuh genderang petir melengkung di punggung, pelindung bahu susun |
+| Akira (bara) | petarung tungku | sarung tangan besi panggangan, rantai dada, kain sabuk terbakar |
+| Naira (bayu) | penunggang badai | kerah bulu, tali kulit silang, dua gelang angin di pinggang |
+| Max (wira) | pandai besi gunung | landasan di bahu, rantai jangkar, kerah bulu coklat |
+| Levin (tirta) | penjaga palung | bahu cangkang, karang bercabang, mutiara berlapis |
+| Carmen (kawah) | kaca gunung | bongkah obsidian di bahu, rok bilah kaca hitam |
+| Arno (rimba) | penjaga tajuk | mantel satu bahu dari daun raksasa, lentera biji |
+| Felix (upas) | ahli racun | selempang botol ramuan menyala, taring di kerah |
+| Emma (mira) | tirai cermin | jubah pendek dari bilah cermin bergantung |
+| Nora (malam) | gerhana | cincin gerhana berkorona, fase bulan tergantung |
+| Annika (liuk) | simpul raksasa | pita obi sebesar badan berekor lonceng |
+| Gunther (baja) | juara besi | sabuk juara bermedali, satu bahu berpaku |
+| Setsuna (salju) | roda salju | bunga salju raksasa di punggung, kerah bulu kutub |
+| Elena (surya) | ksatria pemanah | pelat dada matahari, tabung panah cahaya, daun emas |
+| Klara (dalang) | ratu teater | tirai beludru berumbai, kayu pengendali melayang |
+| Rin (gema) | banyak wajah | tujuh topeng lawan melayang mengitarinya |
+
+Benda yang rebah mendatar terlihat tipis dari kamera. Kerah bulu, daun, dan kepingan harus menjuntai (`rotation.x` sekitar 2.3 sampai 2.5), dan benda punggung harus lebih lebar dari kepala serta topi supaya terbaca.
 
 ## Roh dan peleburan
 
@@ -26,6 +53,19 @@ Bentuk 3 setiap tokoh punya konsep busana sendiri, bukan versi bentuk 2 yang dit
 | bayu (Naira) | `angin` | `RohAngin` (`roh2.js`) | satu roh angin kecil di bahu, ekornya pusaran angin |
 | mira (Emma) | `kaca` | `KawananKaca` (`roh2.js`) | lima kucing kristal bersegi yang berlari mengitarinya |
 | upas (Felix) | `ular` | `SarangUlar` (`agung.js`) | 16 ular kecil: enam berdiri di tanah, lima mengitari badan, lima dari balik bahu |
+
+### Arwah yang ikut bertarung
+Pada bentuk 3, roh lepas dari badan setelah serangan terakhir, lenyap dan muncul di beberapa titik, menghantam lawan dari sisi seberang, lalu pulang. Selama ia pergi, roh di badan memudar (`rohTinggal` di `engine/dampak.js`). Gambarnya di `engine/efek3d_arwah.js`, pemetaannya `ROH_PETARUNG`.
+
+| Tokoh | `roh` | Cara menyerang |
+|---|---|---|
+| guntur | `naga` | satu naga petir 7 m, berkelip dua kali, melingkar lewat atas |
+| tirta | `air` | naga air membias dan berbuih, mengalir tanpa berkelip |
+| bayu | `angin` | tiga roh angin berpusar, berkelip sekali |
+| mira | `kucing` | empat kucing kaca melompat dari kiri dan kanan, berkelip tiga kali |
+| upas | `ular` | enam ular bersisik menjalar dari segala sisi |
+
+`"arwah": false` pada `lakon` atau pada satu serangan mematikannya; `arwahTunda` menggeser saat hantamnya (bawaan .34 detik sesudah pukulan pemiliknya).
 
 `baur` membuat badan melebur dengan unsurnya: `api` (bara), `es` (salju), `bayang` (malam). Tirta memakai roh naga air (`rohair.js`) dan sayap naga air.
 

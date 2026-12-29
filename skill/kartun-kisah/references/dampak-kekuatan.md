@@ -33,6 +33,9 @@ Semua efek di atas, juga efek jurusnya (jejak api, barisan es, akar, retakan, sa
 
 Yang masih gambar datar: kilau bilah, bunyi "klik" sarung, bayangan kembar, tali dalang, dan lilitan rantai, karena menempel pada rangka tokoh.
 
+## Gelombang kejut
+Evolusi 2 dan 3 menambah efek `gelombang`: dinding debu dan unsur berlari di tanah, udara ikut melengkung. Jari-jarinya 4,2 m pada evolusi 2 dan 7,5 m pada evolusi 3. Cahaya unsur di tanah dibatasi di `engine/efek3d.js` supaya latar terang tidak silau.
+
 ## Luas menurut evolusi
 `bentuk` penyerang (atau pemakai pasif) menentukan jangkauan. Evolusi 1 hanya di sekitar lawan, evolusi 2 sebagian arena, evolusi 3 mengubah seluruh lingkungan sampai langit:
 

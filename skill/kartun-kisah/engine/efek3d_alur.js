@@ -22,7 +22,7 @@ const U = {
   lentur: { alb: [.52, .36, .42], nya: [.35, .10, .18], pdt: .35, lebar: .9, n: 24, g: 1, naik: .3, h: .9, serat: 1 },
   meniru: { alb: [.52, .54, .66], nya: [.22, .24, .44], pdt: .45, lebar: .9, n: 40, g: 2, naik: .5, h: .8, padat: 'kaca', np: 20 },
 };
-const TEBAL = [.55, .85, 1.1, 1.4], BANYAK = [.45, .9, 1.35, 1.9], SENJATA_KABUT = 2;
+const TEBAL = [.55, .9, 1.3, 1.75], BANYAK = [.45, .95, 1.55, 2.2], SENJATA_KABUT = 2;
 const PADAT = { daun: [daun, () => DAUN('alam'), .10], tanah: [() => batu(2), () => BATU('tanah', '', ''), .06], es: [kristal, ES, .05], magma: [() => batu(1), () => BATU('magma', '.030,.022,.020', '.085,.060,.052', 1), .06], kaca: [keping, KACA, .09] };
 daftarUnsur({
   alur: { nv: 'alur', lama: (e) => e.lama + .8, R: (e) => .30 * TEBAL[e.nb || 0],

@@ -19,6 +19,9 @@ Berlaku untuk 16 petarung (`engine/lincah.js`):
 | `terobos` | datang dari jauh sambil memutar lewat kedalaman |
 | `alir` | rangkaian dua sampai lima serangan yang menyambung |
 | `udara` | serangan dari atas |
+| `kelebat` | lenyap lalu muncul di empat titik: samping, belakang, atas, depan (hanya guntur, mira, malam, bayu, surya, gema) |
+
+`kelebat` ada di `engine/kelebat.js`. Pergantian pose terjadi selagi badan tak terlihat, dan efek `kelebat` memberi letupan unsur di tiap titik supaya mata penonton tahu ke mana harus melihat.
 
 Contoh sifatnya: guntur berpindah sekejap, bara menyeret golok, bayu melayang, tirta berselancar, wira dan kawah melompat lalu menghantam, salju meluncur melengkung, surya menembak sambil bergerak, malam lewat bayangan, rimba bertumpu tongkat, mira pindah lewat pantulan, upas dan dalang berayun, baja menyusup zig-zag, liuk berputar kapoera, gema memakai gerak lawannya.
 
@@ -32,4 +35,4 @@ Jurus menerima `lv` (0 sampai 3). Tulis kedalaman sebagai `dl: [[t, meter, gerak
 ## Efek menurut wujud
 Efek `alur` (`engine/efek3d_alur.js`, three.js) memberi jejak unsur di jalur badan dan serbuk dari ujung senjata. Tebal dan jumlahnya naik dari wujud normal ke evolusi 3. Efek `dampak` pada wujud normal dikecilkan dan dipendekkan. `"dampak": false` pada satu serangan mematikan efek besarnya, supaya puncak adegan tetap satu.
 
-Contoh lengkap: `contoh/laga_bebas.json` (8 duel, 32 adegan).
+Contoh lengkap: `contoh/laga_bebas.json` (8 duel, 32 adegan). `contoh/roh_bertarung.json` (8 duel, evolusi 2 lalu evolusi 3) memperlihatkan arwah dan jurus kelebat.

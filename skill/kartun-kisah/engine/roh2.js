@@ -55,3 +55,5 @@ export class KawananKaca {
     // serpih kaca tertinggal di jalur larinya
     this.sp.atur((j, o) => { const i = j % N, u = floor(j / N) / (90 / N), q = jl(i, t - .10 - u * .75); o.position.copy(q).add(V((ac(j) - .5) * 14 * (.4 + u), (ac(j + 3) - .5) * 14 * (.4 + u) - 5 * u, (ac(j + 7) - .5) * 14 * (.4 + u))); o.rotation.set(t * (1 + ac(j)) + j, t * 1.3 + j * 2, j); return (1.2 + 3.2 * ac(j + 5) ** 2) * (1 - u) * min(1, k * 1.3); }); }
 }
+/** Bentuk kepala dan badan roh, dipakai lagi oleh arwah penyerang di efek3d_arwah.js. */
+export const geoNaga = () => pahat('naga', kepalaNaga, [-46, -36, -32], [54, 30, 32], 1.2), geoAngin = () => pahat('anakAngin', anakAngin, [-66, -72, -36], [34, 52, 36], 1.5);

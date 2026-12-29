@@ -24,10 +24,10 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/dunia.md` 17 wilayah, warga yang bekerja, peta, suasana
 - `references/gerak.md` lari, lompat, pukulan, kata pedang, panjat, jatuh, dan tangan lima jari: 80 pose dan rangkaian siap pakai, dan akting lincah tokoh cerita (`laku`, `pindah`, `barang`)
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
-- `references/evolusi.md` busana evolusi 3, roh, dan aura: konsep tiap tokoh dan cara mengubahnya
+- `references/evolusi.md` busana evolusi 2 dan 3, roh, arwah yang ikut bertarung, dan aura: konsep tiap tokoh dan cara mengubahnya
 - `references/tampilan-laga.md` kapan aura dan kekuatan keluar, partikel gesekan tiap petarung, kamera laga, color grading, panggung 3D
 - `references/dampak-kekuatan.md`: efek kekuatan ke lawan (setrum, bakar, hempas, tenggelam, ikat, racun, pantul, dan lainnya) yang meluas menurut evolusi.
-- `references/laga-bebas.md`: laga yang berpindah tempat dan kedalaman, tiga jurus per petarung, wujud normal sampai evolusi 3, titik `@b` dan `@c`.
+- `references/laga-bebas.md`: laga yang berpindah tempat dan kedalaman, tiga jurus per petarung, jurus `kelebat` yang lenyap dan muncul di empat titik, wujud normal sampai evolusi 3, titik `@b` dan `@c`.
 - `references/jelajah.md` penjelajah dunia 3D 17 wilayah (drone, jalan kaki, empat waktu, interior) untuk mencari sudut kamera dan mengambil gambar latar HD
 - `references/gaya-bertarung.md` jurus per tokoh untuk duel berjurus (`lakon`), laga lincah Kai, kamera `bidik`, gerak halus 24 fps (`kaburGerak`, `lebur`), latar menyala saat puncak (`sorot`), dan bunyi laga otomatis
 - `references/serial.md` cerita Kai: fakta yang sudah tetap, urutan pengenalan, contoh episode

@@ -1,5 +1,5 @@
 // Empat bentuk tiap petarung: 0 normal, 1 terjaga (tertahan), 2 kostum dan senjata baru, 3 wujud penuh. Season baru = salin entri WUJUD dan ganti isinya.
-import { NAMA } from './nama.js';
+import { NAMA } from './nama.js'; import { K2B } from './evo2.js';
 import { NYALA, SENJATA, poli, garis, logam, nyalaTepi, bilah } from './senjata2d.js'; import { sayap, satuTanduk, dahan, tanganBesar, LINGKAR, ruas, alfa, HELAI, rnd } from './wujud.js';
 const { sin, cos, PI, max, min, abs, floor, atan2, hypot } = Math, TAU = PI * 2, INK = '#0b0912';
 // W = [gelap, utama, terang, nyala] ; k2/k3 = perubahan kostum ; belakang(S,n) digambar di balik badan ; kepala(S,n) di ruang kepala ; pupil(q) bentuk pupil tahap 2 ke atas
@@ -44,7 +44,7 @@ export const WUJUD = {
 };
 for (const i in NAMA) if (WUJUD[i]) WUJUD[i].nama[0] = NAMA[i][0];
 /** Definisi tokoh untuk satu bentuk. */
-export const defBentuk = (id, def, n = 0) => { const W = WUJUD[id]; if (!n || !W) return def; const d = { ...def, bentuk: n, wj: W }; if (n === 1 && W.k1) Object.assign(d, W.k1); if (n >= 2) Object.assign(d, n === 2 ? W.k2 : { ...W.k2, ...W.k3 }); return d; };
+export const defBentuk = (id, def, n = 0) => { const W = WUJUD[id]; if (!n || !W) return def; const d = { ...def, bentuk: n, wj: W }; if (n === 1 && W.k1) Object.assign(d, W.k1); if (n >= 2) Object.assign(d, n === 2 ? { ...W.k2, ...K2B[id], gaya: 'naik_' + id } : { ...W.k2, ...W.k3 }); if (n === 2) for (const k of ['rambut', 'jubah']) if (d[k] === undefined && k === 'rambut') d[k] = def[k]; return d; };
 /** Mata, dipanggil di dalam potongan bentuk mata: tahap 1 cincin iris, tahap 2 pupil khas di iris gelap, tahap 3 sklera gelap. */
 export function mataBentuk({ c, g, st, p, ix, iy, rx, ry, w }, n, W) { const k = .6 + .4 * (st.nyala || 0); g.save(); g.clip(p); if (n === 1) { for (const [q, a] of [[g, .95 * k], [c, .9]]) { q.save(); q.globalAlpha = a; q.strokeStyle = q === g ? W.W[3] : '#fff6e0'; q.lineWidth = .55; q.beginPath(); q.ellipse(ix, iy, rx * .72, ry * .72, 0, 0, TAU); q.stroke(); q.restore(); } } else { const b = new Path2D(); W.pupil(b); c.fillStyle = n === 3 ? W.W[0] : '#1a1424'; c.beginPath(); c.ellipse(ix, iy, rx, ry, 0, 0, TAU); c.fill(); g.strokeStyle = w; g.lineWidth = .5; g.globalAlpha = .9 * k; g.beginPath(); g.ellipse(ix, iy, rx * .95, ry * .95, 0, 0, TAU); g.stroke(); const z = ry / 3.9; for (const q of [c, g]) { q.save(); q.translate(ix, iy); q.scale(z * .86, z); } c.fillStyle = w; c.fill(b); g.globalAlpha = k; g.fillStyle = w; g.fill(b); if (n === 3) { g.globalAlpha = .8 * k; g.fillStyle = '#fff'; g.scale(.6, .6); g.fill(b); } for (const q of [c, g]) q.restore(); } g.restore(); }
 /** Jahitan berpijar dan pelindung bahu di ruang badan. */

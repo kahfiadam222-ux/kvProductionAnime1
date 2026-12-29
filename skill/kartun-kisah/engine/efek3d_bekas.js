@@ -25,11 +25,11 @@ const P3 = { magma: [() => tebing(1), () => BATU('magma', '.030,.022,.020', '.08
 /** Titik v (0..1) pada lintasan melingkar dari asal O ke sasaran J. */
 const lintas = (O, J, v, a, putar, lb) => { const e = v ** 1.5, s = lb * sin(v * PI) * (1 - .4 * v), q = a + putar * v; return [O[0] + (J[0] - O[0]) * e + cos(q) * s, max(.015, O[1] + (J[1] - O[1]) * e + sin(q) * s * .55), O[2] + (J[2] - O[2]) * e + sin(q) * s * .6]; };
 daftarUnsur({
-  asal: { nv: 'asal', lama: (e) => e.lama + .12, R: (e) => [.75, 1.15, 1.7, 2.5][e.nb || 0], luas: () => 3,
+  asal: { nv: 'asal', lama: (e) => e.lama + .12, R: (e) => [.75, 1.2, 2.0, 3.0][e.nb || 0], luas: () => 3,
     // urat di tanah yang mengalir menuju kaki pemakai
     lantai: `if(ln<.02||dr>R*1.25) discard; float a=atan(P.z-X.z,P.x-X.x), g=n3(vec3(cos(a)*.62+3.,sin(a)*.62,dr*.55+w*1.15)), g2=n3(P*1.3), t; vec2 id; vor(P.xz*1.9+(g2-.5)*1.5,t,id); float mk=hl(R*(.35+.75*min(1.,u*3.)),R*.10,dr+(g2-.5)*R*.35)*k; float ur=pow(hl(.50,.66,g),1.5), rt=pow(1.-hl(0.,.09,t),2.); o=vec4(B*.45,1.)*mk*ln*.45*pdt; o.rgb+=nya*(ur*.45+rt*(.35+.65*ur))*mk*ln*(.55+.45*pdt);`,
     bangun(o) { const q = o.q = ASAL[o.unsur] || ASAL.kuat, I = { q, p: pita(o, 'alur_' + o.unsur, W[o.unsur] || W.kuat, 2200) }; if (q.padat) { const [g, m, z] = PADAT[q.padat]; I.b = banyak(o, g(), m(), 90); I.z = z; } if (q.tali) { I.t = jala(new T.BufferGeometry(), q.tali[0]()); o.padat.push(I.t); } return I; },
-    gerak(o, S, I) { const { e } = o, q = I.q, nb = e.nb || 0, L = e.lama, J = [...(S.uj || [S.x, S.y + 1]), (S.z || 0) + .08], uu = S.u / L, bes = [.6, .9, 1.25, 1.7][nb], kr = hl(0, .12, uu) * hl(1.18, .98, uu), p = I.p, bn = o.benih; S.nya = q.nya.map((v) => v * (.5 + .3 * nb) * hl(0, .5, uu)); S.pdt = q.dr === 'tanah' ? 1 : .35; p.mulai(); I.b?.mulai();
+    gerak(o, S, I) { const { e } = o, q = I.q, nb = e.nb || 0, L = e.lama, J = [...(S.uj || [S.x, S.y + 1]), (S.z || 0) + .08], uu = S.u / L, bes = [.6, .95, 1.5, 2.1][nb], kr = hl(0, .12, uu) * hl(1.18, .98, uu), p = I.p, bn = o.benih; S.nya = q.nya.map((v) => v * (.5 + .3 * nb) * hl(0, .5, uu)); S.pdt = q.dr === 'tanah' ? 1 : .35; p.mulai(); I.b?.mulai();
       const pusat = q.dr === 'lawan' || e.tiru ? [e.xl, .9, 0] : null;
       const asal = (i) => { const a = r(i + bn, 1) * TAU, d = o.R * (.35 + .75 * r(i + bn, 2)); if (pusat && i % 3) return [pusat[0] + (r(i, 3) - .5) * .5, pusat[1] + (r(i, 4) - .5) * 1.1, (r(i, 5) - .5) * .4]; if (q.dr === 'langit') return [S.x + (r(i, 3) - .5) * 1.6 * bes, 3.6 + 2.4 * r(i, 4), -1.2 * r(i, 5)]; if (q.dr === 'udara') return [J[0] + cos(a) * d * 1.15, max(.1, J[1] + sin(a) * d * .85), (r(i, 5) - .6) * 1.4]; const z = sin(a) * d * .6 - .1; return [S.x + cos(a) * d, .02, min(z, .7)]; };
       const N = floor(q.n * bes), jl = (i, b) => { const tb = L * .72 * r(i + bn, 11 + b), H = (q.lambat ? .42 : .30) * (.7 + .6 * r(i, 12 + b)), s = (S.u - tb) / H; return s > 0 && s < 1 ? s : -1; };
@@ -42,7 +42,7 @@ daftarUnsur({
       // bola unsur memadat di ujung senjata
       const g = kr * hl(.1, 1, uu), R0 = (.05 + .035 * nb) * g; for (let i = 0; i < 5 + nb * 2; i++) { const a = i * 1.9 + S.t * 14; p.garis([[J[0] - cos(a) * R0 * 2.2, J[1] - sin(a) * R0 * 2.2, J[2] + .06], [J[0], J[1], J[2] + .06], [J[0] + cos(a) * R0 * 2.2, J[1] + sin(a) * R0 * 2.2, J[2] + .06]], (v) => .010 * g * sin(v * PI), 1.7 * g); }
       p.selesai(); I.b?.selesai(); const c = (W[o.unsur] || W.kuat).split(',').map(Number); return { lampu: [J[0], J[1], .5, ...c.map((v) => v * g * (.35 + .22 * nb))], panas: o.unsur === 'api' || o.unsur === 'magma' ? .002 * g : 0 }; } },
-  bekas: { nv: 'bekas', lama: () => 30, R: (e) => [.60, .95, 1.4, 2.0][e.nb || 0], luas: (e) => [1.1, 2.2, 6, 24][e.nb || 0],
+  bekas: { nv: 'bekas', lama: () => 30, R: (e) => [.60, 1.0, 1.7, 2.6][e.nb || 0], luas: (e) => [1.1, 2.4, 8, 30][e.nb || 0],
     // gar = [cara luka, lebar rekahan, arah, awet]
     lantai: `if(langit||u<0.||(ln<.02&&lv<2.5)) discard; vec2 q=(P-X).xz; q.x*=gar.z; float mj=luas*(1.-exp(-u*4.2)); if(ln>.5&&dr>max(R*2.2,luas*1.3)) discard;
       float g=n3(P*.5), g2=n3(P*1.9), g3=n3(P*5.3), a=atan(q.y,q.x), t, t2; vec2 id, i2; float c=gar.x, bk=R*(1.-exp(-u*9.)), rr=length(q*vec2(1.,1.35)), dn=mix(exp(-u*.55),.62+.38*exp(-u),gar.w), dy=.80+.20*sin(w*5.+g*19.);

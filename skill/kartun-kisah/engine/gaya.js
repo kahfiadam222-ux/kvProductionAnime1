@@ -1,6 +1,7 @@
 // Gaya berpakaian tiap negeri: potongan baju, bukan sekadar motif. Dipakai lewat d.gaya di TOKOH atau warga.
 // Satu gaya = fungsi (p, o) => potongan. p = warna {w, w2, w3}, o = {npc, i, kulit}. Tidak ada rok lebar bermotif kecuali memang khas gayanya.
 // Bagian: badan (lukisan tabung), lengan, celana, luar (jaket), rok, sabuk, anggota (pelindung/perban yang mengikuti lengan dan kaki), cangkang (lapis keras di badan), pasang (benda 3D di badan), kepala (benda 3D di kepala).
+import { naik } from './naik.js';
 import * as T from './lib/three.module.js';
 import { nada } from './petarung.js';
 import { haori } from './haori.js';
@@ -390,4 +391,6 @@ Object.assign(GAYA_BAJU, {
 });
 /** Gaya evolusi 3 -> gaya asalnya (dipakai hiasan pinggang). */
 GAYA_BAJU.haoriRune = haori({ bahan: (...a) => bahan(...a), h, blok, garis, bidang, bulat, M, kerahTinggi, lentur });
+const NAIK_EVO2 = naik(GAYA_BAJU, { bahan: (...a) => bahan(...a), h, blok, garis, gradasi, M, lentur, kerahTinggi }); NAIK_EVO2.salju('mantelBeku');
 export const ASAL_PUNCAK = buatPuncak(GAYA_BAJU, { bahan: (...a) => bahan(...a), h, cp, blok, garis, bidang, bulat, M, kerahTinggi, lentur, gradasi, lipatK, permata });
+Object.assign(ASAL_PUNCAK, NAIK_EVO2.asal);

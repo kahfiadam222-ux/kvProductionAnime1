@@ -202,7 +202,7 @@ export class Perlengkapan {
       luar.position.copy(X).addScaledVector(D, o.r ?? 6); luar.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(D, Y, Z)); }); }
 }
 /** Hiasan untuk satu tokoh, atau null bila gayanya tak punya. */
-export const hiasan = (d, npc, no) => { const o = { npc, i: no, b: d.bentuk || 0 }, pc = /^puncak_/.test(d.gaya || ''), H = HIAS[pc ? ASAL_PUNCAK[d.gaya] : d.gaya]?.(d.badan, o) || null; if (H && pc) { H.celana = () => {}; H.rata = .8; H.benda = (H.benda || []).filter((q) => q.pada === 'pinggang' || q.simpan || q.momen); } if (H && d.kepalaIkut) H.benda = [...(H.benda || []), ...HIAS[d.kepalaIkut](d.badan, o).benda.filter((q) => q.pada === 'pinggang' && q.a === PI && q.ayun)]; return H; };
+export const hiasan = (d, npc, no) => { const o = { npc, i: no, b: d.bentuk || 0 }, pc = /^puncak_/.test(d.gaya || ''), H = HIAS[ASAL_PUNCAK[d.gaya] || d.gaya]?.(d.badan, o) || null; if (H && pc) { H.celana = () => {}; H.rata = .8; H.benda = (H.benda || []).filter((q) => q.pada === 'pinggang' || q.simpan || q.momen); } if (H && d.kepalaIkut) H.benda = [...(H.benda || []), ...HIAS[d.kepalaIkut](d.badan, o).benda.filter((q) => q.pada === 'pinggang' && q.a === PI && q.ayun)]; return H; };
 
 // ---------- AURA: selubung tenaga yang mengikuti rangka, untuk unsur yang wujudnya pancaran, bukan butiran ----------
 // w = [tepi, badan, inti]; jilat = tinggi lidah (cm), rapat = lebar dasar, kerut = kerapatan derau, laju, tajam, busur = kilat, sinar = garis pancar, asap = 1 bila menggelapkan
