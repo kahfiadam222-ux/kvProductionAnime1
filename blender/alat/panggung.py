@@ -20,7 +20,7 @@ if '--klip' in A:   # klip utuh: kamera mengikuti dari agak samping. --langkah 2
         S.render.use_motion_blur = True; S.render.motion_blur_shutter = .35; pk = S.render.resolution_percentage; S.render.resolution_percentage = 100; S.eevee.taa_render_samples = 64; q = S.render.image_settings; q.media_type = 'VIDEO'; q.file_format = 'FFMPEG'; S.render.ffmpeg.format = 'MPEG4'; S.render.ffmpeg.codec = 'H264'; S.render.ffmpeg.constant_rate_factor = 'HIGH'; S.render.filepath = '//hasil_render.mp4'
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(opt('simpan')), compress=True, relative_remap=True); q.media_type = 'IMAGE'; q.file_format = 'PNG'; S.render.use_motion_blur = False; S.render.resolution_percentage = pk; S.eevee.taa_render_samples = int(opt('sampel', 16))
     if '--tanpa-render' in A: sys.exit()
-    for f in range(1, n + 1, L): S.frame_set(f); S.render.filepath = os.path.abspath(f'{A[1]}/k{f:03d}.png'); t0 = time.time(); bpy.ops.render.render(write_still=True); print('RENDER', f, round(time.time() - t0, 1), flush=True)
+    for f in range(int(opt('mulai', 1)), n + 1, L): S.frame_set(f); S.render.filepath = os.path.abspath(f'{A[1]}/k{f:03d}.png'); t0 = time.time(); bpy.ops.render.render(write_still=True); print('RENDER', f, round(time.time() - t0, 1), flush=True)
     sys.exit()
 dk = '--dekat' in A
 for f in map(int, opt('frame', '80').split(',')):
