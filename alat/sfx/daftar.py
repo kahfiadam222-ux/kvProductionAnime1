@@ -120,6 +120,25 @@ D={
 ("ajakan_ikuti","Bunyi ajakan follow",0.8,"Clean bright notification pop with a tiny sparkle"),
 ],
 }
+D.update({"11_gelegar_renyah":[
+("renyah_1","Retak renyah tajam",0.8,"Extremely crisp dry crunch, hard stone snapping, sharp bright transient, very close, no reverb"),
+("renyah_2","Retak renyah berlapis",0.8,"Crunchy layered crack, breaking wood and gravel, crisp high detail, instant attack, dry"),
+("renyah_3","Patahan keras",0.8,"Loud brittle snap and crunch like thick ice and bone breaking, punchy, dry, close"),
+("renyah_4","Kerikil remuk",0.9,"Heavy boot crushing gravel and rock hard, crispy gritty crunch, instant impact, dry"),
+("pukul_tajam_1","Pukulan tajam padat",0.7,"Exaggerated action movie punch, sharp crack attack with thick meaty thump, very punchy, dry"),
+("pukul_tajam_2","Pukulan tajam meledak",0.8,"Explosive stylized punch hit, snappy whip crack transient and tight bass thump, dry"),
+("pukul_tajam_3","Tendangan tajam",0.8,"Brutal stylized kick impact, sharp slap crack and deep body thud, very tight"),
+("boom_1","Dentuman menggelegar",2.5,"Thunderous explosion boom, instant hard attack, massive low end, distorted and powerful, rumbling tail"),
+("boom_2","Dentuman meriam",2.2,"Huge cannon blast, instant violent crack then chest shaking bass boom, wide rumbling echo"),
+("boom_3","Dentuman tanah",2.5,"Giant meteor striking rocky ground, instant explosive crack, enormous bass, crunchy debris bursting"),
+("boom_4","Dentuman petir",2.8,"Extremely loud close thunderclap, instant tearing crack, monstrous bass rumble rolling away"),
+("dahsyat_1","Ledakan pamungkas",4,"Colossal cinematic explosion, instant deafening crack, gigantic distorted sub bass, crunchy rocks blasting everywhere, long thunder rumble"),
+("dahsyat_2","Hantaman pamungkas tanah hancur",4,"Earth shattering titan punch, instant massive impact, ground exploding into crunchy boulders, roaring bass shockwave and falling debris"),
+("puing_1","Puing renyah berjatuhan",2,"Crunchy rock debris and pebbles raining down on stone, crisp, detailed, bright, dry"),
+("puing_2","Puing besar berjatuhan",2.2,"Large broken concrete chunks crashing down and crumbling, crunchy and detailed"),
+("sayat_1","Sayatan tajam mengenai lawan",0.8,"Razor sharp sword slash hit, crisp bright slicing cut with hard metallic attack, dry, close"),
+("sayat_2","Sayatan ganda tajam",0.9,"Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry"),
+],})
 S="08_suasana"; D[S]=[(f"suasana_{k}",a,10,p) for k,a,p in [
 ("dlaga","Dlaga: kampung halaman Kai","Peaceful village ambience in the morning, birds, distant people chatting, light breeze"),
 ("halilintar","Halilintar: kota badai","Stormy city ambience, distant thunder, electric hum, light rain and wind"),

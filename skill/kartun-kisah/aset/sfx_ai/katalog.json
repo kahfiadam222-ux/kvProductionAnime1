@@ -824,5 +824,124 @@
   "lama": 0.8,
   "puncak": 0.01,
   "prompt": "Clean bright notification pop with a tiny sparkle"
+ },
+ "renyah_1": {
+  "arti": "Retak renyah tajam",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.37,
+  "puncak": 0.012,
+  "prompt": "Extremely crisp dry crunch, hard stone snapping, sharp bright transient, very close, no reverb"
+ },
+ "renyah_2": {
+  "arti": "Retak renyah berlapis",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.5,
+  "puncak": 0.012,
+  "prompt": "Crunchy layered crack, breaking wood and gravel, crisp high detail, instant attack, dry"
+ },
+ "renyah_3": {
+  "arti": "Patahan keras",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.57,
+  "puncak": 0.012,
+  "prompt": "Loud brittle snap and crunch like thick ice and bone breaking, punchy, dry, close"
+ },
+ "renyah_4": {
+  "arti": "Kerikil remuk",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.88,
+  "puncak": 0.01,
+  "prompt": "Heavy boot crushing gravel and rock hard, crispy gritty crunch, instant impact, dry"
+ },
+ "pukul_tajam_1": {
+  "arti": "Pukulan tajam padat",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.68,
+  "puncak": 0.023,
+  "prompt": "Exaggerated action movie punch, sharp crack attack with thick meaty thump, very punchy, dry"
+ },
+ "pukul_tajam_2": {
+  "arti": "Pukulan tajam meledak",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.37,
+  "puncak": 0.031,
+  "prompt": "Explosive stylized punch hit, snappy whip crack transient and tight bass thump, dry"
+ },
+ "pukul_tajam_3": {
+  "arti": "Tendangan tajam",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.8,
+  "puncak": 0.01,
+  "prompt": "Brutal stylized kick impact, sharp slap crack and deep body thud, very tight"
+ },
+ "boom_1": {
+  "arti": "Dentuman menggelegar",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 2.25,
+  "puncak": 0.012,
+  "prompt": "Thunderous explosion boom, instant hard attack, massive low end, distorted and powerful, rumbling tail"
+ },
+ "boom_2": {
+  "arti": "Dentuman meriam",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 1.6,
+  "puncak": 0.012,
+  "prompt": "Huge cannon blast, instant violent crack then chest shaking bass boom, wide rumbling echo"
+ },
+ "boom_3": {
+  "arti": "Dentuman tanah",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 2.48,
+  "puncak": 0.005,
+  "prompt": "Giant meteor striking rocky ground, instant explosive crack, enormous bass, crunchy debris bursting"
+ },
+ "boom_4": {
+  "arti": "Dentuman petir",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 2.68,
+  "puncak": 0.012,
+  "prompt": "Extremely loud close thunderclap, instant tearing crack, monstrous bass rumble rolling away"
+ },
+ "dahsyat_1": {
+  "arti": "Ledakan pamungkas",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 2.9,
+  "puncak": 0.027,
+  "prompt": "Colossal cinematic explosion, instant deafening crack, gigantic distorted sub bass, crunchy rocks blasting everywhere, long thunder rumble"
+ },
+ "dahsyat_2": {
+  "arti": "Hantaman pamungkas tanah hancur",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 2.92,
+  "puncak": 0.046,
+  "prompt": "Earth shattering titan punch, instant massive impact, ground exploding into crunchy boulders, roaring bass shockwave and falling debris"
+ },
+ "puing_1": {
+  "arti": "Puing renyah berjatuhan",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 1.64,
+  "puncak": 0.0,
+  "prompt": "Crunchy rock debris and pebbles raining down on stone, crisp, detailed, bright, dry"
+ },
+ "puing_2": {
+  "arti": "Puing besar berjatuhan",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 1.78,
+  "puncak": 0.03,
+  "prompt": "Large broken concrete chunks crashing down and crumbling, crunchy and detailed"
+ },
+ "sayat_1": {
+  "arti": "Sayatan tajam mengenai lawan",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.8,
+  "puncak": 0.04,
+  "prompt": "Razor sharp sword slash hit, crisp bright slicing cut with hard metallic attack, dry, close"
+ },
+ "sayat_2": {
+  "arti": "Sayatan ganda tajam",
+  "kelompok": "11_gelegar_renyah",
+  "lama": 0.88,
+  "puncak": 0.081,
+  "prompt": "Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry"
  }
 }

@@ -41,3 +41,5 @@ Contoh lengkap: `contoh/laga_bebas.json` (8 duel, 32 adegan). `contoh/roh_bertar
 `"sfxAI": 1` pada episode, lalu jalankan `scripts/laga.mjs` seperti biasa. Benturan tetap memakai rekaman di `aset/sfx`; unsur, roh, kelebat, gelombang kejut, dan suasana kota memakai `aset/sfx_ai`. Pilihan bunyi tiap petarung ada di `CIRI` dan `ROH` (`scripts/laga.mjs`). Puncak bunyi (`puncak` di `aset/sfx_ai/katalog.json`) dijatuhkan tepat pada saat kena, jadi bunyi yang membesar pelan pun tidak terlambat.
 
 Di adegan mana pun bunyi ini bisa dipanggil langsung: `{ "t": 1.2, "n": "ai_pintu_buka", "g": 0.7 }`. Semua kode, arti, dan prompt-nya ada di `katalog.json`. Berkas baru cukup ditaruh sebagai WAV 16 bit 44,1 kHz lalu didaftarkan di katalog.
+
+`"gelegar": 1` (0 sampai 1) memberi pukulan jalur suara sendiri: dentuman diberi harmonik supaya terdengar di speaker HP, bagian renyah diangkat, dan bunyi lain menyingkir sesaat sebelum hantaman. Bersama `sfxAI`, tiap hantaman berlapis: tajam (`pukul_tajam`/`sayat`), `renyah`, lalu `boom`/`dahsyat` dan `puing` untuk yang keras. Tanpa kunci ini campuran lama tidak berubah.

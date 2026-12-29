@@ -65,7 +65,7 @@ if SN: oto, hentak = sinema.bunyi(ep); sfx += oto
 ep["subtitle"] = sub; J = O / f"{nm}_siap.json"; J.write_text(json.dumps(ep, indent=1, ensure_ascii=False))
 
 # 3. audio + subtitle
-mk = dict(ep.get("musik", {})); mk.update({"fase": [[T(q), k] for q, k in mk["fase"]]} if "fase" in mk else {}); gm = mk.pop("gaya", "sinema" if SN else ""); mus = bunyi.musik_sinema(ep["durasi"], hentak=hentak, **mk) if gm == "sinema" else (bunyi.musik_aksi if gm == "aksi" else bunyi.musik)(ep["durasi"], **mk); mix = bunyi.campur(x, sfx, ep["durasi"], ep.get("musikDb", -19), ep.get("sfxDb", -9), mus, ruang=(.13 if ep.get("mantap") else .22) if SN else 0, mantap=ep.get("mantap", 0)); raw, au = O / "_mix.wav", O / f"{nm}_audio.wav"; suara.tulis(raw, mix)
+mk = dict(ep.get("musik", {})); mk.update({"fase": [[T(q), k] for q, k in mk["fase"]]} if "fase" in mk else {}); gm = mk.pop("gaya", "sinema" if SN else ""); mus = bunyi.musik_sinema(ep["durasi"], hentak=hentak, **mk) if gm == "sinema" else (bunyi.musik_aksi if gm == "aksi" else bunyi.musik)(ep["durasi"], **mk); mix = bunyi.campur(x, sfx, ep["durasi"], ep.get("musikDb", -19), ep.get("sfxDb", -9), mus, ruang=(.13 if ep.get("mantap") else .22) if SN else 0, mantap=ep.get("mantap", 0), gelegar=ep.get("gelegar", 0)); raw, au = O / "_mix.wav", O / f"{nm}_audio.wav"; suara.tulis(raw, mix)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", bunyi.akhir(raw) if ep.get("mantap") else "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "44100", str(au)], check=True); raw.unlink(); (O / f"{nm}.srt").write_text(suara.srt(sub))
 print(f"durasi {ep['durasi']}s | naskah cocok {w['mirip']:.0%} | " + "  ".join(f"{b['id']}@{b['t0']:.2f}" for b in w["baris"]))
 
