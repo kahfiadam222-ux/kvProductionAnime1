@@ -17,7 +17,7 @@ for i, a in enumerate(adegan):
     for k in d['kamera']['kunci']:
         for ak in d['aktor']:
             for u in (.15, .35, .55, .75, .9, 1.0, 1.12): J.append([round(k['p'][0] + (ak['di'][0] - k['p'][0]) * u, 2), round(k['p'][2] + (ak['di'][1] - k['p'][2]) * u, 2), .75])
-    d['bersih'] = J; d['tanpaRumput'] = d.get('tanpaRumput', []) + J[::2]
+    d['bersih'] = J + ([[-195.4, z, 2.2] for z in (20.5, 22.5, 24.5, 26.5)] if d.get('nama') == '37_mundur' else []); d['tanpaRumput'] = d.get('tanpaRumput', []) + J[::2]
     if d['jam'] == 'malam': a['gr'] = {'gr': [1.08, 1.0, 1, 0], 'grB': [.03, .05, .11], 'grT': [1, 1, 1]}
 nas = [{'id': f'n{i}', 'teks': r['teks'], 'jeda': .25} for i, r in enumerate(TL)]
 ep = {'nama': 'eps5', 'gaya': 'sinema', 'fps': 24, 'durasi': DURASI, 'gayaSubtitle': {'y': .845, 'ukuran': 56},
