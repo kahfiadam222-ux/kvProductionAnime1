@@ -384,3 +384,57 @@ Time snapping back to normal speed, quick rising reverse whoosh, no music
 
 Bunyi ajakan follow  |  ajakan_ikuti  |  0.8 detik
 Clean bright notification pop with a tiny sparkle, no music
+
+
+== GELEGAR RENYAH ==
+
+Retak renyah tajam  |  renyah_1  |  0.8 detik
+Extremely crisp dry crunch, hard stone snapping, sharp bright transient, very close, no reverb, no music
+
+Retak renyah berlapis  |  renyah_2  |  0.8 detik
+Crunchy layered crack, breaking wood and gravel, crisp high detail, instant attack, dry, no music
+
+Patahan keras  |  renyah_3  |  0.8 detik
+Loud brittle snap and crunch like thick ice and bone breaking, punchy, dry, close, no music
+
+Kerikil remuk  |  renyah_4  |  0.9 detik
+Heavy boot crushing gravel and rock hard, crispy gritty crunch, instant impact, dry, no music
+
+Pukulan tajam padat  |  pukul_tajam_1  |  0.7 detik
+Exaggerated action movie punch, sharp crack attack with thick meaty thump, very punchy, dry, no music
+
+Pukulan tajam meledak  |  pukul_tajam_2  |  0.8 detik
+Explosive stylized punch hit, snappy whip crack transient and tight bass thump, dry, no music
+
+Tendangan tajam  |  pukul_tajam_3  |  0.8 detik
+Brutal stylized kick impact, sharp slap crack and deep body thud, very tight, no music
+
+Dentuman menggelegar  |  boom_1  |  2.5 detik
+Thunderous explosion boom, instant hard attack, massive low end, distorted and powerful, rumbling tail, no music
+
+Dentuman meriam  |  boom_2  |  2.2 detik
+Huge cannon blast, instant violent crack then chest shaking bass boom, wide rumbling echo, no music
+
+Dentuman tanah  |  boom_3  |  2.5 detik
+Giant meteor striking rocky ground, instant explosive crack, enormous bass, crunchy debris bursting, no music
+
+Dentuman petir  |  boom_4  |  2.8 detik
+Extremely loud close thunderclap, instant tearing crack, monstrous bass rumble rolling away, no music
+
+Ledakan pamungkas  |  dahsyat_1  |  4 detik
+Colossal cinematic explosion, instant deafening crack, gigantic distorted sub bass, crunchy rocks blasting everywhere, long thunder rumble, no music
+
+Hantaman pamungkas tanah hancur  |  dahsyat_2  |  4 detik
+Earth shattering titan punch, instant massive impact, ground exploding into crunchy boulders, roaring bass shockwave and falling debris, no music
+
+Puing renyah berjatuhan  |  puing_1  |  2 detik
+Crunchy rock debris and pebbles raining down on stone, crisp, detailed, bright, dry, no music
+
+Puing besar berjatuhan  |  puing_2  |  2.2 detik
+Large broken concrete chunks crashing down and crumbling, crunchy and detailed, no music
+
+Sayatan tajam mengenai lawan  |  sayat_1  |  0.8 detik
+Razor sharp sword slash hit, crisp bright slicing cut with hard metallic attack, dry, close, no music
+
+Sayatan ganda tajam  |  sayat_2  |  0.9 detik
+Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry, no music
