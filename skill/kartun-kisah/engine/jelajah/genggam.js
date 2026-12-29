@@ -23,7 +23,7 @@ export function genggamPas(r, ps) { const kr = Math.round(jepit(r, .4, 4.5) * 5)
 // ---------- KEADAAN TANGAN KOSONG ----------
 const J = (j, p, a) => [...j.flat(), ...p, ...a];
 const GANTUNG = J([[17, 24, 4], [25, 31, 1], [32, 37, -2], [39, 42, -6]], [30, 36, 16], [-6, -5, 0]), CERITA = J([[8, 17, 7], [16, 24, 2], [25, 31, -3], [34, 37, -9]], [50, 22, 8], [34, 14, 0]), ATAS = J([[4, 12, 9], [9, 17, 2], [15, 23, -5], [22, 28, -12]], [56, 18, 8], [6, 16, 0]);
-const TEBAL = { w_cangkul: 1.7, w_palu: 1.8, w_godam: 1.9, w_beliung: 1.8, w_sapu: 1.4, w_aduk: 1.6, w_pancing: 1, w_sabit: 1.7, w_gergaji: 2.6, w_kapak: 1.8, w_pahat: 1.8, w_pedang: 1.6, w_obor: 1.8, w_lentera: 1.3, w_kipasT: 1, w_pipa: 1.4, w_dayung: 1.7, w_wayang: .9, w_kain: .8, w_surat: .7 };
+const TEBAL = { w_cangkul: 1.7, w_palu: 1.8, w_godam: 1.9, w_beliung: 1.8, w_sapu: 1.4, w_aduk: 1.6, w_pancing: 1, w_sabit: 1.7, w_gergaji: 2.6, w_kapak: 1.8, w_pahat: 1.8, w_pedang: 1.6, w_katana: 1.6, w_obor: 1.8, w_lentera: 1.3, w_kipasT: 1, w_pipa: 1.4, w_dayung: 1.7, w_wayang: .9, w_kain: .8, w_surat: .7 };
 const santainya = (n) => n === undefined || n === null || n === 'lemas' ? 1 : typeof n === 'object' && !Array.isArray(n) ? campur(santainya(n.a), santainya(n.b), n.k) : 0;
 /** Pegangan benda yang dibawa: titik, arah gagang, dan tebalnya di ruang tokoh (cm; x depan, y atas, z kanan). */
 export const PEGANGAN = {
