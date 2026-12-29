@@ -12,3 +12,10 @@
 - **Nama tokoh** (`engine/nama.js`; id di naskah tidak berubah): guntur Kenshin Kurogane, bara Akira Hayami, salju Setsuna Shirayuki, gema Rin Mizuno, upas Felix Moreau, wira Max Halvard, surya Elena Solene, malam Nora Noir, mira Emma Laurent, kawah Carmen Draven, tirta Levin Wassler, rimba Arno Waldheim, dalang Klara Falkner, baja Gunther Eisenhart, bayu Naira Prahara, liuk Annika Lindner. Sehari-hari cukup nama depan; nama lengkap muncul saat tokoh dibuka dari siluet. Nama wilayah, Kai, dan keluarganya tetap.
 
 Contoh: `contoh/serial_1_asal_usul_dunia.json`, `contoh/serial_2_kai_dari_dlaga.json`, dan Episode 2 versi drone di `contoh/serial_eps2_drone.json` (cara membuatnya di `references/drone.md`). Definisi Kai dan keluarganya yang terbaru untuk disalin ke episode berikutnya ada di `contoh/keluarga_kai.json`.
+
+## Episode 4 (sudah diputuskan)
+
+- Dibuka dengan wujud pendekar Halilintar, **Kenshin Kurogane**. Hanya dia yang dibuka, petarung lain tetap siluet.
+- Kenshin menjadi **sekutu yang masih ragu**.
+- Fokus **campuran**: teka-teki pembocor dulu, ditutup aksi. Pembocornya **belum dibuka**, hanya diberi petunjuk.
+- Ikuti aturan sinematografi di `CLAUDE.md` dan jalankan `scripts/periksa_sinema.mjs --ketat` sebelum render penuh.
