@@ -20,15 +20,15 @@ bid('L2_bicara',f(98),mode='S',jam='senja',kabur=.1,dof=dict(sasar='kai',tinggi=
 # 3 LARI ngebut: samping miring, lalu depan rendah
 V3=6.0
 bid('L3_lari',f(34),mode='N',jam='senja',aktor=[tokoh('kai',0,0,lari='ngebut',laku=[[0,siap]],pindah=lurus(V3,f(34)))],
- kamera=kam((0,1.0,3.5,.42,.15,0,.78,50,9),(f(34),8.9,3.2,.45,8.15,0,.80,50,9)),semburan=[debu(i*.9,0,round(.03+i*.9/V3,3),round(.12+i*.9/V3,3),22,alfa=.3) for i in range(9)]); bs('',*[(round(.05+i*1.3/V3,3),'tapak_lari_%d'%(i%8+1),.7) for i in range(7)])
-V4=5.0; D4=72; S4=-4.2
+ kamera=kam((0,1.2,3.8,.42,.36,0,.78,50,9),(f(34),9.7,3.7,.45,8.9,0,.80,50,9)),semburan=[debu(i*.9,0,round(.03+i*.9/V3,3),round(.12+i*.9/V3,3),22,alfa=.3) for i in range(9)]); bs('',*[(round(.05+i*1.3/V3,3),'tapak_lari_%d'%(i%8+1),.7) for i in range(7)])
+V4=5.0; D4=72; S4=-2.6
 random.seed(9)
 def rb(i):
     s=S4+1.2+i*.62; t=(s-S4)/V4+.10; l=random.choice([-1,1])*random.uniform(.5,2.6); h=random.uniform(2.6,4.5)
     return dict(jenis='puing',isi=dict(l=round(random.uniform(.7,1.4),2),t=round(random.uniform(.25,.6),2),d=round(random.uniform(.5,1.0),2)),b=i+3,s=random.uniform(.5,1.0),di=P(s-.7,l),arah=random.randint(0,360),muncul=round(t-.32,3),putar=[[0,2.4],[round(t,3),0,'masuk'],[9,0]],sumbu='x',naik=[[0,h],[round(max(.02,t-.32),3),h],[round(t,3),.12,'masuk'],[round(t+.1,3),.34,'cepat'],[round(t+.22,3),.05,'masuk'],[9,.05]])
 tl4=lambda n:S4+V4*n/24
 bid('L3_depan',f(D4),mode='N',jam='senja',aktor=[tokoh('kai',S4,0,lari='ngebut',laku=[[0,{**siap,'mulut':.1}],[f(8),{**siap,'mulut':.8,'alis':1}]],pindah=lurus(V4,f(D4)))],lensa=[[0,.0],[f(14),.35],[f(D4),2.3]],benda=[rb(i) for i in range(3,22)],
- kamera=kam((0,tl4(0)+1.25,.22,1.05,tl4(0),0,1.12,52,0),(f(12),tl4(12)+1.35,.25,.95,tl4(12),0,1.08,56,3),(f(30),tl4(30)+2.1,.45,.62,tl4(30),0,1.0,72,-7),(f(50),tl4(50)+3.0,.35,.5,tl4(50),0,1.0,88,-16),(f(D4),tl4(D4)+3.7,.1,.45,tl4(D4),0,1.05,98,-26)),
+ kamera=kam((0,tl4(0)+1.4,.08,1.05,tl4(0),0,1.12,52,0),(f(12),tl4(12)+1.42,.2,.95,tl4(12),0,1.08,56,3),(f(30),tl4(30)+2.1,.45,.62,tl4(30),0,1.0,72,-7),(f(50),tl4(50)+3.0,.35,.5,tl4(50),0,1.0,88,-16),(f(D4),tl4(D4)+3.7,.1,.45,tl4(D4),0,1.05,98,-26)),
  guncang=[[f(16),.3,.03],[f(30),.3,.05],[f(44),.3,.06],[f(58),.4,.07]],semburan=[debu(tl4(n)-1.3,random.uniform(-1.4,1.4),f(n+2),f(n+7),46,laju=(0,1.6,0),sebar=1.5,ukur=(.25,.9),alfa=.5) for n in range(4,D4,5)]+[kerikil(tl4(n)-1.0,0,f(n+3),50) for n in range(8,D4,9)])
 bs('',*[(round(.10+i*1.3/V4,3),'tapak_lari_%d'%(i%8+1),.75) for i in range(11)],(f(16),'renyah_1',.6),(f(30),'renyah_2',.8),(f(44),'boom_3',.6),(f(58),'renyah_4',.8),(f(62),'dahsyat_2',.55))
 # 4 PUKUL: ancang ditahan, kepalan membesar ke lensa, bayangan terlempar
@@ -40,14 +40,14 @@ bid('L4_ancang',f(24),mode='N',jam='malam',aktor=[tokoh('kai',0,0,lari=0,seret=[
 bid('L4_lensa',f(30),mode='N',jam='malam',aktor=[tokoh('kai',0,0,lari=0,seret=[[0,9]],laku=[[0,{**anc,'tr':[40,80]}],[f(3),{**tj,'besarR':.75},'cepat'],[f(30),{**tj,'besarR':.95}]],pindah=[[0,-.3],[f(3),.15,'cepat'],[f(30),.24]])],
  kamera=kam((0,1.24,-.04,.99,0,-.16,1.02,88,5),(f(30),1.27,-.02,.99,0,-.15,1.02,90,9)),henti=[[f(4),4]],gambarBentur=[[f(5),'#ffb070',[.5,.5],2,2]],guncang=[[f(4),.35,.03]],irama=R1((0,f(8),1),(f(14),9,3))); bs('',(f(4),'pukul_silang',1.3),(f(4),'dentam',.7))
 bid('L4_lempar',f(26),mode='N',jam='malam',aktor=[tokoh('kai',0,0,lari=0,seret=[[0,9]],laku=[[0,tj],[f(26),{**tj,'hy':64}]]),bay(1.2,[[0,'kaget'],[f(26),'kaget']],[[0,0],[f(4),-2.2,'lurus'],[f(26),-5.2,'cepat']],lompat=[[0,.2],[f(5),.6],[f(16),0,'masuk']])],
- kamera=kam((0,-1.7,1.5,.7,1.0,.1,1.0,58,-6),(f(26),-1.5,1.4,.7,1.6,.1,.95,54,-9)),guncang=[[0,.3,.05]],semburan=[debu(2.4+i*.6,0,round(.12+i*.07,3),round(.26+i*.07,3),40,alfa=.4) for i in range(6)]); bs('',(.02,'gelombang_kejut',.6),(f(14),'terpental',.8))
+ kamera=kam((0,-1.8,1.6,.7,.8,.1,1.0,58,-6),(f(26),-2.3,1.75,.7,1.0,.1,.95,58,-9)),guncang=[[0,.3,.05]],semburan=[debu(2.4+i*.6,0,round(.12+i*.07,3),round(.26+i*.07,3),40,alfa=.4) for i in range(6)]); bs('',(.02,'gelombang_kejut',.6),(f(14),'terpental',.8))
 # 5 PEDANG: tahan, lenyap jadi garis, muncul di belakang, lalu terbelah
 LN=f(28)
 hd={'mata':.62,'alis':1}
 bid('L5_tahan',f(32),mode='M',jam='malam',aktor=[tokoh('kenshin',0,0,lari=0,seret=[[0,9]],hilang=f(30),laku=[[0,'ancang'],[f(4),'jongkok','cepat',hd],[LN,'jongkok','lurus',hd],[f(29),'tebas','cepat']],pindah=[[0,0],[LN,-.05],[f(30),3.6,'lurus']])],
  kamera=kam((0,-1.2,3.1,.32,.0,0,.86,46,5),(f(32),-1.0,2.9,.32,.1,0,.88,46,7)),irama=R1((f(5),f(27),6),(f(27),9,1)),semburan=[debu(0,0,f(29),f(34),160,sebar=1.6,alfa=.6),kerikil(0,0,f(29),90)]); bs('',(f(4),'tapak_geser',.6),(f(12),'genggam_pedang',.8),(f(29),'lesat',1))
-TB=f(24)
-bid('L5_muncul',f(56),mode='M',jam='malam',aktor=[tokoh('kenshin',2.6,.25,lari=0,seret=[[0,9]],muncul=f(1),laku=[[0,'tebas'],[f(30),'tebas'],[f(38),'tegak','cepat'],[f(56),'tegak']],pindah=[[0,-1.6],[f(3),0,'cepat'],[f(12),.2,'cepat']]),bay(1.0,[[0,'angkat'],[TB,'angkat'],[f(27),'kaget','cepat'],[f(36),'lesu','cepat'],[f(56),'lesu']],[[0,0]])],
+TB=f(24); tgk={'tl':[18,92],'zl':12,'jl':'kepal'}
+bid('L5_muncul',f(56),mode='M',jam='malam',aktor=[tokoh('kenshin',2.6,.25,lari=0,seret=[[0,9]],muncul=f(1),laku=[[0,'tebas'],[f(30),'tebas'],[f(38),'tegak','cepat',tgk],[f(56),'tegak','lurus',tgk]],pindah=[[0,-1.6],[f(3),0,'cepat'],[f(12),.2,'cepat']]),bay(1.0,[[0,'angkat'],[TB,'angkat'],[f(27),'kaget','cepat'],[f(36),'lesu','cepat'],[f(56),'lesu']],[[0,0]])],
  kamera=kam((0,4.0,3.9,.32,2.0,0,1.0,60,-5),(f(16),4.0,3.6,.32,2.25,0,.96,57,-5),(f(56),3.9,3.2,.4,2.35,0,.98,50,-2)),henti=[[f(3),3]],gambarBentur=[[f(4),'#dfe6ff',[.5,.5],1,2]],guncang=[[f(3),.25,.05],[TB,.3,.06]],irama=R1((0,f(5),1),(f(8),TB,6),(f(42),9,4)),
  semburan=[debu(1.4,.25,f(1),f(6),90,sebar=1.2,alfa=.45),dict(jenis='asap',di=P(1.0),naik=1.0,luas=[.3,.5,.3],n=260,umur=1.1,laju=[0,.7,0],sebar=1.5,ukur=[.14,.5],warna='#15131c',alfa=.6,mulai=TB,henti=f(36)),bunga(1.0,.1,1.1,TB,120,'#e4eaff')]); bs('',(f(3),'tebas_kilat',1.1),(TB,'asap_pecah',1),(f(38),'jubah_kibas',.3))
 # 6 AKROBAT: tombak bayangan menyapu, Kai salto di atasnya lalu menunduk, satu bidikan

@@ -1,0 +1,247 @@
+[
+ {
+  "s": "narator",
+  "teks": "Ingat anaknya Paman Darsa yang diculik? Namanya Mika, dan dia ada di sini. Tempa, kota pabrik paling besar.",
+  "mulai": 0.012,
+  "selesai": 7.922,
+  "adegan": "kota"
+ },
+ {
+  "s": "narator",
+  "teks": "Dua juta orang kerja siang malam, tapi hampir semuanya kelaparan.",
+  "mulai": 8.402,
+  "selesai": 12.932,
+  "adegan": "kota"
+ },
+ {
+  "s": "mika",
+  "teks": "Pak Otto, kok rotinya nggak dimakan?",
+  "mulai": 13.471,
+  "selesai": 15.952,
+  "adegan": "roti"
+ },
+ {
+  "s": "otto",
+  "teks": "Buat cucuku. Aku sudah biasa, kok.",
+  "mulai": 16.249,
+  "selesai": 18.804,
+  "adegan": "roti"
+ },
+ {
+  "s": "narator",
+  "teks": "Upah dipotong, harga roti naik terus.",
+  "mulai": 19.276,
+  "selesai": 22.397,
+  "adegan": "roti"
+ },
+ {
+  "s": "narator",
+  "teks": "Suatu pagi, Mika lihat antrean panjang di depan rumah tabib.",
+  "mulai": 23.014,
+  "selesai": 27.0,
+  "adegan": "antre"
+ },
+ {
+  "s": "mika",
+  "teks": "Bu, ini antre obat, ya?",
+  "mulai": 27.0,
+  "selesai": 28.695,
+  "adegan": "antre"
+ },
+ {
+  "s": "tabib",
+  "teks": "Bukan, Nak. Mereka minta disuntik mati.",
+  "mulai": 29.01,
+  "selesai": 32.227,
+  "adegan": "antre"
+ },
+ {
+  "s": "narator",
+  "teks": "Hari itu ada dua belas orang. Semuanya ditolak.",
+  "mulai": 32.462,
+  "selesai": 36.44,
+  "adegan": "antre"
+ },
+ {
+  "s": "tabib",
+  "teks": "Tugasku bikin orang sembuh. Bukan ini.",
+  "mulai": 36.94,
+  "selesai": 40.206,
+  "adegan": "antre"
+ },
+ {
+  "s": "narator",
+  "teks": "Kabarnya sampai ke penguasa Tempa, Gunther Eisenhart. Wajahnya nggak pernah kelihatan. Cuma suaranya.",
+  "mulai": 40.767,
+  "selesai": 47.77,
+  "adegan": "corong"
+ },
+ {
+  "s": "gunther",
+  "teks": "Warga Tempa. Tidak ada orang miskin di kota ini. Semua baik-baik saja.",
+  "mulai": 47.77,
+  "selesai": 52.73,
+  "adegan": "corong"
+ },
+ {
+  "s": "narator",
+  "teks": "Besoknya, yang antre jadi tiga ratus orang.",
+  "mulai": 52.73,
+  "selesai": 55.93,
+  "adegan": "corong"
+ },
+ {
+  "s": "gunther",
+  "teks": "Antrean itu tidak ada. Semua baik-baik saja.",
+  "mulai": 55.93,
+  "selesai": 59.011,
+  "adegan": "corong"
+ },
+ {
+  "s": "narator",
+  "teks": "Lusanya, empat ribu. Yang bikin mereka menyerah bukan cuma lapar, tapi karena nggak ada yang mau mengaku kalau mereka lapar.",
+  "mulai": 59.218,
+  "selesai": 66.989,
+  "adegan": "corong"
+ },
+ {
+  "s": "narator",
+  "teks": "Lalu di barisan itu, ada Pak Otto.",
+  "mulai": 68.223,
+  "selesai": 70.663,
+  "adegan": "duduk"
+ },
+ {
+  "s": "mika",
+  "teks": "Pak, ayo pulang.",
+  "mulai": 70.994,
+  "selesai": 72.275,
+  "adegan": "duduk"
+ },
+ {
+  "s": "otto",
+  "teks": "Aku capek, Nak. Aku cuma jadi beban.",
+  "mulai": 72.554,
+  "selesai": 75.443,
+  "adegan": "duduk"
+ },
+ {
+  "s": "mika",
+  "teks": "Kalau Bapak nggak ada, siapa yang nyisain roti buat cucu Bapak?",
+  "mulai": 75.64,
+  "selesai": 79.363,
+  "adegan": "duduk"
+ },
+ {
+  "s": "narator",
+  "teks": "Mika nggak maksa. Dia cuma duduk di sebelahnya.",
+  "mulai": 79.803,
+  "selesai": 83.06,
+  "adegan": "duduk"
+ },
+ {
+  "s": "mika",
+  "teks": "Bapak hari ini sudah makan belum?",
+  "mulai": 83.06,
+  "selesai": 85.06,
+  "adegan": "duduk"
+ },
+ {
+  "s": "narator",
+  "teks": "Sudah lama nggak ada yang nanya begitu. Pelan-pelan, Pak Otto keluar dari antrean.",
+  "mulai": 86.369,
+  "selesai": 91.532,
+  "adegan": "duduk"
+ },
+ {
+  "s": "penjaga",
+  "teks": "Hei! Kamu tawanan, kan? Balik ke pabrik!",
+  "mulai": 92.106,
+  "selesai": 95.18,
+  "adegan": "kejar"
+ },
+ {
+  "s": "narator",
+  "teks": "Mika lari lewat lorong pabrik! Tapi ujungnya buntu.",
+  "mulai": 95.18,
+  "selesai": 98.308,
+  "adegan": "kejar"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Mika, ya? Ayahmu nitip salam.",
+  "mulai": 102.226,
+  "selesai": 104.45,
+  "adegan": "duel"
+ },
+ {
+  "s": "narator",
+  "teks": "Itu Kenshin! Tapi lawannya, penjaga berzirah besi.",
+  "mulai": 104.696,
+  "selesai": 108.591,
+  "adegan": "duel"
+ },
+ {
+  "s": "penjaga",
+  "teks": "Pedang sekecil itu mau lawan besi?",
+  "mulai": 108.905,
+  "selesai": 111.31,
+  "adegan": "duel"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Besi itu penghantar petir. Nggak ada yang ngasih tahu?",
+  "mulai": 111.91,
+  "selesai": 114.721,
+  "adegan": "duel"
+ },
+ {
+  "s": "narator",
+  "teks": "Sekali tebas, zirahnya terbelah. Dan buat pertama kalinya, mesin Tempa berhenti.",
+  "mulai": 121.532,
+  "selesai": 127.13,
+  "adegan": "duel"
+ },
+ {
+  "s": "narator",
+  "teks": "Kota jadi sunyi. Orang-orang mulai saling nanya, sudah makan belum.",
+  "mulai": 128.79,
+  "selesai": 133.377,
+  "adegan": "sunyi"
+ },
+ {
+  "s": "kenshin",
+  "teks": "Ayo pulang. Ayahmu nunggu.",
+  "mulai": 133.926,
+  "selesai": 135.9,
+  "adegan": "catatan"
+ },
+ {
+  "s": "mika",
+  "teks": "Belum bisa. Aku tahu semua makanan kota ini dibawa ke mana.",
+  "mulai": 135.9,
+  "selesai": 140.25,
+  "adegan": "catatan"
+ },
+ {
+  "s": "narator",
+  "teks": "Tiap malam, ratusan gerobak makanan keluar dari Tempa. Dan yang tanda tangan bukan Gunther.",
+  "mulai": 140.574,
+  "selesai": 146.778,
+  "adegan": "catatan"
+ },
+ {
+  "s": "gunther",
+  "teks": "Semua... baik-baik saja.",
+  "mulai": 148.147,
+  "selesai": 150.258,
+  "adegan": "akhir"
+ },
+ {
+  "s": "narator",
+  "teks": "Kali ini, suaranya gemetar.",
+  "mulai": 150.732,
+  "selesai": 152.96,
+  "adegan": "akhir"
+ }
+]
