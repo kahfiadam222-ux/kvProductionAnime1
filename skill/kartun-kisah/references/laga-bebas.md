@@ -42,4 +42,6 @@ Contoh lengkap: `contoh/laga_bebas.json` (8 duel, 32 adegan). `contoh/roh_bertar
 
 Di adegan mana pun bunyi ini bisa dipanggil langsung: `{ "t": 1.2, "n": "ai_pintu_buka", "g": 0.7 }`. Semua kode, arti, dan prompt-nya ada di `katalog.json`. Berkas baru cukup ditaruh sebagai WAV 16 bit 44,1 kHz lalu didaftarkan di katalog.
 
-`"gelegar": 1` (0 sampai 1) memberi pukulan jalur suara sendiri: dentuman diberi harmonik supaya terdengar di speaker HP, bagian renyah diangkat, dan bunyi lain menyingkir sesaat sebelum hantaman. Bersama `sfxAI`, tiap hantaman berlapis: tajam (`pukul_tajam`/`sayat`), `renyah`, lalu `boom`/`dahsyat` dan `puing` untuk yang keras. Tanpa kunci ini campuran lama tidak berubah.
+`"gelegar": 1` (0 sampai 1) memberi pukulan jalur suara sendiri: dentuman diberi harmonik supaya terdengar di speaker HP, bagian renyah diangkat, dan bunyi lain menyingkir sesaat sebelum hantaman. Bersama `sfxAI`, tiap hantaman berlapis: tajam (`pukul_tajam`/`sayat`), `renyah`, lalu `boom`/`dahsyat` dan `puing` untuk yang keras. Tanpa kunci ini pukulan ikut jalur efek biasa.
+
+Efek dicampur kering. `"ruang": 0.13` pada episode menambahkan gema ruang bila memang diinginkan. Langkah lari dipasang satu per satu (`ai_tapak_lari_1` sampai `_4`) tepat saat telapak menyentuh tanah.

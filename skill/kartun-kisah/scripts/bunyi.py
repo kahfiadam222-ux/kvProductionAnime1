@@ -261,7 +261,7 @@ def _rata(x, w):
     c = np.cumsum(np.concatenate([[0], np.pad(np.asarray(x, np.float64), (w - 1 - (w - 1) // 2, (w - 1) // 2))])); return (c[w:] - c[:-w]) / w
 
 def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, mantap=0, gelegar=0):
-    """vo mono, acara [(t, nama, gain)]. Musik otomatis mengecil saat ada suara. ruang > 0: efek diberi gema dan sedikit mengalah pada suara."""
+    """vo mono, acara [(t, nama, gain)]. Musik otomatis mengecil saat ada suara. Bawaan kering tanpa gema; ruang > 0 (kunci "ruang" pada episode): efek diberi gema dan sedikit mengalah pada suara."""
     N = int(durasi * SR); v = np.zeros(N, np.float32); m = min(N, len(vo)); v[:m] = vo[:m]; g = lambda d: 10 ** (d / 20)
     e = _rata(_rata(np.abs(v), int(.12 * SR)), int(.25 * SR)); duck = 1 - .5 * np.clip(e / .03, 0, 1)
     mus = lagu if lagu is not None else musik(durasi); mus = mus[:N] * g(musik_db + 6) * duck[:len(mus), None]; f = int(.8 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -272,8 +272,8 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
                 a = min(.85, BERAT[nm] * .8 * min(1.1, gg) * mantap); i = int(max(0, t - .05) * SR); u = np.arange(min(int(.75 * SR), max(0, N - i))) / SR; tk[i:i + len(u)] = np.minimum(tk[i:i + len(u)], 1 - a * np.clip(u / .04, 0, 1) * np.exp(-np.maximum(0, u - .14) / .17))
         mus = mus * tk[:len(mus), None]
     s = np.zeros((N, 2), np.float32); s[:len(mus)] += mus; s += v[:, None]
-    fx = np.zeros((N, 2)) if ruang else s
-    pk = np.zeros(N); PUKUL = re.compile(r'hantam|gelegar|tonjok|tanah_retak|ai_(renyah|pukul|boom|dahsyat|puing|sayat|palu_hantam|roh_\w+_serang)')
+    pisah = ruang or gelegar; fx = np.zeros((N, 2)) if pisah else s
+    pk = np.zeros(N); PUKUL = re.compile(r'hantam|gelegar|tonjok|tanah_retak|ai_(renyah|pukul|boom|dahsyat|puing|sayat|palu_hantam|tendang|uppercut|dentam|mendarat_kuat|hantam_pamungkas|roh_\w+_serang)')
     for t, nm, gg in acara:
         if nm not in SFX: raise SystemExit(f"SFX tidak dikenal: {nm}. Pilihan: {', '.join(SFX)}")
         x = SFX[nm](); i = int(max(0, t) * SR); n = min(len(x), N - i)
@@ -281,8 +281,8 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
             n = min(n, int((min([q[0] for q in acara if q[1].startswith("ai_suasana_") and q[0] > t + .01] or [durasi]) - t) * SR)); h = min(int(.2 * SR), n // 3); x = x[:n].copy(); x[:h] *= np.linspace(0, 1, h); x[-h:] *= np.linspace(1, 0, h)
         if n > 0 and gelegar and PUKUL.search(nm): pk[i:i + n] += x[:n] * g(sfx_db) * gg
         elif n > 0: fx[i:i + n] += (x[:n] * g(sfx_db) * gg)[:, None]
-    if gelegar:  # jalur pukulan sendiri: nada rendah diberi harmonik supaya terdengar di speaker HP, bagian tajam diangkat, bunyi lain menyingkir
-        keras = [(t, gg) for t, nm, gg in acara if re.search(r'hantam_berat|gelegar$|ai_(boom|dahsyat)', nm)]; sing = np.ones(N)
+    if gelegar and np.abs(pk).max() > 1e-3:  # jalur pukulan sendiri: nada rendah diberi harmonik supaya terdengar di speaker HP, bagian tajam diangkat, bunyi lain menyingkir
+        keras = [(t, gg) for t, nm, gg in acara if re.search(r'hantam_berat|gelegar$|ai_(boom|dahsyat|dentam|hantam_pamungkas)', nm)]; sing = np.ones(N)
         for t, gg in keras:
             u = np.arange(N)[int(max(0, t - .16) * SR):int((t + .7) * SR)]; r = u / SR - t; k = 1 - .82 * gelegar * np.where(r < 0, np.clip((r + .16) / .06, 0, 1), np.exp(-np.maximum(0, r - .16) / .2)); sing[u] = np.minimum(sing[u], k)
         fx *= sing[:, None]
@@ -290,7 +290,7 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
         bawah = _filt(pk, 28, 170); a0 = np.abs(bawah).max() + 1e-9; harm = _filt(np.tanh(bawah / a0 * 7) * a0, 110, 700); tajam = _filt(pk, 1500, 15000); dasar = _filt(pk, 5, 52)
         pk = pk + gelegar * (.95 * harm + 1.7 * tajam - .38 * dasar); q = np.percentile(np.abs(pk[np.abs(pk) > 1e-4]), 99.7) * 1.15; pk = np.tanh(pk / q) * q
         fx += pk[:, None] * 1.25
-    s = (s + _gaung(fx, ruang)[:N] * (.62 + .38 * duck[:, None])).astype(np.float32) if ruang else s
+    s = (s + (_gaung(fx, ruang)[:N] if ruang else fx) * (.62 + .38 * duck[:, None])).astype(np.float32) if pisah else s
     return s * .4 if mantap else s  # sisakan ruang puncak; akhir() yang menaikkan
 
 def akhir(berkas, target=-14):

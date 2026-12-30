@@ -121,51 +121,51 @@
  "tonjok": {
   "arti": "Pukulan tinju padat",
   "kelompok": "02_benturan",
-  "lama": 0.66,
-  "puncak": 0.021,
-  "prompt": "Hard punch impact to the body, tight thick thud with a snap, dry, close"
+  "lama": 0.1,
+  "puncak": 0.013,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only"
  },
  "tendang": {
-  "arti": "Tendangan memutar mengenai badan",
+  "arti": "Tendangan mengenai badan",
   "kelompok": "02_benturan",
-  "lama": 1.0,
-  "puncak": 0.052,
-  "prompt": "Spinning kick whoosh ending in a heavy body impact, tight and punchy"
+  "lama": 0.14,
+  "puncak": 0.014,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One vicious leather whip crack snap, razor sharp, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only"
  },
  "uppercut": {
-  "arti": "Pukulan ke atas dengan dentum",
+  "arti": "Pukulan ke atas",
   "kelompok": "02_benturan",
-  "lama": 1.2,
-  "puncak": 0.388,
-  "prompt": "Powerful uppercut impact, sharp crack followed by a short deep bass boom"
+  "lama": 0.22,
+  "puncak": 0.014,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + Anime dash burst, sudden violent compressed air jet blast, fast and short"
  },
  "hantam_pamungkas": {
   "arti": "Hantaman pamungkas",
   "kelompok": "02_benturan",
-  "lama": 2.09,
-  "puncak": 0.428,
-  "prompt": "Cinematic finishing blow, short silence then an enormous explosive impact with deep sub bass and long rumbling tail"
+  "lama": 0.35,
+  "puncak": 0.013,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One vicious leather whip crack snap, razor sharp, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short"
  },
  "dentam": {
-  "arti": "Dentum rendah untuk lapisan",
+  "arti": "Dentuman benturan",
   "kelompok": "02_benturan",
-  "lama": 1.48,
-  "puncak": 0.039,
-  "prompt": "Deep clean sub bass impact boom, very low, short attack, smooth decay"
+  "lama": 0.21,
+  "puncak": 0.015,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One vicious leather whip crack snap, razor sharp, one hit only"
  },
  "gelombang_kejut": {
   "arti": "Gelombang kejut meluas",
   "kelompok": "02_benturan",
-  "lama": 2.48,
-  "puncak": 0.047,
-  "prompt": "Shockwave blast expanding outward across the ground, deep boom then rushing air and dust"
+  "lama": 0.36,
+  "puncak": 0.016,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One fast heavy staff swing whoosh, strong aggressive air, one swing only"
  },
  "terpental": {
   "arti": "Badan terpental dan jatuh",
   "kelompok": "02_benturan",
-  "lama": 1.43,
-  "puncak": 0.987,
-  "prompt": "Body flying backwards through the air then crashing and rolling on dirt ground"
+  "lama": 0.94,
+  "puncak": 0.301,
+  "prompt": "Anime dash burst, sudden violent compressed air jet blast, fast and short + Body tumbling hard over concrete, several tight thuds and cloth scrapes + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + Shoes skidding hard on gritty concrete, aggressive scraping friction, short"
  },
  "tembus_tembok": {
   "arti": "Menabrak dan menghancurkan tembok",
@@ -175,46 +175,46 @@
   "prompt": "Body crashing through a stone wall, bricks bursting and rubble falling"
  },
  "lari_tanah": {
-  "arti": "Lari cepat di tanah",
+  "arti": "Lari cepat beruntun",
   "kelompok": "03_gerak",
-  "lama": 1.83,
-  "puncak": 1.58,
-  "prompt": "Fast light footsteps sprinting on dirt, close, dry"
+  "lama": 1.8,
+  "puncak": 0.761,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only + Rock and gravel crushed in a tight fist, crispy crunch, short"
  },
  "lesat": {
   "arti": "Melesat dalam sekejap",
   "kelompok": "03_gerak",
-  "lama": 0.27,
-  "puncak": 0.046,
-  "prompt": "Super fast dash burst, short sharp air whoosh, tight"
+  "lama": 0.25,
+  "puncak": 0.13,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "lompat": {
   "arti": "Lompatan kuat",
   "kelompok": "03_gerak",
-  "lama": 0.27,
-  "puncak": 0.13,
-  "prompt": "Powerful jump takeoff, foot push and quick upward air whoosh"
+  "lama": 0.26,
+  "puncak": 0.118,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One heavy leather coat snapped hard, thick cloth whip flap, one flap only"
  },
  "mendarat_kuat": {
   "arti": "Mendarat keras",
   "kelompok": "03_gerak",
-  "lama": 0.52,
-  "puncak": 0.032,
-  "prompt": "Heavy superhero landing on dirt, solid thud with dust and small stones"
+  "lama": 0.27,
+  "puncak": 0.014,
+  "prompt": "One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "jubah_kibas": {
   "arti": "Jubah berkibar",
   "kelompok": "03_gerak",
-  "lama": 1.38,
-  "puncak": 0.469,
-  "prompt": "Heavy cloth cape flapping in strong wind, close, detailed fabric"
+  "lama": 0.38,
+  "puncak": 0.038,
+  "prompt": "One heavy leather coat snapped hard, thick cloth whip flap, one flap only"
  },
  "seret_kaki": {
   "arti": "Kaki terseret mengerem",
   "kelompok": "03_gerak",
-  "lama": 0.86,
-  "puncak": 0.065,
-  "prompt": "Shoes skidding to a stop on gravel and dirt, sliding friction"
+  "lama": 0.45,
+  "puncak": 0.058,
+  "prompt": "Shoes skidding hard on gritty concrete, aggressive scraping friction, short + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "petir_serang": {
   "arti": "Petir menyambar",
@@ -464,37 +464,37 @@
  "kelebat_lenyap": {
   "arti": "Lenyap seketika",
   "kelompok": "06_kelebat_evolusi",
-  "lama": 0.68,
-  "puncak": 0.63,
-  "prompt": "Teleport vanish, quick reverse suction and a tiny sharp air pop"
+  "lama": 0.13,
+  "puncak": 0.022,
+  "prompt": "Anime dash burst, sudden violent compressed air jet blast, fast and short + One vicious leather whip crack snap, razor sharp, one hit only"
  },
  "kelebat_muncul": {
   "arti": "Muncul di titik lain",
   "kelompok": "06_kelebat_evolusi",
-  "lama": 0.61,
-  "puncak": 0.331,
-  "prompt": "Teleport reappear, sudden air burst snap with a bright energy flick"
+  "lama": 0.17,
+  "puncak": 0.014,
+  "prompt": "One vicious leather whip crack snap, razor sharp, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "kelebat_petir": {
   "arti": "Pindah sekejap dengan petir",
   "kelompok": "06_kelebat_evolusi",
-  "lama": 0.8,
-  "puncak": 0.015,
-  "prompt": "Instant electric teleport, tight lightning zap and crackle"
+  "lama": 0.24,
+  "puncak": 0.088,
+  "prompt": "One aggressive electric arc zap, crackling plasma snap, short + One vicious leather whip crack snap, razor sharp, one hit only + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only"
  },
  "kelebat_kaca": {
   "arti": "Pindah lewat cermin",
   "kelompok": "06_kelebat_evolusi",
-  "lama": 0.88,
-  "puncak": 0.137,
-  "prompt": "Teleport through a mirror, quick glass shimmer and tiny crystal crack"
+  "lama": 0.19,
+  "puncak": 0.047,
+  "prompt": "One thin glass pane snapped, sharp bright crack, short + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only"
  },
  "kelebat_bayang": {
   "arti": "Pindah lewat bayangan",
   "kelompok": "06_kelebat_evolusi",
-  "lama": 0.75,
-  "puncak": 0.292,
-  "prompt": "Sinking into shadow and reappearing, dark smoky whoosh"
+  "lama": 0.28,
+  "puncak": 0.081,
+  "prompt": "Fast sinister breathy air hiss swiping past, sharp, short + One fast heavy staff swing whoosh, strong aggressive air, one swing only"
  },
  "evolusi_1": {
   "arti": "Evolusi pertama",
@@ -688,9 +688,9 @@
  "langkah_kayu": {
   "arti": "Langkah di lantai kayu",
   "kelompok": "09_cerita",
-  "lama": 1.1,
-  "puncak": 0.853,
-  "prompt": "Calm footsteps walking on a wooden floor, close, natural"
+  "lama": 1.58,
+  "puncak": 0.501,
+  "prompt": "One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "pintu_buka": {
   "arti": "Pintu kayu dibuka",
@@ -770,18 +770,18 @@
   "prompt": "Village crowd cheering happily outdoors, clapping"
  },
  "wus_lembut": {
-  "arti": "Pindah adegan halus",
+  "arti": "Desing halus",
   "kelompok": "10_transisi",
-  "lama": 0.69,
-  "puncak": 0.233,
-  "prompt": "Soft smooth cinematic whoosh transition, airy"
+  "lama": 0.21,
+  "puncak": 0.093,
+  "prompt": "One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + Fast sinister breathy air hiss swiping past, sharp, short"
  },
  "wus_cambuk": {
-  "arti": "Kamera menyapu cepat",
+  "arti": "Desing sangat cepat",
   "kelompok": "10_transisi",
-  "lama": 0.35,
-  "puncak": 0.197,
-  "prompt": "Fast cinematic whip pan whoosh, full airy sweep from left to right"
+  "lama": 0.15,
+  "puncak": 0.051,
+  "prompt": "One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + One vicious leather whip crack snap, razor sharp, one hit only"
  },
  "naik_tegang": {
   "arti": "Ketegangan naik",
@@ -793,9 +793,9 @@
  "hentak_judul": {
   "arti": "Judul muncul",
   "kelompok": "10_transisi",
-  "lama": 2.48,
-  "puncak": 0.035,
-  "prompt": "Deep cinematic title hit, big low impact with a metallic shimmer tail"
+  "lama": 0.22,
+  "puncak": 0.015,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One thin glass pane snapped, sharp bright crack, short"
  },
  "siluet_buka": {
   "arti": "Siluet terbuka",
@@ -814,9 +814,9 @@
  "balik_cepat": {
   "arti": "Waktu kembali cepat",
   "kelompok": "10_transisi",
-  "lama": 1.0,
-  "puncak": 0.914,
-  "prompt": "Time snapping back to normal speed, quick rising reverse whoosh"
+  "lama": 0.3,
+  "puncak": 0.252,
+  "prompt": "Anime dash burst, sudden violent compressed air jet blast, fast and short + Fast sinister breathy air hiss swiping past, sharp, short + One vicious leather whip crack snap, razor sharp, one hit only"
  },
  "ajakan_ikuti": {
   "arti": "Bunyi ajakan follow",
@@ -828,93 +828,93 @@
  "renyah_1": {
   "arti": "Retak renyah tajam",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.37,
-  "puncak": 0.012,
-  "prompt": "Extremely crisp dry crunch, hard stone snapping, sharp bright transient, very close, no reverb"
+  "lama": 0.07,
+  "puncak": 0.014,
+  "prompt": "One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only"
  },
  "renyah_2": {
   "arti": "Retak renyah berlapis",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.5,
-  "puncak": 0.012,
-  "prompt": "Crunchy layered crack, breaking wood and gravel, crisp high detail, instant attack, dry"
+  "lama": 0.15,
+  "puncak": 0.013,
+  "prompt": "One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short"
  },
  "renyah_3": {
   "arti": "Patahan keras",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.57,
-  "puncak": 0.012,
-  "prompt": "Loud brittle snap and crunch like thick ice and bone breaking, punchy, dry, close"
+  "lama": 0.08,
+  "puncak": 0.013,
+  "prompt": "One thin glass pane snapped, sharp bright crack, short + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "renyah_4": {
   "arti": "Kerikil remuk",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.88,
-  "puncak": 0.01,
-  "prompt": "Heavy boot crushing gravel and rock hard, crispy gritty crunch, instant impact, dry"
+  "lama": 0.2,
+  "puncak": 0.016,
+  "prompt": "Rock and gravel crushed in a tight fist, crispy crunch, short + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "pukul_tajam_1": {
   "arti": "Pukulan tajam padat",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.68,
-  "puncak": 0.023,
-  "prompt": "Exaggerated action movie punch, sharp crack attack with thick meaty thump, very punchy, dry"
+  "lama": 0.08,
+  "puncak": 0.014,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "pukul_tajam_2": {
   "arti": "Pukulan tajam meledak",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.37,
-  "puncak": 0.031,
-  "prompt": "Explosive stylized punch hit, snappy whip crack transient and tight bass thump, dry"
+  "lama": 0.14,
+  "puncak": 0.014,
+  "prompt": "One vicious leather whip crack snap, razor sharp, one hit only + One brutal kung fu movie slap hit, loud snappy smack, one hit only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "pukul_tajam_3": {
   "arti": "Tendangan tajam",
   "kelompok": "11_gelegar_renyah",
-  "lama": 0.8,
-  "puncak": 0.01,
-  "prompt": "Brutal stylized kick impact, sharp slap crack and deep body thud, very tight"
+  "lama": 0.09,
+  "puncak": 0.013,
+  "prompt": "One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only"
  },
  "boom_1": {
   "arti": "Dentuman menggelegar",
   "kelompok": "11_gelegar_renyah",
-  "lama": 2.25,
-  "puncak": 0.012,
-  "prompt": "Thunderous explosion boom, instant hard attack, massive low end, distorted and powerful, rumbling tail"
+  "lama": 0.24,
+  "puncak": 0.015,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only"
  },
  "boom_2": {
   "arti": "Dentuman meriam",
   "kelompok": "11_gelegar_renyah",
-  "lama": 1.6,
-  "puncak": 0.012,
-  "prompt": "Huge cannon blast, instant violent crack then chest shaking bass boom, wide rumbling echo"
+  "lama": 0.23,
+  "puncak": 0.013,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only"
  },
  "boom_3": {
   "arti": "Dentuman tanah",
   "kelompok": "11_gelegar_renyah",
-  "lama": 2.48,
-  "puncak": 0.005,
-  "prompt": "Giant meteor striking rocky ground, instant explosive crack, enormous bass, crunchy debris bursting"
+  "lama": 0.44,
+  "puncak": 0.016,
+  "prompt": "One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "boom_4": {
   "arti": "Dentuman petir",
   "kelompok": "11_gelegar_renyah",
-  "lama": 2.68,
-  "puncak": 0.012,
-  "prompt": "Extremely loud close thunderclap, instant tearing crack, monstrous bass rumble rolling away"
+  "lama": 0.26,
+  "puncak": 0.014,
+  "prompt": "One aggressive electric arc zap, crackling plasma snap, short + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only"
  },
  "dahsyat_1": {
   "arti": "Ledakan pamungkas",
   "kelompok": "11_gelegar_renyah",
-  "lama": 2.9,
-  "puncak": 0.027,
-  "prompt": "Colossal cinematic explosion, instant deafening crack, gigantic distorted sub bass, crunchy rocks blasting everywhere, long thunder rumble"
+  "lama": 0.58,
+  "puncak": 0.014,
+  "prompt": "One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One aggressive electric arc zap, crackling plasma snap, short + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "dahsyat_2": {
-  "arti": "Hantaman pamungkas tanah hancur",
+  "arti": "Hantaman tanah hancur",
   "kelompok": "11_gelegar_renyah",
-  "lama": 2.92,
-  "puncak": 0.046,
-  "prompt": "Earth shattering titan punch, instant massive impact, ground exploding into crunchy boulders, roaring bass shockwave and falling debris"
+  "lama": 0.59,
+  "puncak": 0.014,
+  "prompt": "One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Small stone chips scattering on concrete, crisp clicks, short"
  },
  "puing_1": {
   "arti": "Puing renyah berjatuhan",
@@ -943,5 +943,33 @@
   "lama": 0.88,
   "puncak": 0.081,
   "prompt": "Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry"
+ },
+ "tapak_lari_1": {
+  "arti": "Satu tapak lari di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.05,
+  "puncak": 0.012,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only"
+ },
+ "tapak_lari_2": {
+  "arti": "Satu tapak lari di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.05,
+  "puncak": 0.011,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only"
+ },
+ "tapak_lari_3": {
+  "arti": "Satu tapak lari di tanah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.07,
+  "puncak": 0.013,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only + Rock and gravel crushed in a tight fist, crispy crunch, short"
+ },
+ "tapak_lari_4": {
+  "arti": "Satu tapak lari di tanah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.05,
+  "puncak": 0.011,
+  "prompt": "One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only"
  }
 }
