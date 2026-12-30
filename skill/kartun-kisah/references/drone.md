@@ -36,3 +36,7 @@ Adegan yang punya kunci `drone` digambar di dunia 3D yang sama dengan `engine/je
 - Jangan menjadikan seluruh episode `drone` terbang tinggi: bidikan udara `atas > 4.0` m dibatasi **paling banyak 1–2 adegan pembuka wilayah (`<= 10%` episode)**.
 - Dilarang mengakhiri adegan emosional atau tegang dengan *crane-up* menaikkan `atas` ke atas ubun-ubun kepala tokoh (`[1.4 -> 8.0]`); dorong mendekat setinggi mata (`atas: 1.35..1.55`, `fov: 40 -> 30`) supaya ekspresi wajah tetap terbaca.
 - Untuk pertarungan jarak dekat, tebasan senjata, adu elemen, dan transisi `cambuk`, campurkan dengan adegan studio `sinema` (`lakon` + `bidik` + `klip`) sesuai `references/sinematografi-laga-anti-drone.md` dan uji dengan `node scripts/periksa_sinema.mjs episode.json`.
+
+`sepi`: sembunyikan warga latar bawaan kota di bidikan ini; `1` = semua, atau daftar lingkaran `[[x, z, r], ...]` supaya warga tidak melintas di depan kamera atau menembus antrean.
+
+`raut: 'tenang'` pada aktor: wajah tidak ikut berteriak atau menggertakkan gigi saat berpindah pose cepat; kedip dan lirikan tetap ada. Pakai untuk adegan sedih, percakapan, dan pose diam sesudah tebasan. `raut: 0` mematikan semua raut otomatis.

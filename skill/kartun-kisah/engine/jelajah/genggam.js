@@ -33,6 +33,9 @@ export const PEGANGAN = {
   gulungan: (b, i, R, st) => { const w = (b.isi?.w ?? .34) * 50 * (b.s ?? 1), l = (b.isi?.l ?? .26) * 100 * (b.s ?? 1), c = V((R.tl[0] + R.tr[0]) / 2, (R.tl[1] + R.tr[1]) / 2, 0), G = V(-.26, .966, 0); return { p: c.clone().add(V(0, 0, (i ? 1 : -1) * w)), G, r: 1.7, pusat: c.addScaledVector(G, l * .5 + 5.5) }; },
   /** Karung dipeluk dari dua sisi, telapak menopang agak ke bawah. */
   karung: (b, i, R) => { const s = i ? 1 : -1, k = b.s ?? .8, c = V((R.tl[0] + R.tr[0]) / 2 + 4, (R.tl[1] + R.tr[1]) / 2, 0), D1 = V(-.10, -.42, s * .9).normalize(); return { telapak: 1, p: c.clone().add(V(-1, -3, s * (16.4 * k + 1.7))), X: V(.93, .20, -s * .10).normalize(), D: D1, pusat: c.add(V(0, -22 * k, 0)) }; },
+  /** Roti sepotong dan kunci pas: digenggam satu tangan. */
+  rotiGenggam: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.45, .55, .70).normalize(), r: 3.4 * (b.s ?? 1) } : null,
+  kunciPas: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.72, .69, 0), r: 1.1 * (b.s ?? 1) } : null,
   obor: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.16, .987, 0), r: 3 * (b.s ?? 1) } : null,
 };
 /** Pekerjaan yang tangannya memegang benda dunia. */

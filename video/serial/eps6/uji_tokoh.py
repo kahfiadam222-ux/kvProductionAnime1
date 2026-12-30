@@ -1,0 +1,20 @@
+import json
+exec(open('tokoh6.py').read())
+bd=[]
+def b(n,L,cam,fov=40,**k): bd.append(dict(nama=n,wilayah='tempa',jam='pagi',dur=2,lihat=[1],terang=1.15,aktor=L,kamera=dict(kunci=[dict(t=0,p=[cam[0],0,cam[2]],atas=cam[1],ke=cam[3],fov=fov)]),**k))
+a=lambda n,x,z,ar,laku='tegak',**k: dict(tokoh=n,nama=n,di=[x,z],arah=ar,laku=[[0,laku]],lari=0,**k)
+Z=18
+b('t_semua',[a('mika',-1.6,Z,0),a('otto',-.5,Z,0),a('tabib',.6,Z,0),a('penjaga',2.1,Z-.6,0)],[.2,1.2,Z+3.9,[.2,1.15,Z]],62)
+b('t_mika',[a('mika',0,Z,25)],[.25,1.4,Z+2.0,[0,1.32,Z]],36)
+b('t_mika2',[a('mika',0,Z,-20)],[-.1,.95,Z+3.2,[0,.86,Z]],36)
+b('t_mika3',[a('mika',0,Z,10)],[.1,1.45,Z+1.25,[0,1.44,Z]],32)
+b('t_otto',[a('otto',0,Z,25)],[.25,1.4,Z+2.0,[0,1.32,Z]],36)
+b('t_tabib',[a('tabib',0,Z,25)],[.25,1.4,Z+2.0,[0,1.32,Z]],36)
+b('t_jaga',[a('penjaga',0,Z,25,'tegap')],[.5,.8,Z+4.6,[0,1.45,Z]],44)
+bn=lambda j,x,z,ar=0,**i: dict(jenis=j,di=[x,z],arah=ar,isi=i)
+b('b_benda1',[],[0,1.6,Z+7,[0,1.6,Z]],52,benda=[bn('corong',-2,Z),bn('mesinUap',.2,Z-.5),{**bn('gigi',2.2,Z),'y':1.5,'gerak':1},bn('papanTabib',-3.2,Z+1)])
+b('b_benda2',[],[0,.9,Z+1.7,[0,.6,Z]],46,benda=[{**bn('roti',-.35,Z),'y':.7,'s':2},{**bn('kepingZirah',.4,Z),'y':.35},{**bn('catatan',-.3,Z),'y':.35,'s':1.4},bn('dindingPabrik',0,Z-2.5)])
+GRY=dict(gr=[.55,.86,1,0],grB=[.05,.07,.10],grT=[.90,.97,1.06])
+b('b_jalan',[],[0,1.6,62,[0,2.4,30]],56); b('b_jalan2',[],[2.5,1.6,24,[-5,2.2,42]],56); b('b_lorong',[],[-14,1.5,46,[-34,1.6,46]],56)
+b('b_mejaroti',[],[-22,1.5,4,[-28,1.4,-6]],50)
+json.dump(dict(tokoh=tokoh,bidikan=bd),open('uji.json','w'))
