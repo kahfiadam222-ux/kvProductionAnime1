@@ -7,6 +7,6 @@ for (const [n,a,c,w] of L) { if(!fs.existsSync(`${O}/eps${n}_polos.png`)) contin
  .k{position:absolute;left:0;right:0;bottom:${1920-1610}px;text-align:center;text-transform:uppercase;color:#fff}.k div{white-space:nowrap;line-height:1.08;transform-origin:50% 100%}.e{margin-bottom:22px;line-height:1}.e span{display:inline-block;background:${w};color:#0b0b12;font-size:54px;letter-spacing:.04em;padding:8px 22px 10px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  .j span{display:inline-block;paint-order:stroke fill;-webkit-text-stroke:14px rgba(6,6,12,.92);text-shadow:0 10px 26px rgba(0,0,0,.65)}.b span{color:${w}}</style>
  <div class=k><div class=e><span>EPS ${n}</span></div><div class="j a"><span>${a}</span></div><div class="j b"><span>${c}</span></div></div>`);
- await p.evaluate(()=>document.fonts.ready); await p.evaluate(()=>{const f=(q,maks,lb)=>{const d=document.querySelector(q),s=d.firstChild;d.style.fontSize='100px';d.style.fontSize=Math.min(maks,100*lb/s.offsetWidth)+'px'};f('.a',150,900);f('.b',215,900)});
+ await p.evaluate(()=>document.fonts.ready); await p.evaluate(()=>{document.querySelector('.a').style.fontSize='118px';document.querySelector('.b').style.fontSize='156px'}); console.log(n,await p.evaluate(()=>[...document.querySelectorAll('span')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom].map(Math.round).join(' ')}).join(' | ')));
  await p.screenshot({path:`${O}/eps${n}.png`}); }
 await br.close();

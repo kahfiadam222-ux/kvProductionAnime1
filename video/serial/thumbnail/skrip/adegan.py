@@ -20,26 +20,28 @@ B_=[]
 def D(nama,jam,ak,k,**o): B_.append(dict(dict(nama=nama,jam=jam,kupu=0,burung=0,alam=0,partikel=0,gerakAnime=1,kabur=0,aktor=ak,kamera=k,dur=3,fps=24,lihat=[1.5]),**o))
 JL=Lok(1,1,0,1); BK=Lok(-196,5,.1,1)
 bersih=lambda L:[[*L.w(0,v),1.6] for v in (0,1,2,3,4)]
-# 1: Kai dari belakang (dipotong dari latarnya)
-K1=kam(JL,(.0,3.3),1.15,[0,.8,0],40)
-for q in (1,0): D('e1_'+('kai' if q else 'kosong'),'senja',[A(JL,'kai',0,0,196,('tegap',{'kp':.02}),angin=-34)] if q else [],K1,sepi=1)
-# 2: langit merah
-D('e2','merah',[A(JL,'kai',.05,0,-10,('tegap',{'alis':.9,'senyum':-.5,'jl':'kepal','jr':'kepal','tl':[-14,40],'tr':[14,40]}),angin=-34)]+[sil(JL,f's{i}',u,v,-u*6,r,t=t) for i,(u,v,r,t) in enumerate([(-1.0,-2.3,'tudung',1.55),(1.15,-2.6,'jubah',1.55),(-2.0,-4.6,'duri',1.9),(2.2,-5.0,'jangkung',1.9)])],
-  kam(JL,(-.2,2.45),.72,[.03,1.10,0],41,-3),sepi=1,semburan=[bara(JL,0,-.8,1.2,130),asap(JL,0,-7,.8,(6,1,2),50,'#5a1c14',.3)],lampu=[lampu(JL,-1.3,1.9,-1.0,'#ff5a30',.8),lampu(JL,1.3,1.6,-1.0,'#ff5a30',.7),lampu(JL,-.7,1.4,2.2,'#ffd0b0',.22)])
-# 3: kristal emas di bawah bukit
-K3=[bara(BK,u,v,.1,70,(1.5,.1,1.2),'#ffd040',(.014,.045)) for u,v in((-.9,.7),(.9,.6),(0,-1.6))]
-D('e3','malam',[A(BK,'kai',-.05,0,8,('tegak',{'kp':-.18,'tr':[34,96],'jr':'buka','tl':[-6,70],'alis':.35,'mata':1.05}),angin=-26),sil(BK,'dalang',.85,-1.9,-10,'tudung','#ffcf5a',1.5)],
-  kam(BK,(-.2,2.4),.95,[.1,1.13,0],42,2),semburan=K3+[asap(BK,0,-3,.2,(5,.3,2),50,'#4a5080',.2)],lampu=[lampu(BK,.6,.3,.7,'#ffb830',.26),lampu(BK,-1.0,.4,-.5,'#ffb020',.35),lampu(BK,1.0,1.7,-1.2,'#ffc850',.3)],tanpaRumput=[[-196,5,2.2],*bersih(BK)],bersih=bersih(BK))
-# 4: Kai + Kenshin, mesin gali
-m=ad(e4,'34_t31_kai')
-D('e4','senja',[A(BK,'kai',-.44,.1,20,('tegap',{'alis':.7,'senyum':-.3}),angin=-24),A(BK,'kenshin',.44,-.1,-22,('siaga',{'dua':1,'alis':.9,'senyum':-.5}),angin=-24,alat='w_katana')],
-  kam(BK,(-.05,3.15),.7,[-.05,1.12,0],42,-2),benda=[dict(jenis=j,di=BK.w(u+(du if j=='lampuMesin' else 0),v+(.9 if j=='lampuMesin' else 0)),arah=BK.a(p),**({'naik':2.05} if j=='lampuMesin' else {'gerak':1})) for u,v,p,du in((.05,-5.0,0,0),(-2.6,-6.0,18,.28),(2.7,-6.0,-18,-.28)) for j in('mesinGali','lampuMesin')],semburan=m['semburan'][:4]+[bara(BK,0,-1.5,.8,90,(3,.8,1.5))],batu=m['batu'],lampu=[lampu(BK,-1.4,1.8,-1,'#ffb060',.7),lampu(BK,1.4,1.8,-1,'#9a80ff',.8)],tanpaRumput=[[-196,5,2.2],*bersih(BK)],bersih=bersih(BK))
+
+TG=lambda **o:('tegap',{'jl':'kepal','jr':'kepal','tl':[-10,34],'tr':[10,34],**o})
+RB=dict(tanpaRumput=[[-196,5,3.2],*[[*BK.w(0,v),2.2] for v in(1,2,3,4,5)]],bersih=bersih(BK))
+# 1: Kai dari belakang, di bukit tanpa lampu supaya potongannya bersih
+K1=kam(BK,(0,3.3),1.2,[0,.98,0],41)
+for q in (1,0): D('e1_'+('kai' if q else 'kosong'),'siang',[A(BK,'kai',0,0,180,TG(),angin=-34)] if q else [],K1,sepi=1,**RB)
+# 2: langit merah, simetris
+D('e2','merah',[A(JL,'kai',0,0,0,TG(alis=.9,senyum=-.5),angin=-30)]+[sil(JL,f's{i}',u,v,-u*8,r,t=t) for i,(u,v,r,t) in enumerate([(-.86,-2.7,'tudung',1.6),(.86,-2.7,'tudung',1.6)])],
+  kam(JL,(0,2.55),.85,[0,1.10,0],41),sepi=1,semburan=[bara(JL,0,-1.2,1.4,120,(2.4,1.2,.8)),asap(JL,0,-7,.8,(6,1,2),50,'#5a1c14',.3)],lampu=[lampu(JL,-1.2,1.8,-1.0,'#ff5a30',.7),lampu(JL,1.2,1.8,-1.0,'#ff5a30',.7),lampu(JL,-.5,1.5,2.3,'#ffd0b0',.18)])
+# 3: cahaya emas dari tanah
+D('e3','malam',[A(BK,'kai',-.20,0,10,TG(alis=.4,kp=-.08,mata=1.05),angin=-26),sil(BK,'dalang',.66,-2.1,-14,'tudung','#ffcf5a',1.6)],
+  kam(BK,(0,2.55),.95,[0,1.10,0],41),semburan=[bara(BK,u,v,.1,60,(.6,.1,.9),'#ffd040',(.010,.03)) for u,v in((-1.35,-.6),(1.2,-.5),(.3,-2.0))]+[asap(BK,0,-3,.2,(5,.3,2),50,'#4a5080',.2)],lampu=[lampu(BK,.35,.25,.9,'#ffb830',.15),lampu(BK,-1.1,.5,-.6,'#ffb020',.5),lampu(BK,.75,1.0,-.9,'#ffc850',.4)],**RB)
+# 4: Kai dan Kenshin
+D('e4','senja',[A(BK,'kai',-.40,0,14,TG(alis=.8,senyum=-.3),angin=-24),A(BK,'kenshin',.41,0,-16,('siaga',{'dua':1,'alis':.9,'senyum':-.5}),angin=-24,alat='w_katana')],
+  kam(BK,(0,3.25),.78,[0,1.15,0],41),benda=[dict(jenis=j,di=BK.w(u+(du if j=='lampuMesin' else 0),v+(.9 if j=='lampuMesin' else 0)),arah=BK.a(p),**({'naik':2.05} if j=='lampuMesin' else {'gerak':1})) for u,v,p,du in((0,-5.0,0,0),(-2.7,-5.6,18,.28),(2.7,-5.6,-18,-.28)) for j in('mesinGali','lampuMesin')],
+  semburan=[bara(BK,0,-1.5,.9,90,(2.6,.8,1.2))]+[asap(BK,u,-6,2.4,(.3,.2,.3),26,'#3a3438',.4,(.3,1.4)) for u in(-2.7,0,2.7)],lampu=[lampu(BK,-1.4,1.8,-1,'#ffb060',.6),lampu(BK,1.4,1.8,-1,'#9a80ff',.7)],**RB)
 # 5: sosok memegang halaman
-g=ad(e5,'67_sosok_akhir'); P=Lok(-196,11,.1,1); sob=copy.deepcopy(g['benda'][0]); sob.update(di=P.w(.04,.42),naik=1.17,s=.80,arah=P.a(-8))
-D('e5','malam',[sil(P,'dalang',0,0,4,'tudung','#b8a0ff',1.25,'baca',{'tl':[36,112],'tr':[38,110]})],kam(P,(-.1,2.75),.62,[0,1.22,0],42,3),benda=[sob],semburan=g['semburan']+[bara(P,0,-.8,1,140)],batu=g['batu'],
-  api=[dict(di=P.w(u,v),naik=.05,s=s,sinar=.25 if i<2 else 0,sinarR=4.5,k=1) for i,(u,v,s) in enumerate([(-1.5,-2.6,.6),(1.6,-2.8,.65),(-.8,-3.4,.6),(.9,-3.3,.6),(-2.8,-3.4,.8),(2.9,-3.6,.8)])],lampu=[lampu(P,-.9,1.2,.9,'#ff8a40',.10),lampu(P,-1.2,2.2,-1,'#8a7aff',.7)],tanpaRumput=g['tanpaRumput'],bersih=g['bersih'])
+g=ad(e5,'67_sosok_akhir'); P=Lok(-196,11,.1,1); sob=copy.deepcopy(g['benda'][0]); sob.update(di=P.w(0,.42),naik=1.14,s=.80,arah=P.a(0))
+D('e5','malam',[sil(P,'dalang',0,0,0,'tudung','#b8a0ff',1.25,'baca',{'tl':[36,112],'tr':[38,110]})],kam(P,(0,2.75),.8,[0,1.16,0],42),benda=[sob],semburan=g['semburan']+[bara(P,0,-.8,1,120,(2.2,1.2,.8))],batu=g['batu'],
+  api=[dict(di=P.w(u,-2.6-.5*(abs(u)<1)),naik=.05,s=s,sinar=.25 if abs(u)>1 else 0,sinarR=4.5,k=1) for u,s in((-1.5,.62),(1.5,.62),(-.75,.55),(.75,.55),(-2.6,.75),(2.6,.75))],lampu=[lampu(P,-1.0,2.2,-1,'#8a7aff',.28),lampu(P,1.0,2.2,-1,'#8a7aff',.45)],tanpaRumput=g['tanpaRumput'],bersih=g['bersih'])
 # 6: Mika dan antrean
 KP=Lok(-2.4,32,0,-1)
-D('e6','pagi',[A(KP,'mika',-.22,1.6,12,('tegak',{'alis':-.75,'senyum':-.6,'mata':1.05,'kp':-.03}),angin=-14)],kam(KP,(.0,4.05),1.22,[.04,1.12,1.6],41,2),wilayah='tempa',sepi=1,awan=3,
-  benda=[dict(jenis='antrean',di=[-3.0,33.6],arah=0,isi=dict(jalur=[[0,0],[-.6,8],[1.6,26],[1.2,120]],n=110,lajur=2,lebar=.7))],semburan=[asap(KP,0,-3,1,(6,1.2,4),50,'#8a9098',.13),bara(KP,0,.6,1.1,40)]+[dict(jenis='asap',di=[x,z],y=y,luas=[.8,.3,.8],n=60,umur=8,laju=[2.4,2.7,.3],sebar=.9,ukur=[1.2,8],warna='#4a484e',alfa=.3) for x,z,y in((-11.4,-37,23),(11.4,-37,23))],lampu=[lampu(KP,-1.2,1.8,.7,'#ff9a50',.32)])
+D('e6','pagi',[A(KP,'mika',-.29,1.6,14,TG(alis=-.75,senyum=-.6,mata=1.05,kp=-.03),angin=-10)],kam(KP,(0,4.2),1.2,[0,1.10,1.6],41),wilayah='tempa',sepi=1,awan=3,
+  benda=[dict(jenis='antrean',di=[-3.15,33.6],arah=0,isi=dict(jalur=[[0,0],[-.35,8],[1.2,26],[1.0,120]],n=110,lajur=2,lebar=.62))],semburan=[asap(KP,0,-3,1,(6,1.2,4),50,'#8a9098',.13)]+[dict(jenis='asap',di=[x,z],y=y,luas=[.8,.3,.8],n=60,umur=8,laju=[2.4,2.7,.3],sebar=.9,ukur=[1.2,8],warna='#4a484e',alfa=.3) for x,z,y in((-11.4,-37,23),(11.4,-37,23))],lampu=[lampu(KP,-1.2,1.8,.7,'#ff9a50',.34)])
 json.dump(dict(tokoh=tokoh,bidikan=B_),open(S+'thumb/t.json','w'),ensure_ascii=False)

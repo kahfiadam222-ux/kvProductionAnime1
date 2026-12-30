@@ -19,3 +19,8 @@ Contoh: `contoh/serial_1_asal_usul_dunia.json`, `contoh/serial_2_kai_dari_dlaga.
 - Kenshin menjadi **sekutu yang masih ragu**.
 - Fokus **campuran**: teka-teki pembocor dulu, ditutup aksi. Pembocornya **belum dibuka**, hanya diberi petunjuk.
 - Ikuti aturan sinematografi di `CLAUDE.md` dan jalankan `scripts/periksa_sinema.mjs --ketat` sebelum render penuh.
+
+## Warna per adegan dan penutup
+
+- Warna per adegan ditulis bersarang: `"gr": {"gr": [terang, jenuh, 1, kuat], "grB": [r, g, b], "grT": [r, g, b]}`. Bila `gr`, `grB`, dan `grT` ditaruh langsung di adegan, nilainya diabaikan tanpa pesan kesalahan. Selalu uji dengan `render.mjs ..._siap.json --still 6,20,...` sebelum menyusun video penuh, sebab cuplikan `drone.mjs --lihat` belum berwarna.
+- Penutup: `scripts/penutup.py masuk.mp4 keluar.mp4 --font huruf.ttf --part 7 --fps 60 --pesan "baris satu,|baris dua."`. `--fps` ikut fps videonya; `--pesan` menampilkan kalimat kecil sekitar 3 detik sebelum cerita habis (`--pesan-mulai` untuk mengatur detiknya).

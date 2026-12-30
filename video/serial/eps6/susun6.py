@@ -58,7 +58,7 @@ def D(t0,nama,jam,ak,L,kk,sfx=(),goyang=.12,**k):
     """kk = [(t,(u,v),tinggi,ke,fov,miring)...]; bunyi (t, nama, kuat) digeser supaya puncaknya jatuh di t"""
     k.setdefault('kabur',.25); k.setdefault('terang',1.0)
     if ak or any(q.get('jenis')=='antrean' for q in k.get('benda',[])): k.setdefault('sepi',[[round(L.C[0],1),round(L.C[1],1),11],[-30,46,24],[-2.4,30,9],[-2.4,44,9],[-2.4,58,9],[-2.4,74,10],[-2.4,92,12]])
-    a=dict(mulai=round(t0,3),potong=1,sfx=[dict(t=round(max(0,t-KATALOG.get(n,0)),3),n='ai_'+n,g=g) for t,n,g in sfx],**(k.pop('rona',None) or RONA[0]),
+    a=dict(mulai=round(t0,3),potong=1,sfx=[dict(t=round(max(0,t-KATALOG.get(n,0)),3),n='ai_'+n,g=g) for t,n,g in sfx],gr=dict(k.pop('rona',None) or RONA[0]),
       drone=dict(nama=f'{len(adegan)+1:02d}_{nama}',wilayah='tempa',jam=jam,kupu=0,burung=k.pop('burung',0),alam=0,partikel=0,gerakAnime=1,aktor=[a for a in ak if a],kamera=dict(goyang=goyang,rendah=.08,kunci=[cam(L,q[1],q[2],q[3],q[4],q[0],q[5] if len(q)>5 else 0) for q in kk]),**k))
     adegan.append(a); return a
 def lampu(L,u,y,v,w='#ff9a60',k=.3): q=L.w(u,v); return dict(di=[q[0],y,q[1]],w=w,k=k,kedip=.06,tanah=1)
@@ -101,5 +101,5 @@ B_=[]
 for i,a in enumerate(adegan):
     dur=(adegan[i+1]['mulai'] if i+1<len(adegan) else DURASI)-a['mulai']; q=LIHAT.get(re.sub(r'^\d+_','',a['drone']['nama']),[.2,.85]); B_.append({**a['drone'],'fps':60,'dur':round(dur+.3,2),'lihat':[round(dur*u,3) for u in q]}); a['_d']=dur
 json.dump(dict(tokoh=tokoh,bidikan=B_),open(S+'lihat6.json','w'),ensure_ascii=False)
-json.dump({b['nama']:{k:a[k] for k in('gr','grB','grT')} for a,b in zip(adegan,B_)},open(S+'rona6.json','w'))
+json.dump({b['nama']:a['gr'] for a,b in zip(adegan,B_)},open(S+'rona6.json','w'))
 print(len(adegan),'bidikan',DURASI,'dtk'); print(' '.join(f"{a['drone']['nama']}@{a['mulai']:.1f}({a['_d']:.1f})" for a in adegan))
