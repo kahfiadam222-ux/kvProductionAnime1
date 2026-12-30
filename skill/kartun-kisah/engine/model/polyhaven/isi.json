@@ -73,7 +73,206 @@
     0.5
    ],
    "segi": 3592
+  },
+  "wooden_crate_01": {
+   "nama": "Wooden Crate 01",
+   "pembuat": [
+    "James Ray Cock"
+   ],
+   "ukuran_m": [
+    0.83,
+    0.35,
+    0.41
+   ],
+   "segi": 6576
+  },
+  "wooden_crate_02": {
+   "nama": "Wooden Crate 02",
+   "pembuat": [
+    "James Ray Cock",
+    "Jurita Burger"
+   ],
+   "ukuran_m": [
+    0.53,
+    0.46,
+    1.17
+   ],
+   "segi": 5176
+  },
+  "barrel_03": {
+   "nama": "Barrel 03",
+   "pembuat": [
+    "Serhii Khromov"
+   ],
+   "ukuran_m": [
+    0.63,
+    0.93,
+    0.64
+   ],
+   "segi": 1473
+  },
+  "jug_01": {
+   "nama": "Jug 01",
+   "pembuat": [
+    "Kuutti Siitonen"
+   ],
+   "ukuran_m": [
+    0.28,
+    0.21,
+    0.17
+   ],
+   "segi": 5770
+  },
+  "planter_pot_clay": {
+   "nama": "Planter Pot Clay",
+   "pembuat": [
+    "Amal Kumar"
+   ],
+   "ukuran_m": [
+    0.27,
+    0.22,
+    0.26
+   ],
+   "segi": 3080
+  },
+  "painted_wooden_bench": {
+   "nama": "Painted Wooden Bench",
+   "pembuat": [
+    "Kirill Sannikov"
+   ],
+   "ukuran_m": [
+    1.16,
+    0.89,
+    0.5
+   ],
+   "segi": 630
+  },
+  "chinese_stool": {
+   "nama": "Chinese Stool",
+   "pembuat": [
+    "Kirill Sannikov"
+   ],
+   "ukuran_m": [
+    0.6,
+    0.63,
+    0.51
+   ],
+   "segi": 1090
+  },
+  "wooden_ladder_02": {
+   "nama": "Wooden Ladder 02",
+   "pembuat": [
+    "JN_3DPRINTINGNERD"
+   ],
+   "ukuran_m": [
+    0.99,
+    1.72,
+    0.62
+   ],
+   "segi": 6126
+  },
+  "moon_rock_02": {
+   "nama": "Moon Rock 02",
+   "pembuat": [
+    "Rico Cilliers",
+    "Greg Zaal",
+    "Jenelle van Heerden"
+   ],
+   "ukuran_m": [
+    0.25,
+    0.2,
+    0.25
+   ],
+   "segi": 3304
   }
  },
- "tekstur": {}
+ "tekstur": {
+  "tebing": {
+   "id": "rock_face_03",
+   "nama": "Rock Face 03",
+   "pembuat": [
+    "Dario Barresi",
+    "Rico Cilliers"
+   ]
+  },
+  "balok": {
+   "id": "grey_plaster_02",
+   "nama": "Grey Plaster 02",
+   "pembuat": [
+    "Rob Tuytel"
+   ]
+  },
+  "bata": {
+   "id": "rough_plaster_03",
+   "nama": "Rough Plaster 03",
+   "pembuat": [
+    "Rob Tuytel"
+   ]
+  },
+  "papan": {
+   "id": "rough_wood",
+   "nama": "Rough Wood",
+   "pembuat": [
+    "Rob Tuytel"
+   ]
+  },
+  "kulit": {
+   "id": "pine_bark",
+   "nama": "Pine Bark",
+   "pembuat": [
+    "Dimitrios Savva"
+   ]
+  },
+  "genteng": {
+   "id": "rust_coarse_01",
+   "nama": "Rust Coarse 01",
+   "pembuat": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ]
+  },
+  "ijuk": {
+   "id": "thatch_roof_angled",
+   "nama": "Thatch Roof Angled",
+   "pembuat": [
+    "Rob Tuytel",
+    "Dimitrios Savva"
+   ]
+  },
+  "plester": {
+   "id": "clay_plaster",
+   "nama": "Clay Plaster",
+   "pembuat": [
+    "Amal Kumar"
+   ]
+  },
+  "tanah": {
+   "id": "dirt_floor",
+   "nama": "Dirt Floor",
+   "pembuat": [
+    "eye-candy.xyz"
+   ]
+  },
+  "rumput": {
+   "id": "sparse_grass",
+   "nama": "Sparse Grass",
+   "pembuat": [
+    "Amal Kumar"
+   ]
+  },
+  "pasir": {
+   "id": "sand_01",
+   "nama": "Sand 01",
+   "pembuat": [
+    "Rob Tuytel"
+   ]
+  },
+  "salju": {
+   "id": "snow_02",
+   "nama": "Snow 02",
+   "pembuat": [
+    "Rob Tuytel"
+   ]
+  }
+ }
 }

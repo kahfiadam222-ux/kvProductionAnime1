@@ -1,3 +1,3 @@
-// Dibuat scripts/polyhaven.py, jangan disunting. Isi: 6486e50af9
-export const PH_MODEL = ["ceramic_pot", "moon_rock_03", "wicker_basket_01", "wine_barrel_01", "wooden_bucket_01", "wooden_lantern_01"];
-export const PH_TEKSTUR = {};
+// Dibuat scripts/polyhaven.py, jangan disunting. Isi: fc01e5e415
+export const PH_MODEL = ["barrel_03", "ceramic_pot", "chinese_stool", "jug_01", "moon_rock_02", "moon_rock_03", "painted_wooden_bench", "planter_pot_clay", "wicker_basket_01", "wine_barrel_01", "wooden_bucket_01", "wooden_crate_01", "wooden_crate_02", "wooden_ladder_02", "wooden_lantern_01"];
+export const PH_TEKSTUR = {"tebing": "rock_face_03", "balok": "grey_plaster_02", "bata": "rough_plaster_03", "papan": "rough_wood", "kulit": "pine_bark", "genteng": "rust_coarse_01", "ijuk": "thatch_roof_angled", "plester": "clay_plaster", "tanah": "dirt_floor", "rumput": "sparse_grass", "pasir": "sand_01", "salju": "snow_02"};

@@ -183,3 +183,13 @@ Bagian di atas ditulis pemilik proyek dan dipakai apa adanya. Catatan ini hanya 
 
 ## Aset Poly Haven (CC0)
 `python3 scripts/polyhaven.py cari KATA`, lalu `model NAMA` memasang benda yang dipakai dengan `jenis: 'ph_NAMA'`; `tekstur NAMA --untuk batu|kayu|tanah` mengganti relief permukaan peta (`--lepas` untuk kembali). Pilih model di bawah 60.000 segi. Tidak ada model rumah kampung di sana: rumah tetap buatan mesin dengan tekstur Poly Haven.
+
+## Aturan terbaru: tidak patah-patah (mengalahkan tahan pose 8-12)
+Semua tokoh dan semua gerakan memakai pose 24 gambar/dtk, dan perpindahan badan selalu mulus mengikuti video 60 fps. Ini bawaan mesin; `irama` diabaikan. Tahan pose bergaya 8-12 hanya bila diminta, dengan `patah: 1` pada bidikan. Pasang `"fps": 60` pada episode.
+
+## Peta Poly Haven (17 wilayah)
+- Pohon: `engine/model/pohon.js` `JENIS` menentukan model, tinggi, dan warna daun tiap jenis pohon wilayah. Bentuk dan kulit batang asli, warna mengikuti wilayah.
+- Tekstur: 12 lapis relief di `engine/model/polyhaven/*.jpg`; ganti dengan `python3 scripts/polyhaven.py tekstur NAMA --untuk tebing|balok|bata|papan|kulit|genteng|ijuk|plester|tanah|rumput|pasir|salju`.
+- Benteng batu: hanya wilayah berpenguasa; mengapit istana, gerbang di jalan masuk, tidak menutupi muka istana.
+- Tanaman kecil dan perabot jalan: `tanaman()` dan `PERABOT` di berkas yang sama.
+- Kaki yang menapak dikunci di tanah selama badan maju mulus (drone.js), jadi telapak tidak bergetar.
