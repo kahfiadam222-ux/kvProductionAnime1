@@ -53,7 +53,7 @@ export const POSE = {
   tunduk: pose({ hx: 0, hy: 83, cd: .06, tl: [-22, 74], tr: [24, 76], th: -1.2, kp: -.42, alis: .4, mata: .15 }), tenang: pose({ hx: 0, hy: 84, tl: [-22, 76], tr: [26, 78], th: -1.15, alis: .5 }),
 };
 // nilai bila satu pose tidak menyebut suatu bagian; bagian lain yang tidak disebut ikut pose satunya
-const BAWA = { gulL: 0, gulR: 0, benangJari: 0, besarL: 0, besarR: 0, zl: 12, zr: 12, zt: 12, bkl: 0, bkr: 0, zkl: 0, zkr: 0, pd: 0, mr: 0, lk: 0, ax: 0, ay: 0, r: 0, puntir: 1, el: [0, 0, 0, 0], er: [0, 0, 0, 0], tkl: 0, tkr: 0 };
+const BAWA = { gulL: 0, gulR: 0, benangJari: 0, besarL: 0, besarR: 0, besarKL: 0, besarKR: 0, zl: 12, zr: 12, zt: 12, bkl: 0, bkr: 0, naikL: 0, naikR: 0, zkl: 0, zkr: 0, pd: 0, mr: 0, lk: 0, ax: 0, ay: 0, r: 0, puntir: 1, el: [0, 0, 0, 0], er: [0, 0, 0, 0], tkl: 0, tkr: 0 };
 const JARIP = { jl: 1, jr: 1 }, isiNilai = (o, i) => o[i] ?? BAWA[i];
 const gabung = (a, b, i, k, f) => { if (JARIP[i]) return a[i] === b[i] ? a[i] : { a: a[i], b: b[i], k: jepit(k) }; if (i === 'bekal' || i === 'simpan' || i === 'sarung' || i === 'lepas') return k < .5 ? a[i] : b[i]; if (i === 'thl') return f(a[i], b[i]); const u = isiNilai(a, i), v = isiNilai(b, i); if (u === undefined) return v; if (v === undefined) return u; if (typeof u === 'string' || typeof v === 'string') return k < .5 ? u : v; return Array.isArray(u) ? u.map((q, n) => f(q, v[n], n)) : f(u, v); };
 export const campurPose = (a, b, k) => { const o = {}; for (const i in { ...a, ...b }) o[i] = gabung(a, b, i, k, (u, v) => campur(u, v, k)); return o; };

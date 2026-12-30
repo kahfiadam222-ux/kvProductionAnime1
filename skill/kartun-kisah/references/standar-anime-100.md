@@ -152,4 +152,10 @@ Bagian di atas ditulis pemilik proyek dan dipakai apa adanya. Catatan ini hanya 
 
 **Arahan pemilik yang tetap menang atas aturan gaya:** efek unsur terlihat seperti api, air, dan asap sungguhan, bayangan musuh tetap asap (aturan 69 dan 71 mengikuti ini); tokoh tetap stick tabung; aura baru muncul mulai evolusi 2; badan tidak miring ke samping saat mengayun senjata, hanya kamera; genggaman pas; tidak ada objek memotong objek lain; tangan tidak menutupi wajah saat bicara.
 
+**Mode yang dipilih pemilik: MAPPA dan NARUTO, satu mode per bidikan.** MAPPA untuk dialog, tegang, dan puncak yang berat; NARUTO untuk kejar-kejaran, lompatan, dan pertukaran pukulan cepat. ONE PIECE tidak dipakai kecuali diminta.
+
+**Aset:** pakai versi terbaru bila hasilnya lebih bagus; bila tidak, pertahankan yang lama.
+
+**Opsi mesin untuk adegan `drone`** (`engine/jelajah/gaya_anime.js`, `engine/lari_anime.js`): `gerakAnime: 1` (pose per 2 gambar saat aksi, per 3 saat diam; kamera tetap tiap gambar), `sakuga: [[t0,t1]]` (pose tiap gambar), `henti: [[detik, gambar]]` (hit-stop, otomatis dari `guncang` yang besar), `gambarBentur: [[detik, warna, [x,y], jumlah, mode]]` (impact frame), dan pada pose tokoh `lari: "sprint" | "ninja" | "pedang" | 0`, `faseLari`, `seret: [[t0,t1]]`, `besarKL`/`besarKR` (kaki membesar ke lensa).
+
 **SFX:** kering, pendek, tanpa gema. Pencampur suara tidak menambahkan gema kecuali episode menulis `"ruang"`.

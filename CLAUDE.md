@@ -1,0 +1,41 @@
+# CLAUDE.md — Aturan Otomatis Produksi Video & Sinematografi Laga (`kvProductionAnime1`)
+
+Setiap kali membuat, merevisi, atau merender episode/video di repository ini, patuhi dua skill yang sudah terpasang otomatis di `.claude/skills/`:
+1. **`kartun-kisah`** (`skill/kartun-kisah/SKILL.md` + `skill/kartun-kisah/references/sinematografi-laga-anti-drone.md`)
+2. **`cinematic-3d-combat-director`** (`.claude/skills/cinematic-3d-combat-director/SKILL.md`)
+
+## 6 Hukum Wajib Setiap Episode Baru
+
+1. **Anti-Full-Drone & Anti-Ubun-Ubun**:
+   - Bidikan udara tinggi (`drone` dengan `atas > 4.0` m) dibatasi **maksimal 1–2 adegan per episode (`<= 8%–10%` durasi)**, hanya untuk membuka skala wilayah.
+   - **Dilarang keras** memakai `drone` untuk 100% adegan episode dan **dilarang** melakukan *crane-up* menjauh ke atas kepala tokoh di akhir momen emosional/tegang.
+   - Campurkan dunia 3D bersudut rendah/mata (`atas: 0.20..1.55`, `rendah: 0.08`) dengan adegan studio `sinema` (`lakon` + `bidik`, `tokoh` + `rangkai`, `klip`, `duel`).
+2. **Rotasi Kamera & Dukungan Multi-Rasio (`9:16`, `16:9`, `4:3`, `1:1`)**:
+   - Variasikan skala & sudut kamera setiap `1.2–3.5` detik saat aksi: *Ground-Level Low-Angle*, *Tight CU Kepalan*, *ECU Kilat Mata*, *Low-Angle Over-the-Shoulder (OTS)*, *Medium Two-Shot Clash*, *Dutch Angle (`miring`) + Guncang*, dan *Mid-Air Debris*.
+   - Sesuaikan `lebar` & `tinggi` episode (`1080x1920` 9:16, `1920x1080` 16:9, `1440x1080` 4:3, `1080x1080` 1:1) dan jaga wajah di atas zona aman subtitle.
+3. **Koreografi 4 Disiplin Pertarungan (3-Fase Fisik)**:
+   - Gabungkan bela diri tangan kosong (`GAYA.kai`, `GERAK50`, `GERAK80`), pukulan/tendangan berelemen, senjata tajam/tongkat (`jejak: 1`), dan sihir/unsur fluida (`klip` / `duel`) dengan 3 fase utuh: *Ancang-ancang -> Hentakan/Kontak -> Susulan & Reaksi Terpental*.
+4. **Transisi Sinematik Mulus ("Jangan Potong Kaku / Jangan Lebur Rata")**:
+   - Gunakan `bidik` `pakai: "cambuk"` (*whip-pan motion blur*), `"potong": 1` tepat di frame hantaman (*cut-on-action*), `"kilasan"` elemen api/petir di batas perpindahan suasana, `"cetak"` sapuan strategi, *foreground wipe*, serta J-Cut/L-Cut audio.
+5. **Ekspresi Wajah 3D, VFX Bercahaya, & 4-Layer SFX**:
+   - Hidupkan `jenisMata`, `alis`, `mata`, `mulut`, `toleh` (mata mendahului badan), dan jari `jl`/`jr`.
+   - Aktifkan `"mantap": 1` (laga) atau `"mantap": 0.8` (cerita VO), pasang foley otomatis lewat `node skill/kartun-kisah/scripts/laga.mjs`, dan beri jeda hening mikro `0.2–0.35` dtk sebelum hantaman puncak.
+6. **Kecepatan Non-Linear, Speed-Ramp, Hit-Stop, & 24 FPS Rana 180°**:
+   - Gunakan gerak `"cepat"`, `"masuk"`, `"pantul"` (hindari `"lurus"` pada pukulan), pasang `lakon.lambat` & `lakon.henti` (`2–4` frame *hit-stop* terpisah dari `guncang` kamera), dan **wajib aktifkan `"kaburGerak": 1`** pada render akhir `24 fps` / `30 fps`.
+
+## Aturan Grafik (Semua Episode)
+
+1. **Bangunan tidak boleh polos**: tekstur permukaan (serat kayu, bata, genteng, batu, plester retak, lumut), ornamen (kusen, daun jendela, tiang, kanopi, atap berlapis), benda penghuni (pot, jemuran, papan nama, lentera, tumpukan barang), dan bekas pemakaian (noda, tambalan, rumput di sela). Sudah terpasang lewat `hias()` di `engine/dunia/kota.js`.
+2. **Gaya**: desa yang agak modern, tidak terlalu kekinian, motif tidak ramai.
+3. **Alam rinci**: daun, kayu, air, rumput, tanah, dan batu tidak boleh berupa bidang rata. Sebar kerikil, batu berlumut, rumpun rumput, bunga liar, semak, dan daun gugur (`engine/jelajah/alam.js`, otomatis di setiap bidikan dunia).
+4. **Partikel**: tiap adegan dunia punya partikel udara sesuai waktu (daun dan serbuk, kunang-kunang, bara), ditambah percikan pada aksi.
+5. **Render**: texture dan normal mapping, shadow mapping, depth of field pada momen penting, parallax, camera projection, sprite animation, color grading dan shading yang pas. Kain bertekstur, tidak licin.
+6. **Tokoh bicara**: mulut gaya anime mengikuti suara (`aktor.bicara`), diam saat narator, disertai alis, kedipan, anggukan, dan gerak tangan tanpa siku tertekuk aneh.
+7. **Lokasi**: satu episode memakai beberapa lokasi syuting, bukan satu tempat saja.
+8. **Periksa sebelum dikirim**: gerakan ngawur, anggota badan tertekuk, benda tidak terpegang, warna dan bayangan. Durasi akhir di bawah 179 detik termasuk penutup.
+
+## Gerbang Pemeriksaan Wajib Sebelum Render Penuh
+Selalu jalankan perintah ini dan pastikan lulus sebelum merender MP4 penuh:
+```bash
+node skill/kartun-kisah/scripts/periksa_sinema.mjs <berkas_episode.json> --ketat
+```

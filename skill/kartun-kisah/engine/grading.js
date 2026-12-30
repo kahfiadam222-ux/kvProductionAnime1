@@ -10,6 +10,7 @@ const hx = (w) => [1, 3, 5].map((i) => parseInt(w.slice(i, i + 2), 16) / 255);
 /** [bayang, tengah, terang, {k: kuat geser, j: jenuh, s: kontras, h: hitam terangkat, e: pajanan}] */
 export const NASKAH = {
   netral: ['#26314e', '#8c8480', '#fff0d8', {}],
+  merah: ['#3a0a24', '#8a4a44', '#ffb080', { k: 1.1, s: .28 }],
   pagi: ['#3a4a78', '#a89a8a', '#ffe3b8', { h: .022, s: .16 }], siang: ['#2c4a78', '#8f9088', '#fff4dc', { s: .22 }], senja: ['#2c2a5e', '#a07a68', '#ffcf96', { k: .95, j: .76, s: .26 }], malam: ['#14204e', '#5a6a98', '#cfe0ff', { k: .95, j: .84, s: .22, h: .016 }],
   api: ['#221c4a', '#98644a', '#ffc98c', { k: 1.0, j: .84, s: .28 }], air: ['#12285a', '#4a86a0', '#e4f6ff', { k: 1.1 }], petir: ['#1c1650', '#74709c', '#f4ecdc', { k: .95, j: .88, s: .28 }], angin: ['#17404a', '#7aa08c', '#f2ffe8', {}], tanah: ['#2e2a44', '#a07a54', '#ffe2b0', { k: 1.05 }], es: ['#22427a', '#8fb0c8', '#fbf6ee', { j: .95, s: .20 }], cahaya: ['#3c3058', '#b8925a', '#fff2c4', { k: 1.05 }], gelap: ['#120c30', '#605878', '#ece2ea', { k: .9, j: .72, s: .38 }],
   alam: ['#1c3a4c', '#80965a', '#fff0c0', { k: 1.05 }], magma: ['#241238', '#a04a34', '#ffb070', { k: 1.25, s: .32 }], cermin: ['#2c3656', '#98a2b6', '#fffaf2', { j: .90 }], racun: ['#1a2444', '#6e8a48', '#f0f6c0', { k: 1.15, s: .26 }], kuat: ['#1e2044', '#a0604c', '#ffd8b0', { k: 1.1, s: .30 }], lentur: ['#33285a', '#b07a88', '#ffe6d4', {}], manipulasi: ['#201a4c', '#8478a8', '#f2e8ff', { k: 1.1 }], meniru: ['#222c50', '#8892a8', '#f6f6ff', { j: .96 }],

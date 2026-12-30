@@ -1,6 +1,6 @@
 // Akting: gerak tokoh di luar laga. Pose kunci dengan ancang-ancang, hentakan, lalu tahan. Langkah dihitung dari jarak tempuh, jadi telapak tidak pernah meluncur.
 import { pose, campurPose, luwes, jepit, campur, halus } from './petarung.js';
-import { lari } from './gerak80.js';
+import { lari } from './gerak80.js'; import { lariAnime, LANGKAH } from './lari_anime.js';
 const { sin, cos, PI, max, min, abs, floor, hypot } = Math;
 const P = (o) => pose({ zl: 13, zr: 13, jl: 'lemas', jr: 'lemas', ...o });
 /** Satu telapak: fase f; terangkat dan maju saat cos f > 0, menapak lurus ke belakang selebihnya. */
@@ -29,10 +29,10 @@ export const AKTING = {
   tepuk: P({ hy: 82, kl: [-14, 0], kr: [14, 0], tl: [30, 120], tr: [34, 122], zl: 13, zr: 13, jl: 'buka', jr: 'buka', alis: -.5, mulut: .6 }),
   tepuk2: P({ hy: 81, kl: [-14, 0], kr: [14, 0], tl: [32, 120], tr: [34, 120], zl: 2, zr: 2, jl: 'buka', jr: 'buka', alis: -.5, mulut: .8 }),
   rem: P({ hy: 62, hx: -14, cd: -.22, kl: [-36, 0], kr: [36, 0], tl: [-46, 116], tr: [34, 124], jl: 'kembang', jr: 'kembang', kp: .1, alis: .4, mulut: .4 }),
-  kaget: P({ hy: 80, hx: -10, cd: -.20, kl: [-30, 0], kr: [12, 0], tl: [24, 126], tr: [32, 122], jl: 'kembang', jr: 'kembang', kp: .12, alis: -.9, mulut: .9, mata: 1.25 }),
-  tahanDiri: P({ hy: 80, hx: -4, cd: -.06, kl: [-22, 0], kr: [16, 0], tl: [36, 112], tr: [42, 108], jl: 'buka', jr: 'buka', alis: -.8, mulut: .7 }),
-  lesu: P({ hy: 78, cd: .22, kp: -.42, kl: [-13, 0], kr: [13, 0], tl: [6, 72], tr: [16, 72], alis: -.9, mata: .4 }),
-  tengadah: P({ hy: 83, cd: -.14, kp: .34, kl: [-16, 0], kr: [16, 0], tl: [-20, 78], tr: [20, 80], alis: -.6, mulut: .5, mata: 1.2 }),
+  kaget: P({ hy: 80, hx: -10, cd: -.20, kl: [-30, 0], kr: [12, 0], tl: [24, 126], tr: [32, 122], jl: 'kembang', jr: 'kembang', kp: .12, alis: -.9, mulut: .9, senyum: -.5, mata: 1.25 }),
+  tahanDiri: P({ hy: 80, hx: -4, cd: -.06, kl: [-22, 0], kr: [16, 0], tl: [36, 112], tr: [42, 108], jl: 'buka', jr: 'buka', alis: -.8, mulut: .7, senyum: -.5 }),
+  lesu: P({ hy: 78, cd: .22, kp: -.42, kl: [-13, 0], kr: [13, 0], tl: [6, 72], tr: [16, 72], alis: -.9, senyum: -.9, mata: .4 }),
+  tengadah: P({ hy: 83, cd: -.14, kp: .34, kl: [-16, 0], kr: [16, 0], tl: [-20, 78], tr: [20, 80], alis: -.6, mulut: .5, senyum: 0, mata: 1.2 }),
   tegap: P({ hy: 80, hx: 2, cd: .04, kl: [-28, 0], kr: [22, 0], tl: [-26, 84], tr: [24, 86], jl: 'kepal', jr: 'kepal', kp: -.06, alis: 1 }),
   sibak: P({ hy: 81, cd: -.06, kl: [-24, 0], kr: [18, 0], tl: [-54, 122], tr: [20, 96], jl: 'kembang', pd: -.45, alis: .6 }),
   pinggang: P({ hy: 82, cd: -.04, kl: [-20, 0], kr: [20, 0], tl: [-3, 90], tr: [3, 90], zl: 15, zr: 15, el: [-.55, .12, 1, 1], er: [-.55, .12, 1, 1], jl: 'kepal', jr: 'kepal', alis: .1, mulut: .25 }),
@@ -47,7 +47,7 @@ export const AKTING = {
   bungaUlur: P({ hy: 78, hx: 6, cd: .18, kl: [-24, 0], kr: [22, 0], tl: [-20, 84], tr: [54, 116], jr: 'genggam', alis: -.6, mulut: .6 }),
   bungaDada: P({ hy: 82, cd: 0, kl: [-14, 0], kr: [14, 0], tl: [-16, 80], tr: [24, 110], jr: 'genggam', alis: -.4, mulut: .2 }),
   tolakHalus: P({ hy: 81, hx: -5, cd: -.08, kl: [-20, 0], kr: [12, 0], tl: [-14, 82], tr: [34, 122], jr: 'buka', kp: -.1, alis: -.5 }),
-  geleng: P({ hy: 80, hx: -2, cd: .08, kl: [-18, 0], kr: [18, 0], tl: [-24, 90], tr: [26, 92], jl: 'buka', jr: 'buka', kp: -.2, alis: -.6, mulut: .4 }),
+  geleng: P({ hy: 80, hx: -2, cd: .08, kl: [-18, 0], kr: [18, 0], tl: [-24, 90], tr: [26, 92], jl: 'buka', jr: 'buka', kp: -.2, alis: -.6, mulut: .4, senyum: -.4 }),
   sinis: P({ hy: 82, cd: -.10, kp: .08, kl: [-20, 0], kr: [16, 0], tl: [22, 106], tr: [24, 100], zl: -8, zr: -8, pd: .2, alis: 1, mulut: .1 }),
   gulung: P({ hy: 52, cd: .8, kp: .5, kl: [14, 30], kr: [22, 36], tl: [28, 58], tr: [30, 64], jl: 'kepal', jr: 'kepal' }),
   mendarat: P({ hy: 36, cd: .50, kp: .15, kl: [-32, 0], kr: [22, 0], tl: [-40, 72], tr: [30, 8], zr: 20, jr: 'tumpu', jl: 'ulur', alis: .8 }),
@@ -59,7 +59,7 @@ export function siapLaku(o, r, dur) {
   if (X) for (let t = h; t <= dur + 1; t += h) S.push(S[S.length - 1] + (nilai(X, t) - nilai(X, t - h)) * ar);
   const dx = (t) => (X ? nilai(X, t) : 0), y = (t) => (o.lompat ? nilai(o.lompat, t) : 0), jarak = (t) => S[max(0, min(S.length - 1, Math.round(t / h)))] || 0;
   const st = (t) => { t = max(0, t); const s = luwes(J, t, { id: o.tokoh, fase: r * 6, napas: .8 }), n = 0; s.hy += .5 * n; s.cd += .008 * n; s.tl[1] += .5 * n; s.tr[1] += .5 * n; if (o.putar) s.r = nilai(o.putar, t);
-    if (X && y(t) < .01) { const v = (dx(t + .04) - dx(t - .04)) / .08 * ar, k = halus(.15, .55, abs(v)); if (k > .01) { let g; const lr = halus(1.5, 2.1, v); if (lr > .5) { g = lari(jarak(t) / 1.91); if (o.barang) { g.tl = s.tl; g.tr = s.tr; } } else { const f = jarak(t) / 1.10 * 2 * PI, L = 27.5; g = { ...s, hy: 81 + abs(cos(f)) * 2, kl: telapak(f, L), kr: telapak(f + PI, L), cd: s.cd + .05 * v }; if (!o.barang) { g.tl = [s.tl[0] * .3 - 20 * sin(f), 81]; g.tr = [s.tr[0] * .3 + 20 * sin(f), 82]; } } const w = campurPose(s, g, k); w.mata = s.mata; if (s.th !== undefined) w.th = s.th; return w; } } return s; };
+    if (X && y(t) < .01 && !(o.seret || []).some(([a, b]) => t >= a && t < b)) { const v = (dx(t + .04) - dx(t - .04)) / .08 * ar, k = halus(.15, .55, abs(v)); if (k > .01) { let g; const lr = halus(1.5, 2.1, v); if (lr > .5) { g = o.lari ? lariAnime(jarak(t) / LANGKAH + (o.faseLari || 0), o.lari) : lari(jarak(t) / 1.91); if (o.barang) { g.tl = s.tl; g.tr = s.tr; } } else { const f = jarak(t) / 1.10 * 2 * PI, L = 27.5; g = { ...s, hy: 81 + abs(cos(f)) * 2, kl: telapak(f, L), kr: telapak(f + PI, L), cd: s.cd + .05 * v }; if (!o.barang) { g.tl = [s.tl[0] * .3 - 20 * sin(f), 81]; g.tr = [s.tr[0] * .3 + 20 * sin(f), 82]; } } const w = campurPose(s, g, k); w.mata = s.mata; if (s.th !== undefined && o.lari !== 'pedang') w.th = s.th; return w; } } return s; };
   return { st, dx, y, cepat: (t) => { if (X && abs(dx(t + .02) - dx(t - .02)) / .04 > .5) return true; return J.some(([a, , m], i) => i && m === 'cepat' && t >= J[i - 1][0] - .02 && t < a + .12); } }; }
 /** Titik karung yang dipeluk: bertumpu di kedua telapak. Kembalikan [x, y, sudut] cm di ruang tokoh. */
 export function peluk(st, R, hr) { const T = (n, z) => [R[n][0] * cos(hr) + (n === 'tl' ? 1 : -1) * z * sin(hr), R[n][1]], A = T('tl', st.zl ?? 12), B = T('tr', st.zr ?? 12); return [(A[0] + B[0]) / 2 + 1, (A[1] + B[1]) / 2 + 13, max(-.35, min(.35, (A[1] - B[1]) * .02 - (st.cd || 0) * .5))]; }

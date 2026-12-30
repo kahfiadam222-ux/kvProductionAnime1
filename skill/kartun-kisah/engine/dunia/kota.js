@@ -67,7 +67,35 @@ export const rumah = (R, G, kelas = 1, b = 1) => {
   if (G.penangkal && kelas > 1) { R.cat('#c8843c', { logam: 1, kasar: .3 }); R.di(0, y + ha - .1, 0, () => { R.tabung([[0, 0, 0], [0, 1.6 + .5 * kelas, 0]], .035, 6); for (let i = 0; i < 3; i++) R.di(0, .5 + .35 * i, 0, () => R.putar([[.14, 0], [.14, .06], [0, .06]], 10)); }); }
   if (G.kincirAtap && kelas > 1) R.di(0, y + ha * .72, Da * .42, () => { R.cat(G.kayu); for (let i = 0; i < 4; i++) R.di(0, 0, 0, { rz: i * PI / 2 + b }, () => { R.balok(.05, 1.35, .04); R.cat(pilih(G.kain, i), { pola: 'kain' }); R.di(.16, .35, .02, () => R.balok(.30, .95, .015)); R.cat(G.kayu); }); });
   if (G.kainJemur && b % 3 === 1) R.di(-Wa * .5, alas, Da * .5 + 1.0, () => { R.cat(G.kayu); R.balok(.06, 1.7, .06); R.cat(pilih(G.kain, b), { pola: 'kain', goyang: .5 }); R.di(.3, 1.65, 0, () => B.kain(R, { w: .7, h: 1.0, b, g: .06, robek: 0 })); });
+  if (!badanR && !segi && !miring) hias(R, G, DD[0][0], DD[0][1], t, alas, b);
   return y + ha; };
+
+
+/** Rincian wajib supaya bangunan tidak polos: umpak batu, balok rangka, retak dan noda pada dinding, lumut di kaki, daun jendela, kanopi pintu,
+ *  lentera, papan, pot tanaman, jemuran, tumpukan kayu, tong, dan rumput yang tumbuh di sela. w, d = lebar dan dalam badan, t = tinggi lantai bawah, y0 = lantai. */
+export const hias = (R, G, w, d, t, y0, b = 1) => { const q = acak(b * 131 + 17), zd = d / 2 + .03, batu = ['#8a827a', '#767068', '#9a9086'];
+  // umpak batu bersusun di sekeliling kaki dinding
+  for (const [L, ry, j] of [[w, 0, d / 2], [w, PI, d / 2], [d, PI / 2, w / 2], [d, -PI / 2, w / 2]]) R.di(0, 0, 0, { ry }, () => { for (let y = 0; y < 2; y++) { let x = -L / 2; while (x < L / 2 - .1) { const l = min(.22 + q() * .24, L / 2 - x); if (ry || y || abs(x + l / 2) > .62) { R.cat(batu[(q() * 3) | 0], { pola: 'balok', kasar: .95, ragam: .2 }); R.di(x + l / 2, y0 + y * .13, j + .02 + q() * .025, () => R.balok(l - .025, .12, .07, { tumpul: .025 })); } x += l; } } });
+  // balok rangka dan palang silang di muka
+  R.cat(G.kayu, { pola: 'papan', ragam: .14 }); R.di(0, y0 + t * .27, zd, () => R.balok(w, .07, .05)); for (const s of [-1, 1]) { R.di(s * w * .33, y0 + .27, zd, { rz: s * .62 }, () => R.balok(.055, t * .42, .035)); R.di(s * w * .5, y0, zd, () => R.balok(.1, t, .07)); }
+  // retak, plester terkelupas, dan noda air: bekas pemakaian
+  for (let i = 0; i < 6; i++) { const x = (q() - .5) * w * .85, y = y0 + .3 + q() * (t - .6); if (abs(x) < .6) continue; R.cat('#4a3a32', { ragam: .1 }); let a = [x, y, zd + .012]; for (let k = 0; k < 3; k++) { const c = [a[0] + (q() - .5) * .14, a[1] - .05 - q() * .09, zd + .012]; R.tabung([a, c], .0045, 3); a = c; } }
+  for (let i = 0; i < 5; i++) { const x = (q() - .5) * w * .9; R.cat(q() < .5 ? '#5c7a34' : '#6e5a44', { pola: q() < .5 ? 'rumput' : 'polos', ragam: .3 }); R.di(x, y0 + .24 + q() * .08, zd + .045, () => R.bola(.09 + q() * .1, { n: 7, s: [1.5, .5, .12] })); }
+  // tambalan papan
+  R.cat('#a87c4c', { pola: 'papan', ragam: .2 }); R.di(-w * .36, y0 + t * .55, zd + .02, { rz: .06 }, () => { R.balok(.34, .26, .025); R.cat('#3a2c24'); for (const [x, y] of [[-.13, .03], [.13, .03], [-.13, .2], [.13, .2]]) R.di(x, y, .02, () => R.bola(.012, { n: 5 })); });
+  // kanopi kecil di atas pintu beserta penopang
+  const yk = y0 + min(t - .12, 2.0); for (let i = 0; i < 6; i++) { R.cat(G.atapW?.[i % G.atapW.length] || '#a85a34', { pola: 'genteng', ragam: .2 }); R.di((i - 2.5) * .2, yk, zd + .26, { rx: .42 }, () => R.balok(.19, .035, .55)); } R.cat(G.kayu, { pola: 'papan' }); for (const s of [-1, 1]) R.tabung([[s * .52, yk - .4, zd], [s * .52, yk - .06, zd + .42]], .025, 5);
+  // lentera gantung dan papan nama kecil
+  R.di(-.78, yk - .02, zd + .2, () => lampion(R, G, .7)); R.cat('#c89c68', { pola: 'papan', ragam: .15 }); R.di(.86, y0 + 1.45, zd + .03, () => { R.balok(.36, .22, .03); R.cat('#3a2418'); for (let i = 0; i < 3; i++) R.di(0, .045 + i * .055, .02, () => R.balok(.24 - .05 * (i % 2), .018, .008)); });
+  // pot tanaman di depan
+  for (const [x, z, s] of [[w * .42, .34, 1], [w * .27, .26, .7], [-w * .44, .3, .85]]) R.di(x, y0, d / 2 + z, { s }, () => { R.cat('#b06440', { pola: 'bata', ragam: .15 }); R.putar([[.09, 0], [.15, .24], [.17, .25], [.13, .27]], 11); for (let i = 0; i < 9; i++) { R.cat(['#4c8a38', '#6ca040', '#3c702c'][i % 3], { pola: 'daun', goyang: .3, ragam: .25 }); R.di((q() - .5) * .2, .3 + q() * .22, (q() - .5) * .2, () => R.bola(.07 + q() * .04, { n: 7, s: [1, .8, 1] })); } if (q() < .7) for (let i = 0; i < 4; i++) { R.cat(['#e85a6a', '#f0c040', '#e8e0f8'][(q() * 3) | 0], { goyang: .3 }); R.di((q() - .5) * .24, .46 + q() * .14, (q() - .5) * .18, () => R.bola(.028, { n: 6 })); } });
+  // samping rumah: tumpukan kayu bakar dan tong, bergantian kiri kanan
+  const sp = b % 2 ? 1 : -1; R.di(sp * (w / 2 + .3), y0, -d * .1, () => { for (let j = 0; j < 4; j++) for (let i = 0; i < 5 - j; i++) { R.cat(j % 2 ? '#8a6040' : '#7a5236', { pola: 'kulit', ragam: .2 }); R.di(0, .09 + j * .15, (i - (4 - j) / 2) * .17, { rz: PI / 2 }, () => R.putar([[0, -.22], [.08, -.22], [.08, .22], [0, .22]], 8)); } });
+  R.di(-sp * (w / 2 + .34), y0, d * .28, () => { R.cat('#8a5c36', { pola: 'papan', ragam: .18 }); R.putar([[0, 0], [.2, 0], [.25, .3], [.2, .62], [0, .62]], 13); R.cat('#4a4a52', { logam: .7, kasar: .5 }); for (const y of [.1, .48]) R.di(0, y, 0, () => R.putar([[.228, 0], [.236, .035], [.228, .045]], 13)); });
+  // jemuran kain di samping
+  R.di(-sp * (w / 2 + .12), y0, -d * .22, { ry: PI / 2 }, () => { R.cat('#3a2c24'); R.tabung([[-.6, 1.5, .12], [0, 1.44, .14], [.6, 1.5, .12]], .008, 4); for (let i = 0; i < 3; i++) { R.cat(G.kain?.[(i + b) % G.kain.length] || '#c86a5a', { pola: 'kain', goyang: .7 }); R.di((i - 1) * .36, 1.46, .14, () => B.kain(R, { w: .28, h: .42 + q() * .2, b: b + i, g: .05, robek: 0 })); } });
+  // rumput yang tumbuh di sela kaki dinding
+  for (let i = 0; i < 26; i++) { const x = (q() - .5) * (w + .5); if (abs(x) < .6) continue; for (let k = 0; k < 4; k++) { R.cat(['#5a8a3a', '#7aa448'][k % 2], { pola: 'daun', goyang: .4 }); R.di(x + (q() - .5) * .1, y0 - .02, d / 2 + .12 + q() * .1, { rz: (q() - .5) * .7, ry: q() * 3 }, () => R.papan([[-.012, 0], [.012, 0], [0, .1 + q() * .14]], .003)); } } };
 
 // ---------- TOKO ----------
 const lk = (n, f) => [...Array(n)].map((_, i) => f(i / n));
@@ -98,7 +126,7 @@ export const toko = (R, G, jenis = 'roti', b = 1, o = {}) => {
     } R.cat(G.kayu, { pola: 'papan' }); R.di(0, 0, d / 2 + .10, () => { R.balok(w * .84, .82, .50); R.di(0, .82, 0, () => R.balok(w * .90, .07, .66)); }); R.di(0, .90, d / 2 + .12, () => DAGANG[cara](R, W, w * .86, q));
     // tenda loreng
     const n = 9, ka = pilih(G.kain, b), kb = o.kain2 || '#f0e6d2'; for (let i = 0; i < n; i++) { const x0 = (i / n - .5) * (w + .3), x1 = ((i + 1) / n - .5) * (w + .3), z0 = d / 2 + .02, z1 = d / 2 + 1.28; R.cat(i % 2 ? ka : kb, { pola: 'kain', ragam: .02 }); R.segi([x0, h - .62, z1], [x1, h - .62, z1], [x1, h - .02, z0], [x0, h - .02, z0]); R.segi([x0, h - .64, z1], [x0, h - .04, z0], [x1, h - .04, z0], [x1, h - .64, z1]); R.di((x0 + x1) / 2, h - .62, z1, () => R.papan([[-(x1 - x0) / 2, 0], [-(x1 - x0) / 2, -.16], [0, -.26], [(x1 - x0) / 2, -.16], [(x1 - x0) / 2, 0]], .02)); }
-    R.di((b % 2 ? 1 : -1) * w * .46, h + .28, d / 2 + .1, () => papanNama(R, G, ikon, 1.05)); R.di(-(b % 2 ? 1 : -1) * w * .42, h - .10, d / 2 + .5, () => lampion(R, G, 1));
+    if (!unik) hias(R, G, w, d, h - .2, y0, b); R.di((b % 2 ? 1 : -1) * w * .46, h + .28, d / 2 + .1, () => papanNama(R, G, ikon, 1.05)); R.di(-(b % 2 ? 1 : -1) * w * .42, h - .10, d / 2 + .5, () => lampion(R, G, 1));
     if (unik) return; if (o.tingkat ?? G.tokoTingkat) { R.cat(pilih(G.dinding, b + 1), { pola: G.pola, ragam: .04 }); R.di(0, h, 0, () => { R.balok(w * .96, 1.9, d * .94); for (const x of [-.26, .26]) R.di(x * w, .55, d * .47 + .02, () => JENDELA[G.jendela || 'kotak'](R, G, .85, G.nyala ?? 1.7)); R.di(0, 1.9, 0, () => pasangAtap(R, G, 2, w * .96, d * .94, b)); }); } else R.di(0, h, 0, () => pasangAtap(R, G, 1, w, d, b)); }); };
 
 // ---------- USAHA ----------

@@ -1,0 +1,18 @@
+// Siklus lari ala anime: badan condong 20-30 derajat (standar anime 100, aturan 34), pinggul dan kepala naik turun, bahu berlawanan dengan pinggul, ujung tangan dan kaki selalu melengkung.
+// Fase dihitung dari jarak tempuh, jadi telapak yang menapak tidak meluncur. Dengan pose per 2 bingkai: 3,9 m/dtk = 8 gambar per siklus, 5,2 m/dtk = 6 gambar per siklus.
+import { pose, campur } from './petarung.js';
+const { sin, cos, PI, max, min } = Math;
+/** Meter per siklus (dua langkah). */
+export const LANGKAH = 2.6;
+const T = .30, DEPAN = 26, BLKG = -52; // telapak menapak 30 % siklus, lalu melayang
+const KAKI = [[0, DEPAN, 0], [T, BLKG, 0], [.38, -62, 24], [.49, -46, 50], [.64, -2, 47], [.77, 32, 35], [.89, 42, 15], [1, DEPAN, 0]];
+const herm = (K, p, j) => { let i = 1; while (i < K.length - 1 && K[i][0] < p) i++; const a = K[i - 1], b = K[i], z = K[max(0, i - 2)], c = K[min(K.length - 1, i + 1)], h = b[0] - a[0], k = (p - a[0]) / h, m0 = (b[j] - z[j]) / (b[0] - z[0]), m1 = (c[j] - a[j]) / (c[0] - a[0]), k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * a[j] + (k3 - 2 * k2 + k) * h * m0 + (3 * k2 - 2 * k3) * b[j] + (k3 - k2) * h * m1; };
+const kaki = (p) => { p = ((p % 1) + 1) % 1; return p < T ? [campur(DEPAN, BLKG, p / T), 0] : [herm(KAKI, p, 1), max(0, herm(KAKI, p, 2))]; };
+/** jenis: 'sprint' lengan menekuk dan mengayun; 'ninja' kedua lengan lurus ke belakang dengan ujung yang berombak; 'pedang' ninja sambil menyeret bilah di belakang. */
+export const lariAnime = (f, jenis = 'sprint') => { const c = cos(2 * PI * (f - .03)), d = cos(4 * PI * (f - .115)), ninja = jenis !== 'sprint', cd = (ninja ? .48 : .42) + .04 * d, hy = 72 - 6 * d, hx = -7;
+  const bx = hx + 45 * sin(cd), by = hy + 45 * cos(cd); // bahu; ujung lengan dihitung dari sini supaya ikut condong
+  const ayun = (g) => { const u = (1 + g) / 2, y = campur(-24, -2, u) - 17 * (1 - g * g); return [bx + campur(-31, 27, u), by + y]; }; // busur: rendah di tengah ayunan
+  const ekor = (s) => { const w = sin(4 * PI * (f - .20) + s * .9); return [bx - 49 + 2 * w, by - 6 + 6.5 * w]; };
+  const tangan = ninja ? { tl: ekor(0), tr: ekor(1), zl: 19, zr: 19, el: [-.3, .8, .5, .5], er: [-.3, .8, .5, .5], jl: 'lemas', jr: 'lemas', pd: -.16 * c }
+    : { tl: ayun(cos(2 * PI * (f - .06))), tr: ayun(-cos(2 * PI * (f - .06))), zl: 14 - 4 * c, zr: 14 + 4 * c, el: [-.75, -.55, .45, 1], er: [-.75, -.55, .45, 1], jl: 'kepal', jr: 'kepal', pd: -.46 * c };
+  return pose({ hx, hy, cd, kp: .34 + .05 * d, mr: (ninja ? .05 : .09) * c, kr: kaki(f), kl: kaki(f + .5), alis: .8, mulut: ninja ? 0 : .25, ...tangan, ...(jenis === 'pedang' ? { th: 3.05 + .05 * sin(4 * PI * (f - .25)) } : {}) }); };

@@ -85,7 +85,7 @@ def potong_subtitle(kata, maks=13, akhir=None):
     """Potongan 1-2 kata, putus di tanda baca dan pergantian baris."""
     out, cur = [], []
     def flush():
-        if cur: out.append({"t0": round(cur[0]["t0"], 3), "t1": round(cur[-1]["t1"], 3), "teks": polos(" ".join(k["kata"] for k in cur)), "aksen": any("*" in k["kata"] for k in cur), "baris": cur[0]["baris"]}); cur.clear()
+        if cur: out.append({"t0": round(cur[0]["t0"], 3), "t1": round(min(cur[-1]["t1"], cur[-1]["t0"] + 1.1), 3), "teks": polos(" ".join(k["kata"] for k in cur)), "aksen": any("*" in k["kata"] for k in cur), "baris": cur[0]["baris"]}); cur.clear()
     for k in kata:
         if cur and (len(polos(" ".join(q["kata"] for q in cur + [k]))) > maks or len(cur) >= 2 or k["baris"] != cur[-1]["baris"] or re.search(r"[.,!?:;]\*?$", cur[-1]["kata"]) or ("*" in k["kata"]) != ("*" in cur[-1]["kata"])): flush()
         cur.append(k)

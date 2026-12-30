@@ -21,7 +21,7 @@ Balas dalam bahasa pengguna. Sebelum pertama kali dipakai di mesin baru: `bash s
 
 Untuk gaya sinema, baca juga sesuai kebutuhan:
 
-- `references/standar-anime-100.md` **WAJIB BACA sebelum membuat, memperbaiki, atau menilai animasi**: 100 aturan tetap, mode MAPPA/NARUTO/ONE PIECE/CAMPURAN (tanyakan bila belum disebut), dan bentuk laporan
+- `references/standar-anime-100.md` **WAJIB BACA sebelum membuat, memperbaiki, atau menilai animasi**: 100 aturan tetap, mode MAPPA/NARUTO/ONE PIECE/CAMPURAN (pilihan pemilik sekarang: MAPPA dan NARUTO, satu mode per bidikan), dan bentuk laporan
 - `references/dunia.md` 17 wilayah, warga yang bekerja, peta, suasana
 - `references/gerak.md` lari, lompat, pukulan, kata pedang, panjat, jatuh, dan tangan lima jari: 80 pose dan rangkaian siap pakai, dan akting lincah tokoh cerita (`laku`, `pindah`, `barang`)
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
@@ -30,7 +30,9 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/dampak-kekuatan.md`: efek kekuatan ke lawan (setrum, bakar, hempas, tenggelam, ikat, racun, pantul, dan lainnya) yang meluas menurut evolusi.
 - `references/laga-bebas.md`: laga yang berpindah tempat dan kedalaman, tiga jurus per petarung, jurus `kelebat` yang lenyap dan muncul di empat titik, wujud normal sampai evolusi 3, titik `@b` dan `@c`.
 - `references/jelajah.md` penjelajah dunia 3D 17 wilayah (drone, jalan kaki, empat waktu, interior) untuk mencari sudut kamera dan mengambil gambar latar HD
+- `references/drone.md` adegan drone: tokoh 3D di dunia jelajah, kamera terbang, genggaman tangan, siluet, irigasi
 - `references/gaya-bertarung.md` jurus per tokoh untuk duel berjurus (`lakon`), laga lincah Kai, kamera `bidik`, gerak halus 24 fps (`kaburGerak`, `lebur`), latar menyala saat puncak (`sorot`), dan bunyi laga otomatis
+- `references/sinematografi-laga-anti-drone.md` **WAJIB BACA untuk semua episode baru**: aturan kuota Anti-Drone (`<= 10%` udara tinggi, dilarang crane-up ke ubun-ubun di akhir emosi), dukungan multi-rasio (`9:16`, `16:9`, `4:3`, `1:1`), 8 sudut kamera wajib, 4 disiplin koreografi (tangan kosong, pukulan elemen, senjata tajam, sihir fluida), 6 transisi mulus (`cambuk`, `potong: 1`, `kilasan`, `cetak`, J/L-cut), ekspresi 3D, 4-layer SFX, serta kurva *speed-ramp* & *hit-stop* (contoh utuh: `contoh/laga_anti_drone_kai.json`)
 - `references/serial.md` cerita Kai: fakta yang sudah tetap, urutan pengenalan, contoh episode
 
 ## Pilih mode
@@ -46,8 +48,8 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 1. **Tetapkan yang belum jelas** dengan pertanyaan pilihan ganda, sekali saja: topik, sumber suara (rekaman sendiri atau AI), nama kanal untuk watermark. Lewati yang sudah dijawab.
 2. **Riset dan naskah.** Baca `references/naskah.md`. Cerita fiksi seperti pertarungan tidak perlu riset. Untuk kisah nyata, setiap klaim harus punya sumber; adegan rekaan ditandai sebagai dramatisasi. Kirim naskah beserta sumber dan **tunggu persetujuan** sebelum menganimasikan, karena memperbaiki fakta setelah render berarti mengulang semuanya. Kalau naskah datang dari pengguna, pakai apa adanya; usulkan perubahan, jangan diam-diam mengubah.
 3. **Suara.** Rekaman pengguna memberi hasil paling hidup: kirim teks VO dalam satu blok yang bisa disalin sekali, lalu pakai `--rekaman`. Kalau AI, suara tersedia M1-M5 dan F1-F5.
-4. **Tulis `episode.json`.** Baca panduan gayanya (tabel di atas) dan mulai dari contohnya. Untuk gaya sinema, aturan naskah, suara, dan jangkar waktu tetap dari `references/format-episode.md` bagian 1-2.
-5. **Cek dulu, render belakangan.** `python3 scripts/buat.py episode.json --out hasil --cek` membuat suara dan `lembar_cek.png` dalam waktu singkat. Buka gambarnya dan periksa daftar di bawah. Ulangi sampai bersih.
+4. **Tulis `episode.json`.** Baca panduan gayanya (tabel di atas), patuhi `references/sinematografi-laga-anti-drone.md` agar video tidak penuh bidikan drone saja dan transisinya menyatu, lalu mulai dari contohnya. Untuk gaya sinema, aturan naskah, suara, dan jangkar waktu tetap dari `references/format-episode.md` bagian 1-2.
+5. **Audit sinematografi & cek dulu, render belakangan.** Jalankan `node scripts/periksa_sinema.mjs episode.json` (pastikan bebas pelanggaran kuota drone tinggi, crane-up akhir, transisi monoton, dan `kaburGerak`), lalu `python3 scripts/buat.py episode.json --out hasil --cek` untuk membuat suara dan `lembar_cek.png` dalam waktu singkat. Buka gambarnya dan periksa daftar di bawah. Ulangi sampai bersih.
 6. **Render penuh** di latar belakang: `python3 scripts/buat.py episode.json --out hasil`. Tanpa kartu grafis, gaya sinema butuh sekitar 9 menit per 60 detik video di 4 inti; `--draft` (setengah ukuran) sekitar tiga kali lebih cepat untuk memeriksa gerak. Hasilnya MP4 dengan subtitle, MP4 tanpa subtitle, SRT, audio campuran, dan VO.
 7. **Periksa MP4 jadi** (ambil beberapa frame, cek durasi dan ada audio), lalu kirim bersama caption dan sumber.
 
