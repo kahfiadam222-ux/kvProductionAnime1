@@ -945,32 +945,32 @@
   "prompt": "Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry"
  },
  "tapak_lari_1": {
-  "arti": "Tapak lari di batu",
+  "arti": "Tapak lari di jalan (rekaman asli)",
   "kelompok": "gerak_benturan",
-  "lama": 0.24,
-  "puncak": 0.01,
-  "prompt": "A single quick running footstep, soft boot sole landing on old stone paving"
+  "lama": 0.225,
+  "puncak": 0.007,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
  },
  "tapak_lari_2": {
-  "arti": "Tapak lari di batu",
+  "arti": "Tapak lari di jalan (rekaman asli)",
   "kelompok": "gerak_benturan",
-  "lama": 0.3,
-  "puncak": 0.015,
-  "prompt": "A single sprinting footstep, leather boot pushing off gritty stone"
+  "lama": 0.225,
+  "puncak": 0.013,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
  },
  "tapak_lari_3": {
-  "arti": "Tapak lari di batu",
+  "arti": "Tapak lari di jalan (rekaman asli)",
   "kelompok": "gerak_benturan",
-  "lama": 0.25,
-  "puncak": 0.014,
-  "prompt": "One light fast footstep of a ninja running on stone, a little grit"
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
  },
  "tapak_lari_4": {
-  "arti": "Tapak lari di batu",
+  "arti": "Tapak lari di jalan (rekaman asli)",
   "kelompok": "gerak_benturan",
-  "lama": 0.27,
-  "puncak": 0.014,
-  "prompt": "One firm running footstep on flagstone with a small scuff"
+  "lama": 0.225,
+  "puncak": 0.009,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
  },
  "pukul_jab": {
   "arti": "Jab ke perut",
@@ -1083,5 +1083,61 @@
   "lama": 14.0,
   "puncak": 0,
   "prompt": "Quiet night wind across an empty village square, faint cloth flags flapping, no insects"
+ },
+ "tapak_jalan_1": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.24,
+  "puncak": 0.01,
+  "prompt": "A single quick running footstep, soft boot sole landing on old stone paving"
+ },
+ "tapak_jalan_2": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.3,
+  "puncak": 0.015,
+  "prompt": "A single sprinting footstep, leather boot pushing off gritty stone"
+ },
+ "tapak_jalan_3": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.25,
+  "puncak": 0.014,
+  "prompt": "One light fast footstep of a ninja running on stone, a little grit"
+ },
+ "tapak_jalan_4": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.27,
+  "puncak": 0.014,
+  "prompt": "One firm running footstep on flagstone with a small scuff"
+ },
+ "tapak_lari_5": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_6": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.012,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_7": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_8": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.009,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
  }
 }

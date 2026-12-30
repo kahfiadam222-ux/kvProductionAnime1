@@ -1,11 +1,13 @@
 // Bahan three.js untuk penjelajah: pola permukaan prosedural dari dunia/bahan.js disuntikkan ke MeshStandardMaterial,
 // sehingga bayangan, pantulan langit, dan kabut bawaan three.js tetap dipakai.
+import { PH_TEKSTUR } from '../model/polyhaven/daftar.js';
 import * as T from '../lib/three.module.js';
 import { BISING, SUMBER } from '../dunia/bahan.js';
 import { tekstur } from './lapisan.js';
 const F = SUMBER.benda[1], RINCI = F.slice(F.indexOf('float pudar('), F.indexOf('float bayangK('));
 /** Nilai bersama semua bahan. malam 0..1; detail = jarak (m) pola halus digambar; tutup = salju/lumut di sisi atas. */
-const TK = tekstur();
+const TK = tekstur(); // tekstur Poly Haven (rg = relief, b = terang gelap) menggantikan buatan mesin bila dipasang lewat scripts/polyhaven.py
+for (const k of Object.keys(PH_TEKSTUR)) { const r = await fetch(new URL(`../model/polyhaven/${k}.png`, import.meta.url)); if (!r.ok) continue; const t = new T.Texture(await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; TK[k] = t; }
 export const U = { tkBatu: { value: TK.batu }, tkKayu: { value: TK.kayu }, tkTanah: { value: TK.tanah }, waktu: { value: 0 }, malam: { value: 0 }, detail: { value: 120 }, tutup: { value: new T.Vector4(1, 1, 1, 0) }, alir: { value: null }, alirK: { value: new T.Vector4(0, 0, 0, 0) }, pantulP: { value: null }, pantulM: { value: new T.Matrix4() }, pantulK: { value: new T.Vector2() }, gradK: { value: new T.Vector4(0, 1, 0, 0) }, gBay: { value: new T.Vector3() }, gTen: { value: new T.Vector3() }, gTer: { value: new T.Vector3() }, gK: { value: new T.Vector4(1, 1, .2, 1) }, gH: { value: 0 } };
 const VK = `attribute vec3 warna; attribute vec4 sifat; attribute float pola; varying vec3 vP, vNd, vWn; varying vec4 vSf; varying vec2 vUu; varying float vA, vLy; flat varying float vPl; uniform float waktu;\n`;
 const VP = `#include <project_vertex>

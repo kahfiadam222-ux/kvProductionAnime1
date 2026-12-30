@@ -1,0 +1,79 @@
+{
+ "model": {
+  "wooden_bucket_01": {
+   "nama": "Wooden Bucket 01",
+   "pembuat": [
+    "James Ray Cock"
+   ],
+   "ukuran_m": [
+    0.37,
+    0.55,
+    0.34
+   ],
+   "segi": 5116
+  },
+  "wine_barrel_01": {
+   "nama": "Wine Barrel 01",
+   "pembuat": [
+    "James Ray Cock"
+   ],
+   "ukuran_m": [
+    0.74,
+    0.87,
+    0.76
+   ],
+   "segi": 10820
+  },
+  "wooden_lantern_01": {
+   "nama": "Wooden Lantern 01",
+   "pembuat": [
+    "James Ray Cock"
+   ],
+   "ukuran_m": [
+    0.22,
+    0.53,
+    0.23
+   ],
+   "segi": 8321
+  },
+  "wicker_basket_01": {
+   "nama": "Wicker Basket 01",
+   "pembuat": [
+    "Kuutti Siitonen"
+   ],
+   "ukuran_m": [
+    0.38,
+    0.12,
+    0.3
+   ],
+   "segi": 22276
+  },
+  "moon_rock_03": {
+   "nama": "Moon Rock 03",
+   "pembuat": [
+    "Greg Zaal",
+    "Rico Cilliers",
+    "Jenelle van Heerden"
+   ],
+   "ukuran_m": [
+    0.11,
+    0.06,
+    0.09
+   ],
+   "segi": 5598
+  },
+  "ceramic_pot": {
+   "nama": "Ceramic Pot",
+   "pembuat": [
+    "Aron Łyczek"
+   ],
+   "ukuran_m": [
+    0.66,
+    0.37,
+    0.5
+   ],
+   "segi": 3592
+  }
+ },
+ "tekstur": {}
+}

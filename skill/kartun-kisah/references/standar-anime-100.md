@@ -163,3 +163,23 @@ Bagian di atas ditulis pemilik proyek dan dipakai apa adanya. Catatan ini hanya 
 **Sebelum render penuh: timing chart dan onion skin.** `python3 scripts/lembar_waktu.py episode.json keluar/` mencetak lama tahan tiap gambar dan memberi tahu bila pose mundur; lalu `node scripts/drone.mjs keluar/onion.json --lihat keluar/png --ukuran 270x480 --pekerja 4` dan `python3 scripts/lembar_waktu.py episode.json keluar/ --gabung` menumpuk siluet pose berurutan. Perbaiki siluet dan ritme tahan di tahap ini.
 
 **SFX:** satu bunyi per gerakan, dipasang di detik kejadiannya; bunyi ayunan dimajukan sebesar `puncak` di `aset/sfx_ai/katalog.json` supaya puncaknya jatuh tepat di gerakan. Dibuat dengan model Sound Effects v3 ElevenLabs. Kering, pendek, tanpa gema. Pencampur suara tidak menambahkan gema kecuali episode menulis `"ruang"`.
+
+## Pelajaran dari rekaman acuan (diukur gambar demi gambar)
+
+| Gerak | Yang dilakukan animatornya | Cara memakainya di mesin |
+|---|---|---|
+| Jalan | bahu melawan pinggul, siku menekuk saat tangan maju, kepala menyusul badan | otomatis bila aktor memakai `lari: 'sprint'`; laju 1,2-1,4 m/dtk |
+| Lari ngebut | badan condong 45 derajat, kepala tetap menatap depan, kaki belakang terulur panjang | `lari: 'ngebut'`, `'ninja_ngebut'`, `'pedang_ngebut'`; lari biasa tetap 15-30 derajat |
+| Bicara | mulut dan pose 12 gambar/dtk; badan ganti sikap tiap frasa lalu diam; tangan tidak menutup wajah | `bicara` + `laku` dengan perpindahan 4-6 gambar, tahan di antaranya |
+| Pukul | ancang ditahan 4-5 gambar per pose, lalu kepalan membesar ke lensa sudut lebar | potong ke kamera fov 80-90 dekat kepalan, `besarR: .75` ke atas otomatis memakai kepalan bersih (`Tangan.dekat`) |
+| Pedang | tahan 1 dtk, lenyap jadi garis, debu meledak, muncul di belakang lawan, lawan terbelah terlambat 0,8 dtk | `hilang`/`muncul` di dua bidikan + `irama` 6 lalu 1 |
+| Akrobat senjata | satu bidikan tanpa potongan: salto di atas senjata, menunduk, balas | `r` untuk salto, `lompat` memakai `'cepat'` naik dan `'masuk'` turun |
+| Jatuh dan puing | tokoh kecil di ruang luas, kamera ikut berputar, pijakan bergerak | `benda` jenis `puing`; pijakan memakai `isi: {datar: 1}` |
+| Lari satu kali ambil | wajah dekat, kamera mundur makin jauh, lebar, miring, lensa makin melengkung, puing runtuh di belakang | `lensa: [[detik, 0-3]]` (mata ikan), fov 52 ke 98, miring sampai -26 |
+
+- Puing jangan melintasi garis antara kamera dan tokoh.
+- Kamera pada bidikan lari satu kali ambil tidak pernah berhenti; hanya pose tokoh yang patah-patah 12 gambar/dtk.
+- Sapuan bilah meruncing ke belakang dan tidak muncul saat bilah hanya diangkat.
+
+## Aset Poly Haven (CC0)
+`python3 scripts/polyhaven.py cari KATA`, lalu `model NAMA` memasang benda yang dipakai dengan `jenis: 'ph_NAMA'`; `tekstur NAMA --untuk batu|kayu|tanah` mengganti relief permukaan peta (`--lepas` untuk kembali). Pilih model di bawah 60.000 segi. Tidak ada model rumah kampung di sana: rumah tetap buatan mesin dengan tekstur Poly Haven.
