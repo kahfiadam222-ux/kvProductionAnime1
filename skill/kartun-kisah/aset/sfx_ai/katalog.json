@@ -1139,5 +1139,264 @@
   "lama": 0.225,
   "puncak": 0.009,
   "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "uap_desis": {
+  "arti": "uap menyembur",
+  "kelompok": "gerak_benturan",
+  "lama": 0.63,
+  "puncak": 0.147,
+  "prompt": "Short sharp burst of steam released from a valve"
+ },
+ "peluit_pabrik": {
+  "arti": "peluit pabrik",
+  "kelompok": "gerak_benturan",
+  "lama": 0.64,
+  "puncak": 0.35,
+  "prompt": "Old factory steam whistle, one short toot"
+ },
+ "tempa_a": {
+  "arti": "palu menempa",
+  "kelompok": "gerak_benturan",
+  "lama": 0.24,
+  "puncak": 0.004,
+  "prompt": "Heavy blacksmith hammer striking glowing iron on an anvil once, bright solid metal clang"
+ },
+ "tempa_b": {
+  "arti": "palu menempa",
+  "kelompok": "gerak_benturan",
+  "lama": 0.28,
+  "puncak": 0.004,
+  "prompt": "Hammer hitting hot metal on an anvil once, crisp ringing strike with small sparks"
+ },
+ "gigi_putar": {
+  "arti": "roda gigi berputar",
+  "kelompok": "gerak_benturan",
+  "lama": 1.18,
+  "puncak": 0.787,
+  "prompt": "Large iron gears turning and clicking, mechanical ratchet"
+ },
+ "mesin_mati": {
+  "arti": "mesin melambat lalu berhenti",
+  "kelompok": "gerak_benturan",
+  "lama": 1.53,
+  "puncak": 0.26,
+  "prompt": "Huge steam engine slowing down, chugging slower and slower until it stops with a final sigh of steam"
+ },
+ "gerobak_derit": {
+  "arti": "gerobak didorong",
+  "kelompok": "gerak_benturan",
+  "lama": 1.5,
+  "puncak": 0.987,
+  "prompt": "Loaded wooden cart pushed on cobblestone, creaking wheels and rattling planks"
+ },
+ "koin": {
+  "arti": "koin ditaruh",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.038,
+  "prompt": "Few coins placed on a wooden counter"
+ },
+ "roti_bungkus": {
+  "arti": "roti dibungkus kertas",
+  "kelompok": "gerak_benturan",
+  "lama": 0.68,
+  "puncak": 0.468,
+  "prompt": "Bread loaf being wrapped in crinkly paper"
+ },
+ "kain_gesek": {
+  "arti": "kain bergesek",
+  "kelompok": "gerak_benturan",
+  "lama": 0.37,
+  "puncak": 0.203,
+  "prompt": "Soft cloth rustle, person moving arms in a thick jacket"
+ },
+ "duduk_kayu": {
+  "arti": "duduk di bangku kayu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.033,
+  "prompt": "Person sitting down on a creaky wooden bench"
+ },
+ "antre_geser": {
+  "arti": "antrean bergeser",
+  "kelompok": "gerak_benturan",
+  "lama": 1.39,
+  "puncak": 0.901,
+  "prompt": "Many people shuffling forward a step in line, shoes on stone"
+ },
+ "corong_dengung": {
+  "arti": "pengeras suara menyala",
+  "kelompok": "gerak_benturan",
+  "lama": 0.53,
+  "puncak": 0.303,
+  "prompt": "Old horn loudspeaker switching on, click and short electric hum crackle"
+ },
+ "pena_gores": {
+  "arti": "tanda tangan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.9,
+  "puncak": 0.805,
+  "prompt": "Fountain pen signing a signature on paper, scratchy quick strokes"
+ },
+ "zirah_langkah_a": {
+  "arti": "langkah zirah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.23,
+  "puncak": 0.013,
+  "prompt": "Heavy armored iron boot stomping on stone, metal plates clank"
+ },
+ "zirah_langkah_b": {
+  "arti": "langkah zirah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.31,
+  "puncak": 0.02,
+  "prompt": "One heavy iron footstep on brick floor with rattling armor"
+ },
+ "zirah_derit": {
+  "arti": "zirah bergerak",
+  "kelompok": "gerak_benturan",
+  "lama": 0.47,
+  "puncak": 0.219,
+  "prompt": "Heavy metal armor plates creaking and grinding as a giant raises his arm"
+ },
+ "tinju_besi": {
+  "arti": "tinju besi mengayun",
+  "kelompok": "gerak_benturan",
+  "lama": 0.22,
+  "puncak": 0.062,
+  "prompt": "Massive iron fist swinging through air, deep heavy whoosh"
+ },
+ "hantam_bata": {
+  "arti": "tinju menghantam tembok",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.004,
+  "prompt": "Iron fist smashing into a brick wall, bricks cracking and crumbling"
+ },
+ "hantam_lantai": {
+  "arti": "tinju menghantam lantai",
+  "kelompok": "gerak_benturan",
+  "lama": 0.34,
+  "puncak": 0.013,
+  "prompt": "Huge iron fist slamming into stone floor, stones cracking, debris scattering"
+ },
+ "hindar_a": {
+  "arti": "menghindar cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.22,
+  "puncak": 0.106,
+  "prompt": "Very fast body dodge, quick cloth swish"
+ },
+ "hindar_b": {
+  "arti": "menghindar cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.16,
+  "puncak": 0.045,
+  "prompt": "Rapid sidestep, sharp light air whoosh with cloth flutter"
+ },
+ "cabut_pedang": {
+  "arti": "pedang dicabut pelan",
+  "kelompok": "gerak_benturan",
+  "lama": 1.2,
+  "puncak": 0.145,
+  "prompt": "Katana slowly drawn from its scabbard, long smooth clean metal slide ending in a bright ring"
+ },
+ "petir_bilah": {
+  "arti": "petir merambat di bilah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.75,
+  "puncak": 0.024,
+  "prompt": "Electricity crackling along a steel blade, sharp arcs and buzzing sparks"
+ },
+ "zirah_belah": {
+  "arti": "zirah terbelah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.52,
+  "puncak": 0.14,
+  "prompt": "Thick steel armor sliced in half, screeching metal cut then plates burst apart"
+ },
+ "besi_jatuh": {
+  "arti": "kepingan besi berjatuhan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.74,
+  "puncak": 0.226,
+  "prompt": "Several heavy iron plates falling and clattering on stone floor"
+ },
+ "sarung_masuk": {
+  "arti": "pedang masuk sarung",
+  "kelompok": "gerak_benturan",
+  "lama": 0.34,
+  "puncak": 0.057,
+  "prompt": "Katana sliding back into scabbard with a firm click"
+ },
+ "peti_goyang": {
+  "arti": "peti kayu diinjak",
+  "kelompok": "gerak_benturan",
+  "lama": 0.31,
+  "puncak": 0.008,
+  "prompt": "Foot kicking off wooden crates, crates thud and wobble"
+ },
+ "pipa_getar": {
+  "arti": "pipa bergetar",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.006,
+  "prompt": "Metal pipes rattling and vibrating on a wall as something heavy runs by"
+ },
+ "angin_lari": {
+  "arti": "angin saat berlari",
+  "kelompok": "gerak_benturan",
+  "lama": 1.15,
+  "puncak": 0.305,
+  "prompt": "Fast wind rushing past while sprinting, cloth flapping"
+ },
+ "napas_lari": {
+  "arti": "napas terengah",
+  "kelompok": "gerak_benturan",
+  "lama": 1.27,
+  "puncak": 0.057,
+  "prompt": "Young woman panting quickly while running, light breaths"
+ },
+ "kertas_balik": {
+  "arti": "roti diberikan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.44,
+  "puncak": 0.026,
+  "prompt": "Paper bag handed over, soft crumple"
+ },
+ "suasana_pabrik": {
+  "arti": "kota pabrik bekerja",
+  "kelompok": "gerak_benturan",
+  "lama": 14.0,
+  "puncak": 0,
+  "prompt": "Busy old steam factory town ambience, rhythmic pistons, distant hammers, soft steam hisses and gears turning"
+ },
+ "suasana_ramai": {
+  "arti": "keramaian warga",
+  "kelompok": "gerak_benturan",
+  "lama": 12.0,
+  "puncak": 0,
+  "prompt": "Quiet crowd of tired workers murmuring in a street, shuffling feet, unintelligible low voices"
+ },
+ "suasana_bengkel": {
+  "arti": "bengkel tempa sibuk",
+  "kelompok": "gerak_benturan",
+  "lama": 10.0,
+  "puncak": 0,
+  "prompt": "Busy blacksmith workshop, several hammers striking anvils at different rhythms, roaring forge fire and bellows"
+ },
+ "suasana_hangat": {
+  "arti": "kota mulai ramah",
+  "kelompok": "gerak_benturan",
+  "lama": 12.0,
+  "puncak": 0,
+  "prompt": "Peaceful small town street, people chatting softly, light laughter, gentle wind and a few birds"
+ },
+ "suasana_sepi": {
+  "arti": "angin sepi, latar menyambung",
+  "kelompok": "03_gerak",
+  "lama": 14.0,
+  "puncak": 0,
+  "prompt": "Quiet night wind across an empty village square, faint cloth flags flapping, no insects"
  }
 }

@@ -278,7 +278,9 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
         if nm not in SFX: raise SystemExit(f"SFX tidak dikenal: {nm}. Pilihan: {', '.join(SFX)}")
         x = SFX[nm](); i = int(max(0, t) * SR); n = min(len(x), N - i)
         if nm.startswith("ai_suasana_"):  # suasana kota berhenti saat suasana berikutnya mulai
-            n = min(n, int((min([q[0] for q in acara if q[1].startswith("ai_suasana_") and q[0] > t + .01] or [durasi]) - t) * SR)); h = min(int(.2 * SR), n // 3); x = x[:n].copy(); x[:h] *= np.linspace(0, 1, h); x[-h:] *= np.linspace(1, 0, h)
+            n = min(N - i, int((min([q[0] for q in acara if q[1].startswith("ai_suasana_") and q[0] > t + .01] or [durasi]) - t) * SR)); sl = min(int(1.2 * SR), len(x) // 4); w = np.linspace(0, 1, sl)
+            while len(x) < n: x0 = SFX[nm](); x = np.concatenate([x[:-sl], x[-sl:] * np.sqrt(1 - w) + x0[:sl] * np.sqrt(w), x0[sl:]])  # suasana pendek disambung halus sampai suasana berikutnya
+            h = min(int(.35 * SR), n // 3); x = x[:n].copy(); x[:h] *= np.linspace(0, 1, h); x[-h:] *= np.linspace(1, 0, h)
         if n > 0 and gelegar and PUKUL.search(nm): pk[i:i + n] += x[:n] * g(sfx_db) * gg
         elif n > 0: fx[i:i + n] += (x[:n] * g(sfx_db) * gg)[:, None]
     if gelegar and np.abs(pk).max() > 1e-3:  # jalur pukulan sendiri: nada rendah diberi harmonik supaya terdengar di speaker HP, bagian tajam diangkat, bunyi lain menyingkir

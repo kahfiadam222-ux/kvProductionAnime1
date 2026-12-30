@@ -19,7 +19,8 @@ n30=int(.03*SR); en=np.sqrt(np.mean(raw[:len(raw)//n30*n30].reshape(-1,n30)**2,1
 OFF=.15-max(0,(i0-2)*n30)/SR; x=np.concatenate([np.zeros(int(.15*SR),np.float32),rp]); FPS=12; L12=int(SR/FPS)
 E=np.array([np.sqrt(np.mean(x[i:i+L12]**2)) for i in range(0,len(x)-L12,L12)]); P95=np.percentile(E,95)
 for r in TL: r['a']=round(r['mulai']+OFF,2); r['z']=round(r['selesai']+OFF,2)
-T=lambda i:TL[i]['a']; Z=lambda i:TL[i]['z']; DURASI=round(TL[-1]['z']+1.6,2)
+BUKA=[r for r in TL if r['adegan'] in('kilas','buka')]; TU=[r for r in TL if r not in BUKA]
+T=lambda i:TU[i]['a']; Z=lambda i:TU[i]['z']; DURASI=round(TL[-1]['z']+1.6,2)
 def mulut(n):
     v=['0']*(int(DURASI*FPS)+24)
     for r in TL:
@@ -51,7 +52,8 @@ def cam(L,p,h,ke,fov,t=0,mr=0):
     else: e=L.w(ke[0],ke[2]); k.update(ke=[e[0],ke[1],e[1]],keTanah=1)
     if mr: k['miring']=mr
     return k
-adegan=[]; KATALOG={k:v['puncak'] for k,v in json.load(open('/tmp/claude-0/s/171780634141/scratchpad/sfxv3/katalog_baru.json')).items()}
+adegan=[]; KATALOG={k:v['puncak'] for k,v in json.load(open('/tmp/claude-0/s/171780634141/scratchpad/sfxv3/katalog_baru.json')).items()}; KATALOG.update({k:v['puncak'] for k,v in json.load(open('/tmp/claude-0/s/171780634141/scratchpad/sfxr/katalog_baru.json')).items()})
+AMB=[]
 KELABU=dict(gr=[1.04,.56,1,.55],grB=[.10,.13,.18],grT=[.95,.99,1.06]); DINGIN=dict(gr=[1.02,.66,1,.4],grB=[.08,.11,.18],grT=[.94,.98,1.08]); LAGA=dict(gr=[1.10,.80,1,.2],grB=[.10,.12,.22],grT=[.97,.99,1.06]); HANGAT=dict(gr=[1.10,1.0,1,.35],grB=[.05,.04,.03],grT=[1.10,1.02,.90])
 RONA=[KELABU]; BATAS=[]
 def D(t0,nama,jam,ak,L,kk,sfx=(),goyang=.12,**k):
@@ -72,29 +74,44 @@ lurus=lambda v,d,s=0:[[0,s],[round(d+.6,3),round(s+v*(d+.6),3),'lurus']]
 SED={'senyum':-.8,'alis':-.6}; HGT={'senyum':.8,'alis':-.1}
 def lk(p,**o): return [[0,p,'lembut',o]]
 # pose khusus
-ROTI={'hx':-4,'hy':44,'cd':.14,'kp':-.16,'kl':[-26,0],'kr':[24,0],'tl':[16,64],'tr':[30,84],'alis':-.4,'senyum':-.2}
+ROTI={'hx':-4,'hy':47,'cd':.12,'kp':-.10,'kl':[33,0],'kr':[37,0],'lurus':.6,'tl':[26,60],'tr':[34,72],'alis':-.4,'senyum':-.1,'mata':.95}
+DDK={'hx':-4,'hy':47,'cd':.24,'kp':-.28,'kl':[33,0],'kr':[37,0],'lurus':.6,'tl':[27,59],'tr':[28,59],'alis':-.7,'senyum':-.9,'mata':.8}
 BENGKEL={'hx':0,'hy':78,'cd':.22,'kp':-.04,'kl':[-20,0],'kr':[18,0],'tl':[40,92],'tr':[44,104],'alis':.5,'senyum':.1,'jl':'kepal'}
 JLN={'hx':0,'hy':84,'cd':.05,'kl':[-4,0],'kr':[5,0],'tl':[-6,18],'tr':[4,20],'alis':.3,'jl':'lemas','jr':'lemas'}
 SIAP={'hx':-4,'hy':74,'cd':.16,'mr':-.08,'pd':.28,'kl':[-28,0],'kr':[24,0],'tl':[4,96],'tr':[38,112],'kp':.04,'alis':.8,'jl':'kepal','jr':'kepal'}
-GAGANG={'tl':[18,92],'zl':12,'jl':'kepal'}
+GAGANG={'tl':[4,91],'zl':17,'jl':'genggam','el':[-.8,-.2,.5,.6]}
 exec(open(S+'adegan_a.py').read()); exec(open(S+'adegan_b.py').read())
 # ---- rakit ----
 adegan.sort(key=lambda a:a['mulai'])
+for t,n,g in AMB: a=[q for q in adegan if q['mulai']<=t+1e-6][-1]; a.setdefault('sfx',[]).append(dict(t=round(t-a['mulai'],3),n='ai_'+n,g=g))
+DIRI=dict(hy=86.5,kl=[-6,0],kr=[8,0],lurus=.5)
+for a in adegan:
+    if a.get('eps5') or a.get('gr')==LAGA: continue
+    for w in a['drone']['aktor']:
+        if w.get('pindah') or w.get('jalur') or w.get('siluet') or w.get('alat')=='w_palu' or 'mika_mem' in a['drone']['nama']: continue
+        w['laku']=[[k[0],k[1],k[2] if len(k)>2 else 'lembut',{**(k[3] if len(k)>3 else {}),**DIRI}] if k[1] in ('tegak','lesu','tegap','dengar','geleng','tengadah','kaget') else [k[0],{**k[1],**DIRI},*k[2:]] if isinstance(k[1],dict) and 79<k[1].get('hy',84)<86.4 and k[1].get('kl',[0,0])[1]==0 else k for k in w.get('laku') or [[0,'tegak']]]
+KG=0
+for i,a in enumerate(adegan):
+    if a.get('gr') is LAGA or a.get('gr')==LAGA: continue
+    for w in a['drone']['aktor']:
+        for k in w.get('laku') or []:
+            if k[0]>.15 and len(k)>2 and k[2]=='lembut' and a['mulai']+k[0]-KG>.8: KG=a['mulai']+k[0]; a.setdefault('sfx',[]).append(dict(t=round(max(0,k[0]-.1),3),n='ai_kain_gesek',g=.30))
 for i,a in enumerate(adegan):
     d=a['drone']; t0=a['mulai']; d['nama']=f"{i+1:02d}_"+re.sub(r'^\d+_','',d['nama']); J=[]
+    if a.pop('eps5',0): continue
     for w in d['aktor']:
         n=w.get('tokoh'); w.setdefault('di',w.get('jalur',[None])[0])
         if n in MULUT and w.pop('diam',0)==0:
             v=MULUT[n]; e=(adegan[i+1]['mulai'] if i+1<len(adegan) else DURASI)
             if any(r['s']==n and r['a']<e-.05 and r['z']>t0+.05 for r in TL): w['bicara']=dict(v=v,t0=round(-t0,3),fps=FPS)
         w.pop('diam',0)
-        if not any(q in a['drone']['nama'] for q in ('mika_kaget','kejar_','lompat_','jalan_buntu','menerjang','_tahan','_lenyap','_mendarat')): w.setdefault('raut','tenang')
+        if not any(q in a['drone']['nama'] for q in ('mika_kaget','kejar_','lompat_','jalan_buntu','menerjang','_tahan','_lenyap','_mendarat','hindar_')): w.setdefault('raut','tenang')
         for k in d['kamera']['kunci']:
             for u in (.2,.5,.8,1.0,1.1): J.append([round(k['p'][0]+(w['di'][0]-k['p'][0])*u,2),round(k['p'][2]+(w['di'][1]-k['p'][2])*u,2),.8])
     d['tanpaRumput']=d.get('tanpaRumput',[])+J
 nas=[dict(id=f'n{i}',teks=r['teks'],jeda=.25) for i,r in enumerate(TL)]
 ep=dict(nama='eps6',gaya='sinema',fps=60,durasi=DURASI,gayaSubtitle=dict(y=.845,ukuran=56),
-  musik=dict(bpm=88,fase=[[0,.35],[T(2),.2],[T(5),.3],[T(10),.42],[T(12),.5],[T(15),.22],[T(20),.14],[T(22),.7],[T(23),.95],[T(24),.45],[T(27),.35],[Z(27),.12],[T(28)-.6,.9],[T(29),.25],[T(31),.4],[T(32),.6],[T(33),.35]]),musikDb=-21,
+  musik=dict(bpm=88,fase=[[0,.18],[BUKA[2]['a']-.3,.5],[T(1),.35],[T(2),.2],[T(5),.3],[T(10),.42],[T(12),.5],[T(15),.22],[T(20),.14],[T(22),.7],[T(23),.95],[T(24),.45],[T(27),.35],[Z(27),.12],[Z(27)+2.0,.75],[Z(27)+6.2,.15],[T(28)-3.0,.9],[T(29),.25],[T(31),.4],[T(32),.6],[T(33),.35]]),musikDb=-21,
   sfxDb=-5,sfxAI=1,gelegar=.6,hidup=1,lincah=1,modern=1,mantap=.8,kaburGerak=1,lebur=.2,jumlahCek=60,tokoh=tokoh,naskah=nas,adegan=adegan)
 json.dump(ep,open(S+'eps6.json','w'),ensure_ascii=False,indent=1)
 B_=[]
@@ -102,4 +119,5 @@ for i,a in enumerate(adegan):
     dur=(adegan[i+1]['mulai'] if i+1<len(adegan) else DURASI)-a['mulai']; q=LIHAT.get(re.sub(r'^\d+_','',a['drone']['nama']),[.2,.85]); B_.append({**a['drone'],'fps':60,'dur':round(dur+.3,2),'lihat':[round(dur*u,3) for u in q]}); a['_d']=dur
 json.dump(dict(tokoh=tokoh,bidikan=B_),open(S+'lihat6.json','w'),ensure_ascii=False)
 json.dump({b['nama']:a['gr'] for a,b in zip(adegan,B_)},open(S+'rona6.json','w'))
+json.dump(ep,open(S+'eps6.json','w'),ensure_ascii=False,indent=1) if 0 else None
 print(len(adegan),'bidikan',DURASI,'dtk'); print(' '.join(f"{a['drone']['nama']}@{a['mulai']:.1f}({a['_d']:.1f})" for a in adegan))

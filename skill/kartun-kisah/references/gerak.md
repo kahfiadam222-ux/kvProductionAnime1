@@ -106,3 +106,19 @@ Untuk tokoh dan warga di adegan cerita. Satu pose berulang sepanjang adegan terl
 Semua tokoh bisa memakainya lewat `rangkai`: berjalan (10), tangan dan telapak (15), kaki dan badan (10), tarung tangan kosong (15). Nama ada di `GERAK50`. Untuk jalan, pasangkan dengan `jx` memakai laju di `LAJU` (m/dtk) supaya telapak tidak meluncur.
 
 Gerakan ini memakai `sikuHalus`, `bebasL`, dan `simpan` supaya siku tidak berbalik atau terlipat dan tangan tidak tersedot ke senjata. Sesudah menambah gerakan, jalankan `node scripts/periksa_gerak.mjs`, lalu lihat dengan `node scripts/lembar_gerak.mjs --out <folder>` atau `scripts/demo_gerak.mjs`.
+
+## Presisi kaki, benda, dan lawan bicara (revisi Eps 6)
+
+- **Kaki lurus ke depan:** `lurus` 0..1 di sendi. Lari memakai 1, jalan .8, duduk .6. Lutut dan telapak menghadap arah jalan, jadi kaki tidak melebar menyamping.
+- **Menarik gerobak:** alat kerja `gerobak` mode tarik. Penarik berdiri di antara dua gagang, tangan di tengah gagang (skala gerobak .75, `maju` -1.08, `samping` .0375, `arah` 180).
+- **Menempa:** landasan .60 m di depan badan, tangan kanan palu (`w_palu`), tangan kiri `tangApi` yang menjepit besi. Percikan dan bunyi dipasang di saat palu menyentuh besi.
+- **Mencabut katana:** `simpan=1` berarti pedang masih di pinggang; `cabut` (cm) menggeser pedang dan tangan kanan searah sarung (`pegang: gagangSarung`). Setelah ±70 cm ganti ke `simpan=0`, pedang pindah ke genggaman.
+- **Beli roti:** `lapakRoti` dengan tiang di belakang; roti dan `koin` berpindah tangan pada satu waktu yang sama.
+- **Mengobrol:** badan dua tokoh diputar ±42 sampai ±66 derajat saling berhadapan, wajah tetap terlihat kamera.
+- **Suasana menyambung:** bunyi `ai_suasana_*` diulang halus sampai suasana berikutnya, jadi cukup ditulis sekali per tempat.
+
+## Bobot, bekas, dan putaran pedang
+
+- **Bayangan kontak:** `engine/jelajah/pijakan.js` menaruh bayangan lembut di bawah tiap sepatu dan badan, juga di tempat teduh. Otomatis; matikan per bidikan dengan `kontak: 0`.
+- **Bekas benturan:** `bekas: [{jenis: 'retak' | 'gores', di: [x, z], r, t}]` menetap di lantai; ulangi di bidikan berikutnya dengan `t: -1`. `irisan` adalah garis tebasan sesaat di badan lawan (`naik` = tinggi, `sampai`).
+- **Memutar pedang:** `putar` (radian) di sendi memutar bilah di genggaman, dengan jejak lengkung tipis. Pakai kelipatan 2π, lalu pertahankan nilainya sampai pedang disarungkan. Tokoh harus menyamping ke kamera agar lingkarannya terlihat.

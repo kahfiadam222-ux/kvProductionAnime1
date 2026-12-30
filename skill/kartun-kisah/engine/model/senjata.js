@@ -18,6 +18,6 @@ export function pasangSenjata(A, d, nb, garis) {
 /** Pinggang Kenshin: dua katana bersarung (putih, Zoro) dan satu sarung kosong milik katana ungu yang sedang digenggam. */
 export function sabukModel(d, garis) {
   if (d.unsur !== 'petir' || !MODEL.katana_putih || !MODEL.katana_zoro) return null; const G = new T.Group();
-  [['katana_putih', 6.6], ['katana_zoro', 6.2], ['katana_ungu', 0]].forEach(([n, geser], i) => { const g = new T.Group(); g.add(buat(n + '_sarung', garis)); if (geser) { const p = buat(n, garis); p.rotation.y = PI; p.position.x = geser; p.userData.gagangPinggang = 1; g.add(p); } g.scale.setScalar(.94 - i * .03); g.position.set(-3 - i * 2.5, 1.5 - i * 4.4, -(16.5 + i * 1.6)); g.rotation.set(0, -.20 - i * .07, .30 + i * .15); G.add(g); });
+  [['katana_putih', 6.6], ['katana_zoro', 6.2], ['katana_ungu', 5.8]].forEach(([n, geser], i) => { const g = new T.Group(); g.add(buat(n + '_sarung', garis)); if (geser) { const p = buat(n, garis); p.rotation.y = PI; p.position.x = geser; p.userData.gagangPinggang = 1; g.add(p); if (n === 'katana_ungu') { p.visible = !d.senjata; G.userData.ungu = { p, x0: geser }; } } g.scale.setScalar(.94 - i * .03); g.position.set(-3 - i * 2.5, 1.5 - i * 4.4, -(16.5 + i * 1.6)); g.rotation.set(0, -.20 - i * .07, .30 + i * .15); G.add(g); });
   return G;
 }

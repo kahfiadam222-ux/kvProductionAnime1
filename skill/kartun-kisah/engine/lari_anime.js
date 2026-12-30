@@ -18,4 +18,4 @@ export const lariAnime = (f, gaya = 'sprint') => { const but = /_?ngebut$/.test(
   const ekor = (s) => { const w = sin(4 * PI * (f - .20) + s * .9); return [bx - 49 + 2 * w, by - 6 + 6.5 * w]; };
   const tangan = ninja ? { tl: ekor(0), tr: ekor(1), zl: 19, zr: 19, el: [-.3, .8, .5, .5], er: [-.3, .8, .5, .5], jl: 'lemas', jr: 'lemas', pd: -.16 * c }
     : { tl: ayun(cos(2 * PI * (f - .06))), tr: ayun(-cos(2 * PI * (f - .06))), zl: 14 - 4 * c, zr: 14 + 4 * c, el: [-.75, -.55, .45, 1], er: [-.75, -.55, .45, 1], jl: 'kepal', jr: 'kepal', pd: -.46 * c };
-  return pose({ hx, hy, cd, kp: (but ? .52 : .34) + .05 * d, mr: (ninja ? .05 : .09) * c, kr: langkah(f), kl: langkah(f + .5), alis: .8, mulut: ninja ? 0 : .25, ...tangan, ...(jenis === 'pedang' ? { th: 3.05 + .05 * sin(4 * PI * (f - .25)) } : {}) }); };
+  return pose({ hx, hy, cd, kp: (but ? .52 : .34) + .05 * d, mr: .02 * c, lurus: 1, kr: langkah(f), kl: langkah(f + .5), alis: .8, mulut: ninja ? 0 : .25, ...tangan, ...(jenis === 'pedang' ? { th: 3.05 + .05 * sin(4 * PI * (f - .25)) } : {}) }); };

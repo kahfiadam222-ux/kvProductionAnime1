@@ -36,19 +36,25 @@ export const PEGANGAN = {
   /** Roti sepotong dan kunci pas: digenggam satu tangan. */
   rotiGenggam: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.45, .55, .70).normalize(), r: 3.4 * (b.s ?? 1) } : null,
   kunciPas: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.72, .69, 0), r: 1.1 * (b.s ?? 1) } : null,
+  /** Gagang pedang di sarung pinggang kiri (Kenshin); tangan ikut keluar sejauh st.cabut cm. */
+  gagangSarung: (b, i, R, st) => { const s = st.cabut || 0; return i ? { p: V(R.H[0] - 4 + .778 * s, R.H[1] + .6 + .565 * s, -18.3 + .275 * s), G: V(.778, .565, .275).normalize().multiplyScalar(-1), r: 1.7 } : null; },
+  /** Tang api: menjepit besi membara di landasan. */
+  tangApi: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(...(b.ke || [.86, -.08, .50])).normalize(), r: 1.3 } : null,
+  koin: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(0, 0, 1), r: .9 } : null,
   obor: (b, i, R, st, t, P) => i === (b.tangan === 'kiri' ? 0 : 1) ? { p: P, G: V(.16, .987, 0), r: 3 * (b.s ?? 1) } : null,
 };
 /** Pekerjaan yang tangannya memegang benda dunia. */
 const KERJA_PEGANG = {
   pikul: (i) => i ? { p: V(27, 143, 13), G: V(1, 0, 0), r: 2.2 } : null,
-  gerobak: (i, o) => ({ p: V(((o.gagang ?? 2.12) - 1.72) * 100, 82, (i ? 1 : -1) * 15), G: V(0, 0, i ? -1 : 1), r: 2.3 }),
+  /** tarik: berdiri di antara dua gagang samping gerobak beratap (pasangkan dengan benda gerobak maju -1.08, samping .0375, s .75, arah 180); badan besar ikut dihitung. */
+  gerobak: (i, o, z = 1) => o.tarik ? { p: V(12 / z, (o.tarik.y ?? 103) / z, (i ? 1 : -1) * (o.tarik.z ?? 36.5) / z), G: V(.983, .182, 0), r: 2.8 } : ({ p: V(((o.gagang ?? 2.12) - 1.72) * 100, 82, (i ? 1 : -1) * 15), G: V(0, 0, i ? -1 : 1), r: 2.3 }),
 };
 /** Pengatur tangan satu tokoh, dipasang ke Tubuh3D sebagai p.tanganHidup. */
 export function tanganHidup(w, o, benih = 1) { const L = [].concat(o.pegang || []), rd = (k) => { const x = sin(benih * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, alat = w.p.d.senjata, rAlat = TEBAL[alat] ?? 1.7, ada = (b, t) => t >= (b.dari ?? -1) && t <= (b.sampai ?? 1e9);
   const H = { laju: [V(), V()], tebal: [1.7, 1.7],
     /** Dipanggil sebelum atur3: mencatat laju tiap tangan terhadap kepala, supaya pergelangan tertinggal sedikit di belakang gerak lengan. */
     siapkan(t, st) { const p = w.p, d = .07, A = p.rangka(st), B = p.rangka(w.st(t - d)); for (const i of [0, 1]) { const n = i ? 'tr' : 'tl'; H.laju[i].set((A[n][0] - A.kep[0] - B[n][0] + B.kep[0]) / d, (A[n][1] - A.kep[1] - B[n][1] + B.kep[1]) / d, 0); } if (o.kerja === 'cangkul' && !o.laku) { st.zr = 21; st.zl = 17; } /* gagang lewat di samping badan, tidak menembus baju */ if (o.kerja === 'pikul' && !o.laku) { const s = sin(t * 6 + benih); st.tl = [3 + 11 * s, 80 + 2 * abs(s)]; } },
-    pegangan(i, R, st, t, P) { for (const b of L) if (PEGANGAN[b.jenis]) { const m = min(halus(b.dari ?? -9, (b.dari ?? -9) + .12, t), 1 - halus((b.sampai ?? 1e9) - .02, (b.sampai ?? 1e9) + .16, t)); if (m <= 0) continue; const q = PEGANGAN[b.jenis](b, i, R, st, t, P.clone()); if (q) return { ...q, w: m }; } const k = !o.laku && KERJA_PEGANG[o.kerja]?.(i, o); return k ? { ...k, w: 1 } : null; },
+    pegangan(i, R, st, t, P) { for (const b of L) if (PEGANGAN[b.jenis]) { const m = min(halus(b.dari ?? -9, (b.dari ?? -9) + .12, t), 1 - halus((b.sampai ?? 1e9) - .02, (b.sampai ?? 1e9) + .16, t)); if (m <= 0) continue; const q = PEGANGAN[b.jenis](b, i, R, st, t, P.clone()); if (q) return { ...q, w: m }; } const k = !o.laku && KERJA_PEGANG[o.kerja]?.(i, o, w.p.z || 1); return k ? { ...k, w: 1 } : null; },
     /** Tebal gagang di tangan i, satuan tangan. */
     r: (PG, z) => (PG?.r ?? rAlat) / z,
     titik: (PG, z) => titikGagang((PG?.r ?? rAlat) / z),
