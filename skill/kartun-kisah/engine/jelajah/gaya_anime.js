@@ -6,6 +6,8 @@ const { floor, min } = Math, F = 24;
 /** Pose ditahan, melesat paling lama 5 bingkai, lalu ditahan lagi. Bagian 'cepat', 'lurus', dan gerak yang sudah rapat tidak diubah. */
 export const geserAnime = (J, t) => { for (let i = 1; i < J.length; i++) if (t < J[i][0]) { const a = J[i - 1][0], l = J[i][0] - a; if (t < a || l < .25 || J[i][2] === 'cepat' || J[i][2] === 'lurus') return t; const m = min(.21, l * .5), p = (l - m) / 2, x = t - a, u = x < p ? .05 * x / p : x < p + m ? .05 + .90 * (1 - (1 - (x - p) / m) ** 2) : .95 + .05 * (x - p - m) / p; return a + u * l; } return t; };
 export const pasAnime = (t, n) => floor(t * F / n + 1e-4) * n / F;
+/** Lama tahan pose per bagian: S.irama [[t0, t1, n], ...] (n = 1: 24 gambar/dtk, 2: 12, 3: 8, 4-6: diam). Hitungan mulai lagi di tiap batas supaya pose tidak pernah mundur. */
+export const pasIrama = (t, n, I = []) => { let a = 0; for (const [m, b, k] of I) { if (t >= m - 1e-4 && t < b - 1e-4) { a = m; n = k; break; } if (t >= b - 1e-4) a = Math.max(a, b); } return a + pasAnime(t - a, n); };
 /** Benturan yang membekukan gerak: S.henti [[detik, bingkai], ...]; bila kosong diambil dari S.guncang yang cukup kuat. */
 export const daftarHenti = (S) => (S.henti || (S.guncang || []).filter((g) => g[2] >= .06).map((g) => [g[0], g[2] >= .08 ? 4 : 3])).map(([t, n]) => [t, n / F]).sort((a, b) => a[0] - b[0]);
 /** Detik layar -> [detik gerak, sedang beku, batas bawah]. Setelah beku, gerak mengejar dalam 4 bingkai supaya tetap pas dengan suara. */

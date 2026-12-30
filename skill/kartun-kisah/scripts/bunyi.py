@@ -273,7 +273,7 @@ def campur(vo, acara, durasi, musik_db=-19, sfx_db=-9, lagu=None, ruang=0, manta
         mus = mus * tk[:len(mus), None]
     s = np.zeros((N, 2), np.float32); s[:len(mus)] += mus; s += v[:, None]
     pisah = ruang or gelegar; fx = np.zeros((N, 2)) if pisah else s
-    pk = np.zeros(N); PUKUL = re.compile(r'hantam|gelegar|tonjok|tanah_retak|ai_(renyah|pukul|boom|dahsyat|puing|sayat|palu_hantam|tendang|uppercut|dentam|mendarat_kuat|hantam_pamungkas|roh_\w+_serang)')
+    pk = np.zeros(N); PUKUL = re.compile(r'hantam|gelegar|tonjok|tanah_retak|ai_(renyah|pukul|boom|dahsyat|puing|sayat|palu_hantam|tendang|uppercut|tangkis_lengan|bilah_cakar|tebas_kilat|dentam|mendarat_kuat|hantam_pamungkas|roh_\w+_serang)')
     for t, nm, gg in acara:
         if nm not in SFX: raise SystemExit(f"SFX tidak dikenal: {nm}. Pilihan: {', '.join(SFX)}")
         x = SFX[nm](); i = int(max(0, t) * SR); n = min(len(x), N - i)

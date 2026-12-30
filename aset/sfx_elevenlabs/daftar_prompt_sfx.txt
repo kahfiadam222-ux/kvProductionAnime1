@@ -334,122 +334,173 @@ Lightning fast blade cut impact, very crisp steel slice and a crunchy hit, dry, 
 
 == GERAK DAN BENTURAN KERING (disusun berlapis, tanpa gema; pembuat: alat/sfx/kering) ==
 
-Satu tapak lari di batu  |  tapak_lari_1  |  0.05 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only
+Tapak lari di batu  |  tapak_lari_1  |  0.24 detik
+A single quick running footstep, soft boot sole landing on old stone paving
 
-Satu tapak lari di batu  |  tapak_lari_2  |  0.05 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only
+Tapak lari di batu  |  tapak_lari_2  |  0.3 detik
+A single sprinting footstep, leather boot pushing off gritty stone
 
-Satu tapak lari di tanah  |  tapak_lari_3  |  0.07 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only + Rock and gravel crushed in a tight fist, crispy crunch, short
+Tapak lari di batu  |  tapak_lari_3  |  0.25 detik
+One light fast footstep of a ninja running on stone, a little grit
 
-Satu tapak lari di tanah  |  tapak_lari_4  |  0.05 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only
+Tapak lari di batu  |  tapak_lari_4  |  0.27 detik
+One firm running footstep on flagstone with a small scuff
 
-Lari cepat beruntun  |  lari_tanah  |  1.8 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only + Rock and gravel crushed in a tight fist, crispy crunch, short
+Lari cepat beruntun  |  lari_tanah  |  1.78 detik
+A person sprinting past on stone paving, fast even footsteps, light clothing movement
 
-Langkah di lantai kayu  |  langkah_kayu  |  1.58 detik
-One firm shoe step on a wooden plank, solid knock, one step only
+Langkah di lantai kayu  |  langkah_kayu  |  1.57 detik
+Slow calm footsteps in boots on an old wooden floor
 
-Lompatan kuat  |  lompat  |  0.26 detik
-One running sneaker step on stone pavement, snappy sole tap with grit, one step only + One firm shoe step on a wooden plank, solid knock, one step only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One heavy leather coat snapped hard, thick cloth whip flap, one flap only
+Tolakan lompat  |  lompat  |  0.48 detik
+A fighter kicks off the stone ground and leaps, quick foot scrape followed by cloth rushing upward
 
-Mendarat keras  |  mendarat_kuat  |  0.27 detik
-One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Small stone chips scattering on concrete, crisp clicks, short
+Mendarat keras  |  mendarat_kuat  |  0.23 detik
+A heavy person lands from a high jump in boots on stone, solid thud with grit scattering
 
-Kaki terseret mengerem  |  seret_kaki  |  0.45 detik
-Shoes skidding hard on gritty concrete, aggressive scraping friction, short + Small stone chips scattering on concrete, crisp clicks, short
+Kaki terseret mengerem  |  seret_kaki  |  0.71 detik
+Boots sliding to a hard stop on gritty stone paving
 
-Jubah berkibar  |  jubah_kibas  |  0.38 detik
-One heavy leather coat snapped hard, thick cloth whip flap, one flap only
+Jubah berkibar  |  jubah_kibas  |  0.31 detik
+A heavy long coat flaps twice as someone turns fast
 
-Desing halus  |  wus_lembut  |  0.21 detik
-One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + Fast sinister breathy air hiss swiping past, sharp, short
+Gerak badan cepat  |  wus_lembut  |  0.23 detik
+A person ducks fast, heavy coat fabric whipping through the air
 
-Desing sangat cepat  |  wus_cambuk  |  0.15 detik
-One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + One vicious leather whip crack snap, razor sharp, one hit only
+Ayunan sangat cepat  |  wus_cambuk  |  0.19 detik
+A leg swings past at extreme speed, one short aggressive air swoosh
 
-Melesat dalam sekejap  |  lesat  |  0.25 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only + One firm shoe step on a wooden plank, solid knock, one step only
+Melesat  |  lesat  |  0.44 detik
+A warrior dashes forward in a burst, foot push then a tight rush of wind
 
-Waktu kembali cepat  |  balik_cepat  |  0.3 detik
-Anime dash burst, sudden violent compressed air jet blast, fast and short + Fast sinister breathy air hiss swiping past, sharp, short + One vicious leather whip crack snap, razor sharp, one hit only
+Waktu kembali cepat  |  balik_cepat  |  0.21 detik
+Short reversed rush of air ending abruptly
 
-Lenyap seketika  |  kelebat_lenyap  |  0.13 detik
-Anime dash burst, sudden violent compressed air jet blast, fast and short + One vicious leather whip crack snap, razor sharp, one hit only
+Lenyap seketika  |  kelebat_lenyap  |  0.37 detik
+A ninja vanishes, very short gust and a small puff of dust
 
-Muncul di titik lain  |  kelebat_muncul  |  0.17 detik
-One vicious leather whip crack snap, razor sharp, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One firm shoe step on a wooden plank, solid knock, one step only
+Muncul di titik lain  |  kelebat_muncul  |  0.12 detik
+A ninja lands out of nowhere, tiny gust and a light foot tap
 
-Pindah sekejap dengan petir  |  kelebat_petir  |  0.24 detik
-One aggressive electric arc zap, crackling plasma snap, short + One vicious leather whip crack snap, razor sharp, one hit only + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only
+Pindah dengan petir  |  kelebat_petir  |  0.64 detik
+A swordsman darts forward with electricity, brief crackling arc and rushing air
 
-Pindah lewat cermin  |  kelebat_kaca  |  0.19 detik
-One thin glass pane snapped, sharp bright crack, short + One super fast thin bamboo stick swish cutting the air, aggressive, one swing only
+Pindah lewat cermin  |  kelebat_kaca  |  0.52 detik
+Thin sheet of glass splinters as something passes through, delicate and fast
 
-Pindah lewat bayangan  |  kelebat_bayang  |  0.28 detik
-Fast sinister breathy air hiss swiping past, sharp, short + One fast heavy staff swing whoosh, strong aggressive air, one swing only
+Bayangan menerjang  |  kelebat_bayang  |  0.57 detik
+A dark smoky creature lunges forward, breathy hiss and dense rush of air
 
-Pukulan tinju padat  |  tonjok  |  0.1 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only
+Pukulan padat  |  tonjok  |  0.17 detik
+A bare knuckle punch to the chest, dense and punchy
 
-Tendangan mengenai badan  |  tendang  |  0.14 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One vicious leather whip crack snap, razor sharp, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only
+Tendangan mengenai badan  |  tendang  |  0.29 detik
+A powerful flying kick slams into a chest, big hard smack with heavy body thud
 
-Pukulan ke atas  |  uppercut  |  0.22 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + Anime dash burst, sudden violent compressed air jet blast, fast and short
+Pukulan ke atas  |  uppercut  |  0.19 detik
+A brutal uppercut connects under the chin, hard crack and thump
 
-Pukulan tajam padat  |  pukul_tajam_1  |  0.08 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only
+Pukulan cepat  |  pukul_tajam_1  |  0.36 detik
+One snappy martial arts film punch impact
 
-Pukulan tajam meledak  |  pukul_tajam_2  |  0.14 detik
-One vicious leather whip crack snap, razor sharp, one hit only + One brutal kung fu movie slap hit, loud snappy smack, one hit only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only
+Pukulan keras  |  pukul_tajam_2  |  0.31 detik
+One heavy martial arts film punch impact, meaty and sharp
 
-Tendangan tajam  |  pukul_tajam_3  |  0.09 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only
+Tendangan tajam  |  pukul_tajam_3  |  0.24 detik
+One loud roundhouse kick smacking hard on a heavy leather punching bag, sharp slap
 
-Badan terpental dan jatuh  |  terpental  |  0.94 detik
-Anime dash burst, sudden violent compressed air jet blast, fast and short + Body tumbling hard over concrete, several tight thuds and cloth scrapes + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + Shoes skidding hard on gritty concrete, aggressive scraping friction, short
+Badan terlempar dan terseret  |  terpental  |  0.56 detik
+A body hits stone ground on its back and slides, thud, cloth and grit scraping to a stop
 
-Retak renyah tajam  |  renyah_1  |  0.07 detik
-One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only
+Batu retak  |  renyah_1  |  0.29 detik
+A paving stone cracks in two
 
-Retak renyah berlapis  |  renyah_2  |  0.15 detik
-One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short
+Kayu dan batu patah  |  renyah_2  |  0.33 detik
+A wooden crate smashes against stone, short splintering crunch
 
-Patahan keras  |  renyah_3  |  0.08 detik
-One thin glass pane snapped, sharp bright crack, short + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + One firm shoe step on a wooden plank, solid knock, one step only
+Patahan keras  |  renyah_3  |  0.31 detik
+A thick dry branch snaps in half
 
-Kerikil remuk  |  renyah_4  |  0.2 detik
-Rock and gravel crushed in a tight fist, crispy crunch, short + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + Small stone chips scattering on concrete, crisp clicks, short
+Kerikil remuk  |  renyah_4  |  0.25 detik
+Stones crushed under a heavy stomp
 
-Dentuman benturan  |  dentam  |  0.21 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One vicious leather whip crack snap, razor sharp, one hit only
+Dentuman puncak  |  dentam  |  0.37 detik
+A massive punchy impact, tight deep boom with a hard attack that stops quickly
 
-Dentuman menggelegar  |  boom_1  |  0.24 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only
+Dentuman menggelegar  |  boom_1  |  0.61 detik
+A close powerful explosion, hard blast with debris, short
 
-Dentuman meriam  |  boom_2  |  0.23 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only
+Dentuman meriam  |  boom_2  |  0.57 detik
+A cannon fires once at close range, short hard blast
 
-Dentuman tanah  |  boom_3  |  0.44 detik
-One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short + Small stone chips scattering on concrete, crisp clicks, short
+Tanah dihantam  |  boom_3  |  0.55 detik
+A giant hammer smashes the ground, stone bursting apart
 
-Dentuman petir  |  boom_4  |  0.26 detik
-One aggressive electric arc zap, crackling plasma snap, short + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only
+Petir menyambar  |  boom_4  |  0.99 detik
+Lightning strikes very close, tearing electric crack, short
 
-Ledakan pamungkas  |  dahsyat_1  |  0.58 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One aggressive electric arc zap, crackling plasma snap, short + Small stone chips scattering on concrete, crisp clicks, short
+Ledakan pamungkas  |  dahsyat_1  |  1.13 detik
+Huge explosion very close, violent blast then crackling debris falling
 
-Hantaman tanah hancur  |  dahsyat_2  |  0.59 detik
-One concrete slab smashed by a sledgehammer, crunchy gritty break, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Rock and gravel crushed in a tight fist, crispy crunch, short + One extremely sharp dry crack snap, thick wood stick and celery breaking, bright, one hit only + Small stone chips scattering on concrete, crisp clicks, short
+Tanah hancur  |  dahsyat_2  |  0.75 detik
+The ground bursts open, massive rock impact and rubble falling
 
-Hantaman pamungkas  |  hantam_pamungkas  |  0.35 detik
-One brutal kung fu movie slap hit, loud snappy smack, one hit only + One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One firm shoe step on a wooden plank, solid knock, one step only + One vicious leather whip crack snap, razor sharp, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short
+Hantaman pamungkas  |  hantam_pamungkas  |  0.69 detik
+The final blow of a fight, colossal hard hit with a short blast of air
 
-Gelombang kejut meluas  |  gelombang_kejut  |  0.36 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One tight punchy sub bass kick drum hit, short and hard, one hit only + Anime dash burst, sudden violent compressed air jet blast, fast and short + One fast heavy staff swing whoosh, strong aggressive air, one swing only
+Gelombang kejut  |  gelombang_kejut  |  0.67 detik
+A blast wave slams outward, hard air thump and dust rushing away
 
-Judul muncul  |  hentak_judul  |  0.22 detik
-One tight firecracker shotgun blast, punchy and violent, very short, one shot only + One firm shoe step on a wooden plank, solid knock, one step only + One tight punchy sub bass kick drum hit, short and hard, one hit only + One thin glass pane snapped, sharp bright crack, short
+Judul muncul  |  hentak_judul  |  0.55 detik
+One very loud deep cinematic drum hit, hard attack, muted at once
+
+
+== GERAK LAGA BARU (Sound Effects v3) ==
+
+Jab ke perut  |  pukul_jab  |  0.18 detik
+A fast fist jab lands in the stomach, tight thump on clothing, realistic martial arts hit
+
+Pukulan silang  |  pukul_silang  |  0.17 detik
+A hard cross punch lands on the jaw, sharp smack with a solid body thump
+
+Tangkisan lengan  |  tangkis_lengan  |  0.17 detik
+A strong punch is blocked by a forearm, hard slap of flesh and bone with leather sleeve
+
+Kuda-kuda  |  tapak_geser  |  0.47 detik
+A fighter shifts into a wide stance, boot sole scraping firmly on stone
+
+Tangan mengepal  |  kepal  |  0.57 detik
+Leather glove creaking loudly as a hand squeezes into a tight fist
+
+Bayangan menggeram  |  bayang_geram  |  0.78 detik
+A low menacing breathy growl of a shadow creature, close
+
+Bayangan kesakitan  |  bayang_erang  |  0.8 detik
+A shadow creature is hurt, short raspy ghostly cry
+
+Cakar menyabet  |  cakar_sabet  |  0.45 detik
+Large claws slash through the air just missing, sharp fast swipe
+
+Menggenggam pedang  |  genggam_pedang  |  0.29 detik
+A hand closes on a katana hilt, small wooden and metal click, then the blade slides out slightly
+
+Pedang diayun  |  bilah_ayun  |  0.29 detik
+A katana cuts through the air once, clean thin whistle
+
+Pedang beradu cakar  |  bilah_cakar  |  0.35 detik
+A steel katana clashes hard against thick claws, bright metal clang with a hard hit
+
+Bilah saling menekan  |  gesek_bilah  |  0.52 detik
+A sword blade grinds against claws under pressure, tense metal scraping
+
+Tebasan sekejap  |  tebas_kilat  |  0.41 detik
+One lightning fast katana slash cutting clean through a body, razor sharp slice with steel ring
+
+Bayangan pecah jadi asap  |  asap_pecah  |  0.99 detik
+A smoke creature bursts apart, deep airy puff and ash scattering in the wind
+
+Napas lelah  |  napas  |  0.76 detik
+A young man breathing out after a hard fight, quiet tired exhale, close
+
+Angin malam sepi  |  angin_malam  |  14.0 detik
+Quiet night wind across an empty village square, faint cloth flags flapping, no insects
