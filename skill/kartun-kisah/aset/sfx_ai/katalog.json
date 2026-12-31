@@ -1874,5 +1874,75 @@
   "lama": 0.5,
   "puncak": 0.111,
   "prompt": "rekaman kiriman 71.07s"
+ },
+ "besi_langkah0": {
+  "arti": "langkah zirah besi berat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.005,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah0_j": {
+  "arti": "langkah zirah besi berat (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.005,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah1": {
+  "arti": "langkah zirah besi berat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.006,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah1_j": {
+  "arti": "langkah zirah besi berat (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.006,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah2": {
+  "arti": "langkah zirah besi berat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.006,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah2_j": {
+  "arti": "langkah zirah besi berat (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.006,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah3": {
+  "arti": "langkah zirah besi berat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.007,
+  "prompt": "rakitan besi.py"
+ },
+ "besi_langkah3_j": {
+  "arti": "langkah zirah besi berat (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.007,
+  "prompt": "rakitan besi.py"
+ },
+ "dahsyat_petir_sambar": {
+  "arti": "sambaran petir",
+  "kelompok": "gerak_benturan",
+  "lama": 1.2,
+  "puncak": 0.005,
+  "prompt": "rakitan besi.py"
+ },
+ "kirim_petir_muat": {
+  "arti": "muatan petir berderak menguat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.75,
+  "puncak": 0.614,
+  "prompt": "rakitan besi.py"
  }
 }

@@ -27,9 +27,35 @@ for n in ZIRAH+('kirim_mendarat',): jauh(n)
 TEPAT={('cabut_pedang',125.5):(125.76,'puncak'),('wus_cambuk',127.2):(127.18,'puncak'),('wus_cambuk',128.4):(128.42,'puncak'),('wus_cambuk',129.8):(129.74,'puncak'),
 ('hantam_lantai',129.9):(129.9,'serang'),('tebas_kilat',134.1):(134.12,'serang'),('hantam_pamungkas',135.5):(135.66,'serang'),('zirah_belah',135.5):(135.68,'serang'),('renyah_3',135.6):(135.7,'serang'),
 ('kelebat_petir',133.7):(133.76,'serang'),('sarung_masuk',137.6):(137.76,'puncak')}
+
+def langkah_besi(sfx):
+    """Langkah penjaga dihitung dari rumus gerak mesin: lari menapak tiap 1,3 m, jalan tiap 0,55 m."""
+    out=[]; k=0; catat=[]
+    for a in A:
+        t0=float(a['mulai']); d=a.get('drone') or {}
+        g=[q for q in d.get('aktor',[]) if q['nama']=='penjaga' and q.get('pindah')]
+        if not (100<t0<133) or not g: continue
+        p=g[0]['pindah']; u=np.arange(0,d['dur'],1/240); x=np.interp(u,[q[0] for q in p],[q[1] for q in p]); s=np.concatenate([[0],np.cumsum(np.abs(np.diff(x)))])
+        v=abs(p[-1][1]-p[0][1])/max(.01,p[-1][0]-p[0][0])
+        if any(len(q)>2 and q[2]=='cepat' for q in p) and d['dur']<1.2: T_=[.34]          # terjang: satu hentakan saat mendarat
+        else:
+            awal,jarak_=(1.3,1.3) if v>1.8 else (.275,.55)
+            T_=[float(u[np.argmax(s>=m)]) for m in np.arange(awal,s[-1],jarak_)]
+        for q in T_: out.append(t0+q)
+        catat.append((round(t0,1),'lari' if v>1.8 else 'jalan',[round(t0+q,2) for q in T_]))
+    print('langkah',catat); return out
 def ganti(sfx):
     zt=[t for t,nm,g in sfx if 'zirah_' in nm]
     out=[]; n=0; log=[]
+    buang=('zirah_derit','zirah_langkah_a','zirah_langkah_b','uap_desis','dentam','petir_bilah','kelebat_petir')
+    penjaga=lambda t: any(x-.6<t<x+.6 for x in zt)
+    lama=[(t,nm[3:] if nm.startswith('ai_') else nm) for t,nm,g in sfx]
+    sfx=[(t,nm,g) for (t,nm,g),(tt,b) in zip(sfx,lama) if not (100.7<t<138.8 and (b in buang or (b=='mendarat_kuat' and (t<101.9 or 109<t<110.6 or 132.4<t<132.8))))]
+    tapak=[(t,.4 if t>111.1 else 1.0) for t in langkah_besi(sfx)]+[(t,.3) for t in (105.9,106.3,107.3,108.9)]   # penjaga di luar layar: samar
+    for i,(t,k) in enumerate(sorted(tapak)):
+        d=jarak(t); f=1.0 if d is None else max(.16,min(1.15,(3.6/d)**1.2)); suf='_j' if (k<1 or (d or 0)>6) else ''
+        out.append((round(t-serang(f'besi_langkah{i%4}'),3),f'ai_besi_langkah{i%4}{suf}',round(1.1*f*k,3)))
+    out.append((133.1,'ai_kirim_petir_muat',.8)); out.append((round(133.83-serang('dahsyat_petir_sambar'),3),'ai_dahsyat_petir_sambar',1.3))
     for t,nm,g in sorted(sfx):
         b=nm[3:] if nm.startswith('ai_') else nm
         if not (100.7<t<138.8 and b in T): out.append((t,nm,g)); continue
