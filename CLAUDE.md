@@ -4,6 +4,13 @@ Setiap kali membuat, merevisi, atau merender episode/video di repository ini, pa
 1. **`kartun-kisah`** (`skill/kartun-kisah/SKILL.md` + `skill/kartun-kisah/references/sinematografi-laga-anti-drone.md`)
 2. **`cinematic-3d-combat-director`** (`.claude/skills/cinematic-3d-combat-director/SKILL.md`)
 
+## ATURAN MUTLAK: tangan dan lengan (berlaku untuk semua aset, mengalahkan aturan lain)
+
+- Lengan selalu satu rangkaian utuh: bahu → siku → pergelangan → telapak. Dilarang lengan bawah tampak seperti batang putih yang lepas, menembus dada, atau mencuat menyamping dari badan.
+- Saat menarik atau mendorong gerobak (dan memegang gagang apa pun): tangan turun alami dari bahu ke gagang di samping badan, setinggi pinggang, siku sedikit tekuk; lengan baju mengikuti arah lengan, tidak terlipat di depan dada.
+- Kalau gagang tidak terjangkau dengan posisi alami, pindahkan gagang atau posisi tokohnya, bukan memaksa lengannya.
+- Wajib diperiksa dari bingkai diam (depan dan tiga perempat) sebelum render penuh. Contoh yang dilarang: penarik gerobak Eps 6 di menit 2:37.
+
 ## 6 Hukum Wajib Setiap Episode Baru
 
 1. **Anti-Full-Drone & Anti-Ubun-Ubun**:

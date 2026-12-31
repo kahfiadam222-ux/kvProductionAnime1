@@ -1,4 +1,12 @@
 STANDAR KUALITAS ANIMASI ANIME
+
+## ATURAN MUTLAK: tangan dan lengan (berlaku untuk semua aset, mengalahkan aturan lain)
+
+- Lengan selalu satu rangkaian utuh: bahu → siku → pergelangan → telapak. Dilarang lengan bawah tampak seperti batang putih yang lepas, menembus dada, atau mencuat menyamping dari badan.
+- Saat menarik atau mendorong gerobak (dan memegang gagang apa pun): tangan turun alami dari bahu ke gagang di samping badan, setinggi pinggang, siku sedikit tekuk; lengan baju mengikuti arah lengan, tidak terlipat di depan dada.
+- Kalau gagang tidak terjangkau dengan posisi alami, pindahkan gagang atau posisi tokohnya, bukan memaksa lengannya.
+- Wajib diperiksa dari bingkai diam (depan dan tiga perempat) sebelum render penuh. Contoh yang dilarang: penarik gerobak Eps 6 di menit 2:37.
+
 Ini adalah aturan tetap untuk menyempurnakan animasi saya, bukan perintah membuat video. Jangan membuat apa pun hanya karena membaca teks ini. Simpan sebagai standar, lalu terapkan setiap kali saya meminta animasi dibuat, diperbaiki, atau dinilai.
 
 CARA MENERAPKAN
