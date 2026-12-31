@@ -1944,5 +1944,33 @@
   "lama": 0.75,
   "puncak": 0.614,
   "prompt": "rakitan besi.py"
+ },
+ "mika_lompat": {
+  "arti": "A young woman springs into a jump: one quick boot push off s",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.089,
+  "prompt": "A young woman springs into a jump: one quick boot push off stone and a light rush of jacket fabric. Natural realistic foley, close, dry, no reverb, no music, no voices, no metal."
+ },
+ "mika_darat": {
+  "arti": "A light person lands from a jump on brick pavement in leathe",
+  "kelompok": "gerak_benturan",
+  "lama": 0.57,
+  "puncak": 0.048,
+  "prompt": "A light person lands from a jump on brick pavement in leather boots: one soft solid thud with a little grit. Natural realistic foley, close, dry, no reverb, no music, no voices, no metal."
+ },
+ "mika_seret": {
+  "arti": "Leather boots skidding to a sudden stop on dusty brick pavem",
+  "kelompok": "gerak_benturan",
+  "lama": 0.75,
+  "puncak": 0.008,
+  "prompt": "Leather boots skidding to a sudden stop on dusty brick pavement, short gritty scuff that fades. Natural realistic foley, close, dry, no reverb, no music, no voices, no metal."
+ },
+ "mika_balik": {
+  "arti": "A person quickly turns around: a soft jacket swish and one s",
+  "kelompok": "gerak_benturan",
+  "lama": 0.46,
+  "puncak": 0.217,
+  "prompt": "A person quickly turns around: a soft jacket swish and one small boot scuff. Natural realistic foley, close, dry, no reverb, no music, no voices, no metal."
  }
 }

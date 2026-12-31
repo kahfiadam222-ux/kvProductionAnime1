@@ -76,6 +76,9 @@ def ganti(sfx):
             d=jarak(t); f=.35 if d is None else max(.16,min(1.15,(3.6/d)**1.2)); gg*=f; log.append((round(t,1),baru[6:],None if d is None else round(d,1),round(f,2)))
             if d is None or d>6: baru+='_j'
         out.append((round(max(0,w),3),'ai_'+baru,gg)); n+=1
+    # momen Mika lompat - buntu: bunyi sepatu wajar, tanpa logam
+    out=[(t,n,g) for t,n,g in out if not (105.8<t<109.2 and any(k in n for k in ('besi_langkah','tajam_lompat','tajam_peti','kirim_mendarat','tajam_seret','dahsyat_k_bata','tajam_jubah')))]
+    out+=[(round(w-serang(n),3),'ai_'+n,g) for n,w,g in (('mika_lompat',106.35,.75),('mika_darat',106.9,.9),('mika_seret',108.02,.8),('mika_balik',108.52,.55))]
     out.append((123.6,'ai_kirim_dengung',.55)); print('diganti',n); print('zirah (detik,bunyi,jarak m,kekuatan):',log); return out
     
 
