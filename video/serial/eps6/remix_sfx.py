@@ -82,7 +82,7 @@ def ganti(sfx):
 def LAGU(asli):   # musik ElevenLabs menggantikan musik bawaan, dengan tingkat keras yang sama
     T_=np.load(S+'/musik/lagu.npy')[:len(asli)].astype(np.float32); T_=np.pad(T_,((0,len(asli)-len(T_)),(0,0))).astype(np.float32)
     keras=lambda x: float(np.sqrt((np.asarray(x)**2).mean()))
-    k=keras(asli)/keras(T_)*1.15; print('musik diganti, penguatan %.2f'%k); return T_*k
+    k=keras(asli)/keras(T_)*1.6; print('musik diganti, penguatan %.2f'%k); return T_*k
 src=Path(M+'/scripts/buat.py').read_text().split('# 4. gambar')[0]
 kunci='ep["subtitle"] = sub; J ='; assert kunci in src
 src=src.replace(kunci,'sfx = ganti(sfx)\n'+kunci)
