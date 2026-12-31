@@ -1,26 +1,57 @@
 import sys,os,json
 from pathlib import Path
 S=os.environ['S']; M=S+'/gabung/skill/kartun-kisah'; K=json.load(open(M+'/aset/sfx_ai/katalog.json'))
-T={'zirah_derit':('tajam_derit',.7),'zirah_langkah_a':('tajam_langkah_a',.9),'zirah_langkah_b':('tajam_langkah_b',.9),'mendarat_kuat':('tajam_mendarat',.85),'uap_desis':('tajam_uap',.55),'lompat':('tajam_lompat',.9),'peti_goyang':('tajam_peti',.8),'seret_kaki':('tajam_seret',.75),'hantam_bata':('tajam_bata',1.05),'jubah_kibas':('tajam_jubah',.6),'hantam_lantai':('tajam_hantam',1.15),'renyah_1':('tajam_remuk',.5),'renyah_2':('tajam_remuk',.6),'renyah_3':('tajam_remuk',.8),'renyah_4':('tajam_remuk',.4),'dentam':('tajam_dentam',.8),'kelebat_petir':('ref_kelebat',0.6),'genggam_pedang':('ref_genggam',1.0),'cabut_pedang':('ref_cabut',1.35),'petir_bilah':('ref_petir',0.85),'wus_cambuk':('ref_ayun',1.0),'hindar_a':('ref_ayun',0.85),'hindar_b':('ref_ayun',0.8),'tapak_geser':('tajam_geser',.55),'besi_jatuh':('tajam_besi',.75),'lesat':('tajam_lompat',.8),'tebas_kilat':('dahsyat_r_tebas',1.3),'hantam_pamungkas':('dahsyat_t_pamungkas',1.2),'zirah_belah':('dahsyat_t_zirah',1.15),'sarung_masuk':('ref_sarung',1.25)}
+T={'zirah_derit':('tajam_derit',.7),'zirah_langkah_a':('tajam_langkah_a',.9),'zirah_langkah_b':('tajam_langkah_b',.9),'mendarat_kuat':('kirim_mendarat',0.7),'uap_desis':('tajam_uap',.55),'lompat':('tajam_lompat',.9),'peti_goyang':('tajam_peti',.8),'seret_kaki':('tajam_seret',.75),'hantam_bata':('dahsyat_k_bata',0.95),'jubah_kibas':('tajam_jubah',.6),'hantam_lantai':('dahsyat_k_lantai',1.05),'renyah_1':('tajam_remuk',.5),'renyah_2':('tajam_remuk',.6),'renyah_3':('tajam_remuk',.8),'renyah_4':('tajam_remuk',.4),'dentam':('tajam_dentam',.8),'kelebat_petir':('kirim_kelebat',0.55),'genggam_pedang':('kirim_genggam',1.0),'cabut_pedang':('kirim_cabut',1.35),'petir_bilah':('kirim_petir',0.75),'wus_cambuk':('kirim_ayun',1.1),'hindar_a':('kirim_ayun',0.9),'hindar_b':('kirim_ayun',0.85),'tapak_geser':('tajam_geser',.55),'besi_jatuh':('kirim_besi',0.6),'lesat':('tajam_lompat',.8),'tebas_kilat':('dahsyat_k_tebas',1.25),'hantam_pamungkas':('dahsyat_k_pamungkas',1.1),'zirah_belah':('dahsyat_k_zirah',1.0),'sarung_masuk':('kirim_sarung',1.3)}
+# disisipkan ke remix.py: waktu tepat per gerakan + bunyi zirah mengecil sesuai jarak penjaga ke kamera
+import json,wave,math,numpy as np
+from scipy.signal import butter,sosfiltfilt
+S=os.environ['S']; SF=S+'/gabung/skill/kartun-kisah/aset/sfx_ai'; A=json.load(open(S+'/eps6/film3/eps6_siap.json'))['adegan']
+def serang(n):   # detik saat bunyi mulai "menghantam"
+    w=wave.open(f'{SF}/{n}.wav'); x=np.abs(np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels())).max(1); return int(np.argmax(x>x.max()*.5))/w.getframerate()
+def jarak(t):   # jarak penjaga ke kamera pada detik t
+    for a in reversed(A):
+        if float(a['mulai'])<=t+.001: break
+    d=a.get('drone') or {}; g=[q for q in d.get('aktor',[]) if q['nama']=='penjaga']
+    if not g: return None
+    g=g[0]; u=t-float(a['mulai']); p=g.get('pindah') or [[0,0]]; s=np.interp(u,[q[0] for q in p],[q[1] for q in p]); r=math.radians(g.get('arah',0))
+    gx,gz=g['di'][0]+s*math.sin(r),g['di'][1]+s*math.cos(r); k=d['kamera']['kunci']
+    cx,cz=[float(np.interp(u,[q['t'] for q in k],[q['p'][i] for q in k])) for i in (0,2)]
+    return math.hypot(gx-cx,gz-cz)
+def jauh(n):   # versi teredam untuk sumber yang jauh
+    w=wave.open(f'{SF}/{n}.wav'); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels()).astype(float)
+    y=sosfiltfilt(butter(2,2200,'low',fs=w.getframerate(),output='sos'),x,axis=0); o=wave.open(f'{SF}/{n}_j.wav','wb'); o.setparams(w.getparams()); o.writeframes(np.clip(y,-32767,32767).astype('<i2').tobytes()); o.close()
+    K=json.load(open(SF+'/katalog.json')); K[n+'_j']=dict(K[n],arti=K[n]['arti'][:40]+' (jauh)'); json.dump(K,open(SF+'/katalog.json','w'),indent=1,ensure_ascii=False)
+ZIRAH=('tajam_derit','tajam_langkah_a','tajam_langkah_b','tajam_uap','tajam_dentam')
+for n in ZIRAH+('kirim_mendarat',): jauh(n)
+# (bunyi lama, kira-kira detiknya): (detik gerakan di gambar, patokan 'serang' atau 'puncak')
+TEPAT={('cabut_pedang',125.5):(125.76,'puncak'),('wus_cambuk',127.2):(127.18,'puncak'),('wus_cambuk',128.4):(128.42,'puncak'),('wus_cambuk',129.8):(129.74,'puncak'),
+('hantam_lantai',129.9):(129.9,'serang'),('tebas_kilat',134.1):(134.12,'serang'),('hantam_pamungkas',135.5):(135.66,'serang'),('zirah_belah',135.5):(135.68,'serang'),('renyah_3',135.6):(135.7,'serang'),
+('kelebat_petir',133.7):(133.76,'serang'),('sarung_masuk',137.6):(137.76,'puncak')}
 def ganti(sfx):
-    out=[]; n=0; sisa=set()
+    zt=[t for t,nm,g in sfx if 'zirah_' in nm]
+    out=[]; n=0; log=[]
     for t,nm,g in sorted(sfx):
         b=nm[3:] if nm.startswith('ai_') else nm
-        if 100.7<t<138.8 and b in T:
-            baru,gg=T[b]
-            if 136.5<=t<138.0:   # saat narator bicara: lebih pelan
-                if b=='wus_cambuk': baru,gg=('ref_putar',.6) if t<136.7 else ('ref_ayun',.4)
-                if b=='cabut_pedang': baru,gg='ref_ayun',.35
-                if b=='kelebat_petir': gg=.2
-            elif b=='kelebat_petir': gg=1.1 if 133<t<134 else .3
-            elif b=='genggam_pedang' and 133<t<134: gg=.8
-            if 114.5<t<121.7: gg*=.5
-            if 136.4<t<138.3: gg*=.6
-            d=K.get(b,{}).get('puncak',0)-K[baru]['puncak']; out.append((round(max(0,t+d),3),'ai_'+baru,gg)); n+=1
-        else:
-            out.append((t,nm,g))
-            if 100.7<t<138.8: sisa.add(b)
-    out.append((123.35,'ai_ref_dengung',.55)); print('diganti',n,'| tetap:',sorted(sisa)); return out
+        if not (100.7<t<138.8 and b in T): out.append((t,nm,g)); continue
+        baru,gg=T[b]
+        if 136.5<=t<138.0:
+            if b=='wus_cambuk': baru,gg=('kirim_putar',.6) if t<136.7 else ('kirim_ayun',.4)
+            if b=='cabut_pedang': baru,gg='kirim_ayun',.35
+            if b=='kelebat_petir': gg=.2
+        elif b=='kelebat_petir': gg=1.1 if 133<t<134 else .3
+        elif b=='genggam_pedang' and 133<t<134: gg=.8
+        if 114.5<t<121.7: gg*=.5
+        if 136.4<t<138.3: gg*=.6
+        K=json.load(open(SF+'/katalog.json'))
+        hit=[v for (bb,tt),v in TEPAT.items() if bb==b and abs(tt-t)<.08]
+        if hit: w,cara=hit[0]; w-=serang(baru) if cara=='serang' else K[baru]['puncak']
+        else: w=t+(min(.12,serang(b)) if os.path.exists(f'{SF}/{b}.wav') else 0)-serang(baru)
+        if baru in ZIRAH or (baru=='kirim_mendarat' and jarak(t) is not None and b=='mendarat_kuat' and any(abs(x-t)<.6 for x in zt)):
+            d=jarak(t); f=.35 if d is None else max(.16,min(1.15,(3.6/d)**1.2)); gg*=f; log.append((round(t,1),baru[6:],None if d is None else round(d,1),round(f,2)))
+            if d is None or d>6: baru+='_j'
+        out.append((round(max(0,w),3),'ai_'+baru,gg)); n+=1
+    out.append((123.6,'ai_kirim_dengung',.55)); print('diganti',n); print('zirah (detik,bunyi,jarak m,kekuatan):',log); return out
+    
 src=Path(M+'/scripts/buat.py').read_text().split('# 4. gambar')[0]
 kunci='ep["subtitle"] = sub; J ='; assert kunci in src
 src=src.replace(kunci,'sfx = ganti(sfx)\n'+kunci)

@@ -1727,5 +1727,152 @@
   "lama": 1.0,
   "puncak": 0.306,
   "prompt": "Violent anime sword clash slash: sharp steel cut, hard impact and a burst of rushing debris. Dry, close, clean sound effect, no music, no voices, no reverb."
+ },
+ "kirim_genggam": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.42,
+  "puncak": 0.101,
+  "prompt": "rekaman kiriman 43.76s"
+ },
+ "kirim_cabut": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.05,
+  "puncak": 0.414,
+  "prompt": "rekaman kiriman 44.26s"
+ },
+ "kirim_ayun": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.273,
+  "prompt": "rekaman kiriman 45.31s"
+ },
+ "kirim_putar": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.511,
+  "prompt": "rekaman kiriman 46.71s"
+ },
+ "kirim_sarung": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.95,
+  "puncak": 0.689,
+  "prompt": "rekaman kiriman 49.41s"
+ },
+ "kirim_dengung": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 2.15,
+  "puncak": 1.803,
+  "prompt": "rekaman kiriman 41.26s"
+ },
+ "kirim_petir": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.8,
+  "puncak": 0.252,
+  "prompt": "rekaman kiriman 33.80s"
+ },
+ "kirim_kelebat": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.2,
+  "puncak": 0.021,
+  "prompt": "rekaman kiriman 22.70s"
+ },
+ "dahsyat_k_tebas": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.626,
+  "prompt": "rekaman kiriman 75.92s"
+ },
+ "dahsyat_k_pamungkas": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.181,
+  "prompt": "rekaman kiriman 55.35s"
+ },
+ "dahsyat_k_zirah": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 1.05,
+  "puncak": 0.603,
+  "prompt": "rekaman kiriman 56.85s"
+ },
+ "dahsyat_k_lantai": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.8,
+  "puncak": 0.227,
+  "prompt": "rekaman kiriman 67.87s"
+ },
+ "dahsyat_k_bata": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.7,
+  "puncak": 0.125,
+  "prompt": "rekaman kiriman 75.31s"
+ },
+ "kirim_mendarat": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.111,
+  "prompt": "rekaman kiriman 71.07s"
+ },
+ "kirim_besi": {
+  "arti": "potongan rekaman kiriman",
+  "kelompok": "gerak_benturan",
+  "lama": 0.7,
+  "puncak": 0.225,
+  "prompt": "rekaman kiriman 64.73s"
+ },
+ "tajam_derit_j": {
+  "arti": " iron armor joints moving, short harsh m (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.6,
+  "puncak": 0.122,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. heavy iron armor joints moving, short harsh metal creak and clank"
+ },
+ "tajam_langkah_a_j": {
+  "arti": "tack. one heavy iron boot stomp on stone (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.175,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one heavy iron boot stomp on stone, hard metallic thud"
+ },
+ "tajam_langkah_b_j": {
+  "arti": "eavy armored footstep on brick pavement, (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.187,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one heavy armored footstep on brick pavement, clanking iron stomp"
+ },
+ "tajam_uap_j": {
+  "arti": "ack. a sharp burst of pressurised steam  (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.77,
+  "puncak": 0.141,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a sharp burst of pressurised steam from an iron machine"
+ },
+ "tajam_dentam_j": {
+  "arti": "rmored giant stomping to a halt, one dee (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.83,
+  "puncak": 0.194,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. huge armored giant stomping to a halt, one deep hard metallic boom"
+ },
+ "kirim_mendarat_j": {
+  "arti": "potongan rekaman kiriman (jauh)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.5,
+  "puncak": 0.111,
+  "prompt": "rekaman kiriman 71.07s"
  }
 }
