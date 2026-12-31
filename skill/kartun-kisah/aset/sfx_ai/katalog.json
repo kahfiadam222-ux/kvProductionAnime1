@@ -1398,5 +1398,82 @@
   "lama": 14.0,
   "puncak": 0,
   "prompt": "Quiet night wind across an empty village square, faint cloth flags flapping, no insects"
+ },
+ "dahsyat_tebas": {
+  "arti": "tebasan penghabisan",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.417,
+  "prompt": "Devastating anime katana slash, razor sharp fast whoosh into one massive metal-cutting SLASH with huge bass boom"
+ },
+ "dahsyat_zirah": {
+  "arti": "zirah terbelah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.93,
+  "puncak": 0.295,
+  "prompt": "Giant iron armor cleaved in half, violent screeching metal tear then heavy steel plates exploding apart"
+ },
+ "dahsyat_hantam": {
+  "arti": "tinju besi menghantam lantai",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.013,
+  "prompt": "Gigantic iron fist smashing a stone floor, enormous crunchy impact, rock shattering, deep bass thud"
+ },
+ "dahsyat_pamungkas": {
+  "arti": "ledakan hantaman akhir",
+  "kelompok": "gerak_benturan",
+  "lama": 1.01,
+  "puncak": 0.088,
+  "prompt": "Colossal final impact, thunderous deep boom with sharp crunchy crack, cinematic anime power hit"
+ },
+ "hunus_genggam": {
+  "arti": "jari membuka kunci pedang",
+  "kelompok": "gerak_benturan",
+  "lama": 0.37,
+  "puncak": 0.19,
+  "prompt": "Samurai thumb flicks a heavy katana guard open, one sharp loud steel clack with a tight tense grip creak"
+ },
+ "hunus_cabut": {
+  "arti": "pedang dihunus dahsyat",
+  "kelompok": "gerak_benturan",
+  "lama": 1.1,
+  "puncak": 0.101,
+  "prompt": "Legendary katana violently unsheathed, loud harsh steel scrape that explodes into a huge sharp ringing SHIING, powerful anime sword draw with deep bass impact"
+ },
+ "hunus_petir": {
+  "arti": "petir meledak di bilah",
+  "kelompok": "gerak_benturan",
+  "lama": 1.2,
+  "puncak": 0.166,
+  "prompt": "Violent lightning bursting along a steel blade, loud thunder crack then aggressive high voltage crackling"
+ },
+ "hunus_kelebat": {
+  "arti": "melesat dengan petir",
+  "kelompok": "gerak_benturan",
+  "lama": 0.7,
+  "puncak": 0.043,
+  "prompt": "Explosive lightning dash, deafening electric crack and a fast heavy rush of air"
+ },
+ "hunus_putar": {
+  "arti": "pedang diputar cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.78,
+  "puncak": 0.025,
+  "prompt": "Heavy katana spun very fast three times, three loud sharp blade whooshes with a metallic singing hum"
+ },
+ "hunus_ayun": {
+  "arti": "ayunan sangat cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.34,
+  "puncak": 0.176,
+  "prompt": "Huge fast weapon swing cutting the air, one loud aggressive deep whoosh"
+ },
+ "hunus_sarung": {
+  "arti": "pedang disarungkan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.52,
+  "puncak": 0.042,
+  "prompt": "Katana slid firmly back into its scabbard, smooth loud metal hiss ending in one heavy solid KLAK"
  }
 }
