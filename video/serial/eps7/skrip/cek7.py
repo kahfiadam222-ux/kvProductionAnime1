@@ -12,7 +12,12 @@ for sh in K['bidikan']:
     for o in sh['aktor']:
         for k in range(int(sh['dur']*10)+1):
             t=k/10
-            if 'jalur' in o: x,z=o['di']
+            if 'jalur' in o:
+                J=o['jalur']; d=lerp(o.get('tempuh',[]),t); x,z=J[-1]
+                for p,q in zip(J,J[1:]):
+                    l=math.dist(p,q)
+                    if d<=l: x,z=p[0]+(q[0]-p[0])*d/max(l,1e-6),p[1]+(q[1]-p[1])*d/max(l,1e-6); break
+                    d-=l
             else:
                 d=lerp(o.get('pindah',[]),t); a=math.radians(o['arah']); x,z=o['di'][0]+math.sin(a)*d,o['di'][1]+math.cos(a)*d
             y=o.get('y',0)+lerp(o.get('lompat',[]),t)

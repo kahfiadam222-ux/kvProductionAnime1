@@ -53,6 +53,11 @@ def B(j,x,z,arah=0,isi=None,**k): return dict(jenis=j,di=W(x,z),arah=arah,**({'i
 def sorot(x,y,z,w='#ffb070',k=.5): return dict(di=[x,y,OZ+z],w=w,k=k,kedip=.04,tanah=1)
 URUT=[]   # (indeks baris VO tempat bidikan dimulai atau detik, pembuat)
 def adegan(mulai_,fn): URUT.append((mulai_,fn))
+def dorong(durasi,daur=.9,**ubah):
+    "langkah mendorong gerobak: kaki melangkah, badan tegak, kedua tangan tetap di gagang"
+    pg={**TURUN,'cd':.06,'tl':[30,92],'tr':[30,92],'jl':'genggam','jr':'genggam',**ubah}
+    KK=(([-20,0],[18,0],90.4),([-2,0],[2,9],91.2),([18,0],[-20,0],90.4),([2,9],[-2,0],91.2))
+    return [[round(i*daur/4,3),{**pg,'kl':KK[i%4][0],'kr':KK[i%4][1],'hy':KK[i%4][2]},'lurus'] for i in range(int(durasi/(daur/4))+2)]
 def cerita(nama,dur,aktor,kunci,benda_tambah=(),padam=(),**k):
     sh_=dict(k); bunyi=list(k.get('sfx',())); bd=[dict(b,isi={**b['isi'],'padam':1}) if (padam=='semua' or i in padam) else b for i,b in enumerate(BENDA)]
     _shot(nama,dur,aktor,kunci,sh_.pop('guncang',()),sh_.pop('semburan',()),sh_.pop('kilat',()),sh_.pop('sfx',()),sh_.pop('goyang',.06),**sh_)
@@ -75,11 +80,32 @@ adegan('pulang',f)
 # --- gerbang: Lotte ---
 GERBANG=[B('dindingPabrik',x,-28,0,dict(l=4,lampu=i%2)) for i,x in enumerate((-10,-6,6,10))]
 def f(a,z,d):
-    mid=L('Lotte, gerobak')-a
-    gr=[B('gerobak',-1.9+0*i,-31-2.6*i,0,dict(muat=7),b=i+1) for i in range(3)]
-    cerita('gerbang',d,[org('lt','lotte',.75,-24.6,ar_(.75,-24.6,-.45,-24.2),'lesu',0,'lotte',(a,z)),org('m','mika',-.45,-24.2,ar_(-.45,-24.2,.75,-24.6),'tegak',0,'mika',(a,z))],
-        [kam(0,(2.6,1.9,-18.0),(0,1.2,-25),46,4),kam(mid,(.2,1.6,-20.0),(.5,1.15,-24.5),42,-2),kam(L('Jangan tanya')-a,(1.5,1.5,-20.8),(.55,1.2,-24.5),37,3),kam(d,(.9,1.35,-21.8),(.35,1.15,-24.5),30,-3)],
-        GERBANG+gr,lampu=[sorot(.2,2.4,-23,'#ffb060',.7),sorot(-3,2.6,-27,'#ff9a50',.4)],sfx=[(.3,'kain_gesek',.3)])
+    bt=[a,L('Lotte, gerobak'),L('Jangan tanya'),L('Aku nggak bakal'),L('...Matthias'),z]
+    PL=(.75,-24.6); PM=(-.45,-24.2); hl=ar_(*PL,*PM); hm=ar_(*PM,*PL)
+    def lewat(t0,dur_):
+        O=[]; A=[]
+        for i in range(3):
+            x0=-7.5+4.2*i+1.5*(t0-bt[0])%9.0
+            A.append(org(f'gd{i}',('b1','b3','b5')[i],x0,-28.6,90,dorong(dur_,cd=.1,tl=[14,96],tr=[14,96],zl=33,zr=33),0,pindah=[[0,0],[dur_,.9*dur_,'lurus']]))
+            O.append(dict(jenis='gerobak',di=[0,0],ikut=f'gd{i}',maju=-.81,samping=.0375,arah=180,s=.58,isi=dict(muat=7),b=i+1))
+        return A,O
+    def lotte(u,v,pose,toleh=0,lirik=False):
+        o=org('lt','lotte',*PL,hl,pose,0,'lotte',(u,v),pegang=[{'jenis':'catatan'}]); dd=v-u
+        if lirik: o['hadap']=[[0,hl]]+[[round(dd*q,2),hl+w,'lembut'] for q,w in ((.18,0),(.3,38),(.45,38),(.58,-34),(.72,-34),(.86,0))]
+        return o
+    def mika(u,v,maju=0): 
+        o=org('m','mika',*PM,hm,'tegak',0,'mika',(u,v))
+        if maju: o['pindah']=[[0,-maju],[min(1.0,v-u),0,'lurus']]
+        return o
+    CATAT=[[0,'baca']]
+    for k,(u,v) in enumerate(zip(bt,bt[1:])):
+        dd=round(v-u,3); A,O=lewat(u,dd)
+        if k==0: akt=[lotte(u,v,CATAT),mika(u,v,1.1)]; km=[kam(0,(3.4,2.0,-19.5),(-.2,1.15,-26),48,3),kam(dd,(2.2,1.7,-20.6),(.2,1.15,-25),42,1)]
+        elif k==1: akt=[lotte(u,v,CATAT),mika(u,v)]; km=[kam(0,(1.9,1.5,-22.4),(-.4,1.35,-24.2),32,-3),kam(dd,(1.6,1.5,-22.8),(-.4,1.4,-24.2),29,-4)]
+        elif k==2: akt=[lotte(u,v,'lesu',lirik=True),mika(u,v)]; km=[kam(0,(-1.1,1.5,-22.2),(.75,1.3,-24.6),34,4),kam(dd,(-.7,1.45,-22.8),(.75,1.3,-24.6),29,5)]
+        elif k==3: akt=[lotte(u,v,'lesu'),mika(u,v,.22)]; km=[kam(0,(-2.6,1.6,-20.6),(.15,1.2,-24.4),36,-3),kam(dd,(-1.9,1.55,-21.2),(.15,1.25,-24.4),32,-2)]
+        else: akt=[lotte(u,v,'lesu',lirik=False),mika(u,v)]; km=[kam(0,(-.6,1.45,-22.9),(.75,1.35,-24.6),28,6),kam(dd,(-.4,1.4,-23.2),(.75,1.35,-24.6),23,8)]
+        cerita('gerbang',dd,akt+A,km,GERBANG+O,lampu=[sorot(.2,2.4,-23,'#ffb060',.7),sorot(-3,2.6,-27,'#ff9a50',.4)],sfx=[(.2,'kain_gesek',.3),(.1,'gerobak_derit' if False else 'tapak_geser',.2)])
 adegan('gerbang',f)
 # --- susup: Mika di balik gerobak, Kenshin melompat di atap, gudang penuh makanan busuk ---
 def f(a,z,d):
@@ -119,7 +145,7 @@ adegan('kepung',laga('kepung'))
 def f(a,z,d):
     cerita('pesan',d,[kai('k',0,0,7,ar_(0,0,.3,3),[[0,{**TURUN,'mulut':0}]]+[[t+.001,TURUN,'cepat',{'mulut':m}] for t,m in mulut('kenshin',a,z)]),org('m','mika',-.75,-.7,20,'kaget' if False else 'tegak',7,'mika',(a,z))]+
         [jg(f'w{i}',x,z_,7,(0,0)) for i,(x,z_) in enumerate(((-2.9,2.2),(-.9,3.3),(1.7,3.0),(3.1,1.2)))],
-        [kam(0,(1.9,8.7,3.8),(-.2,8.1,-.2),42,-5),kam(L('Kamu sendirian')-a,(-1.7,8.5,3.0),(-.4,8.0,-.4),38,4),kam(L('Mereka yang')-a,(.9,8.2,2.7),(0,8.2,0),34,-7),kam(d,(.7,8.15,2.5),(0,8.25,0),32,-8)],lampu=[sorot(1,9,2)])
+        [kam(0,(1.9,8.7,3.8),(-.2,8.1,-.2),42,-5),kam(L('Kamu sendirian')-a,(-1.7,8.5,3.0),(-.4,8.0,-.4),38,4),kam(L('Cukup aku')-a,(.9,8.2,2.7),(0,8.2,0),34,-7),kam(d,(.7,8.15,2.5),(0,8.25,0),32,-8)],lampu=[sorot(1,9,2)])
 adegan('pesan',f)
 # --- tebas: diam, lalu hilang ---
 def f(a,z,d):
@@ -202,6 +228,47 @@ def f(a,z,d):
         guncang=[[tk+.45,.5,.2]],semburan=gesek(-3.4,-2.0,-21,0,.2,max(.6,tk-.5))+[hentak(2.5,-21,0,tk+.5,2.2,'#ff9020',50),debu(1.5,-21,0,tk,120)],sfx=[(.2,'tapak_geser',.8),(tk-.1,'hantam_lantai',.8),(tk+.1,'gigi_putar',.6),(tk+.5,'hantam_pamungkas',.9),(tk+1.0,'besi_jatuh',1.0)],goyang=.14)
     SHOT[-1]['benda']=[dict(jenis='gerobak',di=W(-1.6,-21),arah=90,isi=dict(muat=9),hilang=tk-.001),gr]+BENDA+GERBANG
 adegan('gerobak',f)
+# --- kilat berpindah di area luas: hilang, muncul di atap lain, lawan tumbang ---
+def blink(nama,rute,dt,kunci_fn):
+    def f(a,z,d):
+        P=[(G[i][0]-.9,G[i][1],G[i][4]) for i in rute]; y0=P[0][2]
+        T=[.25+dt*i for i in range(len(P))]; jr=[0]
+        for p,q in zip(P,P[1:]): jr.append(jr[-1]+math.dist(p[:2],q[:2]))
+        tp=[[0,0]]; lp=[[0,0]]
+        for i in range(1,len(P)):
+            t=T[i]; tp+=[[t-.035,jr[i-1],'lurus'],[t,jr[i],'lurus']]; lp+=[[t-.035,P[i-1][2]-y0,'lurus'],[t,P[i][2]-y0,'lurus']]
+        PS=('iaiLepas','iaiSilang','iaiNaik','bacok3')
+        kn=dict(kerja='tegak',nama='k',tokoh='kenshin',di=W(P[0][0],P[0][1]),y=y0,arah=0,angin=-30,lari=0,alat='w_katana',jalur=[W(p[0],p[1]) for p in P],tempuh=tp,lompat=lp,
+            laku=[[0,{**KU,'hy':60}]]+sum(([[t,{**KU,'hy':60},'lurus'],[t+.06,PS[i%4],'cepat']] for i,t in enumerate(T)),[]),gema=gema(KG['warna'],[[.2,d]],3,.02))
+        lw=[]; sm=[]; kl=[]
+        for i,(x,z_,h) in enumerate(P):
+            t=T[i]+.08; lw.append(lontar(f'{nama}{i}',x+1.2,z_+.3,h,(x,z_),t,1.6))
+            sm+=[busur(x+.5,z_,h+1.1,t-.02,[CY,UNGU,'#ffffff'][i%3],2.0,-1.4,random.uniform(0,6),(.4,-.5,.2)[i%3],lama=.22),percik(x,z_,h+1.1,T[i],120,'#cfe0ff'),hentak(x,z_,h,T[i],1.5,CY,18)]
+            if i: kl.append(dict(petir((P[i-1][0],P[i-1][2]+1.2,P[i-1][1]),(x,h+1.1,z_),T[i]-.04,T[i]+.12),tenang=1,tebal=.07))
+        shot(nama,d,[kn]+lw,kunci_fn(d,P,T),guncang=[[t+.08,.14,.14] for t in T],semburan=sm,kilat=kl,
+            sfx=[(t,'petir_bilah',.55) for t in T]+[(t+.08,'tebas_kilat',.7) for t in T]+[(T[-1]+.35,'hantam_pamungkas',.8)],goyang=.1)
+        SHOT[-1]['kabur']=.12; SHOT[-1]['terang']=1.15; SHOT[-1]['kamera']['tepat']=1
+    return f
+def ikuti(arah):
+    "tiap lompatan satu potongan kamera dari atas-samping (di atas atap tetangga), lalu tarikan lebar"
+    def f(d,P,T):
+        K=[]
+        for i,(x,z,h) in enumerate(P[:-1]):
+            sd=math.radians(arah[i%len(arah)]); ke=(x+.6,h+.8,z); p=(x+.6+math.sin(sd)*3.4,h+5.2,z+math.cos(sd)*3.4)
+            a=0 if i==0 else T[i]-.02
+            K+=[kam(round(a,3),p,ke,48,(5,-6,3)[i%3],gerak='lurus'),kam(round(T[i+1]-.06,3),p,ke,48,(5,-6,3)[i%3],gerak='lurus')]
+        x,z,h=P[-1]; K+=[kam(round(T[-1],3),(x+3,h+5,z-4),(x+.6,h+.8,z),50,-3,gerak='lurus'),kam(d,(x+9,h+16,z-15),(x-2,h-2,z+6),56,3)]
+        return K
+    return f
+adegan('blink1',blink('blink1',(2,0,1,3,5,7),.42,ikuti((200,140,250,160,20,230))))
+adegan('blink2',blink('blink2',(4,6,8,7,1,0),.38,ikuti((300,60,200,330,110,180))))
+# --- Kenshin menghampiri penjaga besi cadangan yang masih diam ---
+def f(a,z,d):
+    ps=[org(f'p{i}','penjaga',x,z_,ar_(x,z_,0,13),[[0,'jongkok']],9) for i,(x,z_) in enumerate(((-2.6,11),(2.6,11.4),(-2.0,15.6),(2.8,15.2),(0,16),(-1.6,10),(1.7,10)))]
+    k_=kai('k',0,7.2,7,0,[[0,{**KU,'hy':52,'cd':.4}],[.25,'iaiLepas','cepat'],[.95,{**KU,'hy':56},'lembut'],[1.5,TURUN,'lembut']],pindah=[[0,0],[.2,0],[1.0,3.6,'lurus'],[1.5,3.8,'lurus'],[min(d-.3,3.6),5.8,'lurus']],lompat=[[0,0],[.2,0],[.6,3.4,'keluar'],[1.0,2,'masuk']])
+    k_['lari']='jalan'
+    cerita('hampiri',d,ps+[k_],[kam(0,(6.5,11.5,4),(0,9,10),50,6),kam(1.1,(2.6,10.6,7.4),(0,10,11),44,-3),kam(d,(.4,11.4,7.2),(0,9.9,13.4),48,0)],lampu=[sorot(0,12,15,'#6070a0',.5)],sfx=[(.2,'wus_cambuk',.6),(1.0,'mendarat_kuat',.8),(2.0,'tapak_geser',.4),(2.7,'tapak_geser',.4)])
+adegan('hampiri',f)
 # --- menara berdengung: zirah bangkit ---
 BESI=((-2.6,11),(2.6,11.4),(-2.0,15.6),(2.8,15.2),(0,16),(-1.6,10),(1.7,10))
 def f(a,z,d):
@@ -286,8 +353,9 @@ def f(a,z,d):
     cerita('makan',d-s1,du,[kam(0,(.4,3.4,-24),(0,.7,-31),46,-2),kam(d-s1,(2.6,4.8,-23.6),(0,.6,-31),50,3)],GERBANG+[B('kuali',0,-31),B('tumpuk',-2.8,-29.4,0,dict(n=6))],lampu=[sorot(0,2.4,-30,'#ffa040',1.1)])
 adegan('obor',f)
 def f(a,z,d):
-    gr=B('gerobak',0,-36,180,dict(muat=2)); gr={**gr,'ikut':'kr','maju':-2.3,'arah':180,'di':[0,0]}
-    cerita('kabur',d,[org('kr','kroll',1.0,-36,90,'tegak',0,pindah=[[0,0],[d,5.6,'lurus']])],[kam(0,(3.6,1.6,-34.0),(.9,1.15,-36),48,-6),kam(d,(7.0,1.8,-33.4),(5.5,1.15,-36),50,5)],[gr],lampu=[sorot(2,2.6,-33,'#6080ff',.5)],sfx=[(.2,'gigi_putar',.5)])
+    kr=org('kr','kroll',-.6,-36,90,dorong(d,.8,cd=.1,alis=-.6,tl=[14,96],tr=[14,96],zl=33,zr=33),0,pindah=[[0,0],[d,3.6,'lurus']])
+    gr=dict(jenis='gerobak',di=[0,0],ikut='kr',maju=-1.07,samping=.0375,s=.73,arah=180,isi=dict(muat=2))
+    cerita('kabur',d,[kr],[kam(0,(3.4,1.45,-33.6),(-.6,1.05,-36),42,-2,gerak='lurus'),kam(d,(6.6,1.45,-34.0),(2.8,1.05,-36),40,2,gerak='lurus')],[gr],lampu=[sorot(2,2.6,-33,'#6080ff',.6),sorot(1,2.0,-33.5,'#ffb060',.6)],sfx=[(.2,'gigi_putar',.5)])
 adegan('kabur',f)
 def f(a,z,d):
     cerita('halaman',d,[org('kr','kroll',0,-36,0,[[0,'baca','lembut',{'mulut':0}]]+[[t+.001,'baca','cepat',{'mulut':m}] for t,m in mulut('kroll',a,z)],0,pegang=[{'jenis':'catatan'}])],
@@ -297,10 +365,36 @@ adegan('halaman',f)
 tokoh['lotte']=dict(nama='Lotte',unsur='angin',senjata=None,mata='#5a6a4a',rambut=dict(gaya='sanggulRendah',w='#8a4a2a',t='#c07a48',dahi=8),gaya='buruhWanitaTempa',badan=dict(jenis='mantel',w='#4e5a4a',w2='#6a5a48',w3='#a89a70'),cewek=1,besar=1.02,kacamata='#3a2c20',rinci=1,gayaPenuh=1,polos=1,proporsi=dict(t=.96,kp=.92,l=.9,d=.94,lg=.86,kk=1,pg=-.08,dd=.02,ot=.4,ph=.2,bd=.9,fg=.9))
 tokoh['kroll']=dict(nama='Kroll',unsur='angin',senjata=None,mata='#8a2a20',jenisMata='tajam',rambut=dict(gaya='samping',w='#141012',t='#3a3038',dahi=16),gaya='ottoTempa',badan=dict(jenis='mantel',w='#46141c',w2='#c0a060',w3='#1a0c10'),kacamata='#c0a060',besar=1.18,rinci=1,gayaPenuh=1,polos=1,proporsi=dict(t=1.05,kp=.86,l=.96,d=.96,lg=1.0,kk=1,pg=0,dd=0,ot=.3,ph=.15))
 AKHIR=J_['_akhir']
-waktu=[(J_[x],fn) for x,fn in URUT]
+waktu=sorted([(J_[x],fn) for x,fn in URUT],key=lambda q:q[0])
+CEPAT={J_[x] for x in ('kilat','serbu','putar','rentet','lompat','godam','udara','pedang','balas','orbit','akhir','tebas_besi')}
+def padatkan(s,k=.5):
+    def baris(L,idx=(0,)):
+        for q in L or []:
+            for i in idx: q[i]=round(q[i]*k,4)
+    s['dur']=round(s['dur']*k,3)
+    for o in s['aktor']:
+        for n in ('laku','pindah','lompat','putar','hadap','tempuh'): 
+            if isinstance(o.get(n),list): baris(o[n])
+        baris(o.get('seret'),(0,1))
+        if o.get('gema'): baris(o['gema'].get('jendela'),(0,1))
+    baris(s['kamera']['kunci'] and None)
+    for q in s['kamera']['kunci']: q['t']=round(q['t']*k,4)
+    baris(s.get('guncang'),(0,))
+    for q in s.get('semburan',[])+s.get('busur',[])+s.get('hentak',[]):
+        for n in ('t','mulai','henti','sampai'):
+            if n in q: q[n]=round(q[n]*k,4)
+    for q in s.get('kilat',[]): baris(q.get('jendela'),(0,1))
+    if isinstance(s.get('henti'),list): baris(s['henti'])
+    for b in s.get('benda',[]):
+        if 'terbang' in b: b['terbang']={**b['terbang'],'t0':b['terbang']['t0']*k,'t1':b['terbang']['t1']*k}
+    s['_sfx']=[(q*k,m,g) for q,m,g in s.get('_sfx',[])]
 for i,(a,fn) in enumerate(waktu):
     z=waktu[i+1][0] if i+1<len(waktu) else AKHIR
-    assert z-a>.6,(i,a,z); n0=len(SHOT); fn(a,z,round(z-a,3))
+    assert z-a>.6,(i,a,z); n0=len(SHOT)
+    if a in CEPAT:
+        fn(a,a+2*(z-a),round(2*(z-a),3))
+        for s_ in SHOT[n0:]: s_['benda']=[dict(b) for b in s_['benda']]; padatkan(s_)
+    else: fn(a,z,round(z-a,3))
     j=sum(s['dur'] for s in SHOT[n0:]); assert abs(j-(z-a))<.05,(SHOT[n0]['nama'],j,z-a)
 for s_ in SHOT:
     if s_['nama'] in ('godam','pedang','udara','balas'):
@@ -323,14 +417,12 @@ for s_ in SHOT:
             if baru and len(q)>2 and q[2]=='cepat' and q[0]-baru[-1][0]>.09: baru.append([round(q[0]-.06,3),baru[-1][1],'lurus']+baru[-1][3:])
             baru.append(q)
         o['laku']=baru
-        t=.25; i=0
-        while t<s_['dur']-.15:
-            d_=lerp(o.get('pindah'),t); a_=math.radians(o['arah'])
-            x,z_=(o['di'][0]+math.sin(a_)*d_,o['di'][1]+math.cos(a_)*d_-OZ) if 'jalur' not in o else (o['di'][0],o['di'][1]-OZ)
-            y_=o.get('y',0)+lerp(o.get('lompat'),t)+1.05
-            s_['busur'].append(busur(x,z_,y_,t,[UNGU,CY,'#ffffff'][i%3],1.5+.3*(i%2),random.uniform(-1.5,.4),random.uniform(0,6.3),random.uniform(-.8,.8),-2.2,1.4,.18))
-            if 'jalur' not in o and i%2==0: s_['_sfx'].append((round(t,3),'tebas_kilat',.4))
-            t+=.17; i+=1
+for s_ in SHOT:   # efek pedang hanya saat mengena: busur yang berdekatan waktunya dibuang
+    if 'blink' in s_['nama']: continue
+    pakai=[]
+    for q in sorted(s_.get('busur',[]),key=lambda q:q['t']):
+        if not pakai or q['t']-pakai[-1]['t']>=.24: pakai.append(q)
+    s_['busur']=pakai
 # tokoh kini berdiri lebih tinggi: bidikan dialog dinaikkan sedikit
 NAIK={'jangan':.42,'napas':.52,'gerbang':.14,'pulang':.08,'puncak_b':.3,'siapa':.2,'apa':.2,'tukang':.08,'tiga_hari':.08,'kai_mika':.1,'halaman':.06}
 for s_ in SHOT:

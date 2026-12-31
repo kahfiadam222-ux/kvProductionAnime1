@@ -38,33 +38,37 @@ N|Dan para pendekar Tempa.
 @pesan
 K|Mika, lari. Jangan nengok.
 M|Kamu sendirian?
-K|Mereka yang kurang orang.
+K|Cukup aku yang nahan mereka. Kamu pergi, buka gudangnya.
 @diam
-=1.6
+=1.2
+@blink1
+=3.2
 @kilat
-=2.4
+=1.2
 @serbu
-=2.65
+=1.33
 @putar
-=2.45
+=1.23
 @rentet
-=2.6
+=1.3
+@blink2
+=2.8
 @sapu
-=3.4
+=3.2
 @lompat
-=2.3
+=1.15
 @godam
-=1.86
+=0.93
 @udara
-=1.88
+=0.94
 @pedang
-=1.88
+=0.94
 @balas
-=1.52
+=0.76
 @orbit
-=3.0
+=1.5
 @akhir
-=2.2
+=1.2
 K|Selesai.
 @tumbang
 =2.8
@@ -73,11 +77,14 @@ P|Mau ke mana, anak kecil?
 M|Ke tempat yang badanmu nggak muat.
 @gerobak
 =6.2
+@hampiri
+N|Kenshin menuju menara. Penjaga besi cadangan masih diam di sana.
+=1.6
 @bangkit
-N|Tapi menara berdengung. Semua bangun lagi!
+N|Tapi menara berdengung. Semuanya hidup!
 =1.4
 @tebas_besi
-=4.2
+=2.2
 @terlempar
 =3.5
 @teriak

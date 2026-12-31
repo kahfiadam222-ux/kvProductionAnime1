@@ -141,120 +141,126 @@
   "s": "mika",
   "teks": "Kamu sendirian?",
   "mulai": 70.44,
-  "selesai": 71.8
+  "selesai": 71.64
  },
  {
   "s": "kenshin",
-  "teks": "Mereka yang kurang orang.",
-  "mulai": 71.8,
-  "selesai": 73.4
+  "teks": "Cukup aku yang nahan mereka. Kamu pergi, buka gudangnya.",
+  "mulai": 71.64,
+  "selesai": 75.32
  },
  {
   "s": "kenshin",
   "teks": "Selesai.",
-  "mulai": 103.36,
-  "selesai": 104.24
+  "mulai": 98.34,
+  "selesai": 99.22
  },
  {
   "s": "penjaga",
   "teks": "Mau ke mana, anak kecil?",
-  "mulai": 107.18,
-  "selesai": 108.94
+  "mulai": 102.16,
+  "selesai": 103.92
  },
  {
   "s": "mika",
   "teks": "Ke tempat yang badanmu nggak muat.",
-  "mulai": 108.94,
-  "selesai": 111.18
+  "mulai": 103.92,
+  "selesai": 106.16
  },
  {
   "s": "narator",
-  "teks": "Tapi menara berdengung. Semua bangun lagi!",
-  "mulai": 117.52,
-  "selesai": 120.8
+  "teks": "Kenshin menuju menara. Penjaga besi cadangan masih diam di sana.",
+  "mulai": 112.5,
+  "selesai": 116.98
+ },
+ {
+  "s": "narator",
+  "teks": "Tapi menara berdengung. Semuanya hidup!",
+  "mulai": 118.72,
+  "selesai": 122.08
  },
  {
   "s": "mika",
   "teks": "Kenshin!",
-  "mulai": 130.04,
-  "selesai": 131.0
+  "mulai": 129.32,
+  "selesai": 130.28
  },
  {
   "s": "kenshin",
   "teks": "Jangan ke sini!",
-  "mulai": 131.14,
-  "selesai": 132.42
+  "mulai": 130.42,
+  "selesai": 131.78
  },
  {
   "s": "kenshin",
   "teks": "Aku nggak bisa selamanya!",
-  "mulai": 136.86,
-  "selesai": 138.94
+  "mulai": 136.3,
+  "selesai": 138.38
  },
  {
   "s": "narator",
   "teks": "Semua lampu Tempa mati. Zirah berhenti.",
-  "mulai": 143.58,
-  "selesai": 147.34
+  "mulai": 143.1,
+  "selesai": 146.7
  },
  {
   "s": "narator",
   "teks": "Cuma rumah tabib yang terang.",
-  "mulai": 147.34,
-  "selesai": 149.1
+  "mulai": 146.7,
+  "selesai": 148.38
  },
  {
   "s": "kroll",
   "teks": "Siapa?!",
-  "mulai": 149.24,
-  "selesai": 150.2
+  "mulai": 148.52,
+  "selesai": 149.48
  },
  {
   "s": "kai",
   "teks": "Tukang servis.",
-  "mulai": 150.34,
-  "selesai": 151.62
+  "mulai": 149.62,
+  "selesai": 150.98
  },
  {
   "s": "kroll",
   "teks": "Apa?",
-  "mulai": 151.76,
-  "selesai": 152.4
+  "mulai": 151.12,
+  "selesai": 151.76
  },
  {
   "s": "kai",
   "teks": "Tiga hari aku lewat depanmu. Nggak kamu lihat.",
-  "mulai": 152.54,
-  "selesai": 156.14
+  "mulai": 151.9,
+  "selesai": 155.58
  },
  {
   "s": "mika",
   "teks": "Kak Kai?! Kenapa nggak bilang?",
-  "mulai": 156.28,
-  "selesai": 158.84
+  "mulai": 155.72,
+  "selesai": 158.2
  },
  {
   "s": "kai",
   "teks": "Kalau kubilang, kamu pasti lihat ke arahku.",
-  "mulai": 158.84,
-  "selesai": 161.96
+  "mulai": 158.2,
+  "selesai": 161.32
  },
  {
   "s": "narator",
   "teks": "Gudang dibuka. Malam itu, Tempa makan bareng.",
-  "mulai": 162.1,
-  "selesai": 165.78
+  "mulai": 161.46,
+  "selesai": 165.22
  },
  {
   "s": "narator",
   "teks": "Tapi Kroll kabur bawa satu gerobak. Isinya bukan makanan.",
-  "mulai": 167.52,
-  "selesai": 172.08
+  "mulai": 166.96,
+  "selesai": 171.6
  },
  {
   "s": "kroll",
   "teks": "Halaman ini lebih mahal dari satu kota.",
-  "mulai": 172.22,
-  "selesai": 175.34
+  "mulai": 171.74,
+  "selesai": 174.7
  }
 ]
