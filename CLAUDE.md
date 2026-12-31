@@ -11,6 +11,13 @@ Setiap kali membuat, merevisi, atau merender episode/video di repository ini, pa
 - Kalau gagang tidak terjangkau dengan posisi alami, pindahkan gagang atau posisi tokohnya, bukan memaksa lengannya.
 - Wajib diperiksa dari bingkai diam (depan dan tiga perempat) sebelum render penuh. Contoh yang dilarang: penarik gerobak Eps 6 di menit 2:37.
 
+## ATURAN MUTLAK: berdiri tegak saat diam, bicara, dan berpikir (berlaku untuk semua aset)
+
+- Saat tokoh diam, bicara, mendengar, atau berpikir: badan tegak, tidak membungkuk, lutut lurus, lengan jatuh alami di samping badan. Jangan bergaya tangan di depan seolah sedang mengobrol.
+- Di rig ini pinggul untuk berdiri lurus sekitar `hy: 91`, kaki `kl: [-9, 0]`, `kr: [9, 0]`. Nilai 80–84 membuat lutut tertekuk.
+- Lutut menekuk hanya bila gerakannya memang perlu (lari, kuda-kuda, lompat, jatuh).
+- Wajib diperiksa dari bingkai diam sebelum render penuh, termasuk telapak yang menapak (tidak tenggelam di lantai atau atap).
+
 ## 6 Hukum Wajib Setiap Episode Baru
 
 1. **Anti-Full-Drone & Anti-Ubun-Ubun**:
