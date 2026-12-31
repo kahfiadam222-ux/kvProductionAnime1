@@ -1475,5 +1475,194 @@
   "lama": 0.52,
   "puncak": 0.042,
   "prompt": "Katana slid firmly back into its scabbard, smooth loud metal hiss ending in one heavy solid KLAK"
+ },
+ "tajam_genggam": {
+  "arti": "tana guard flicked open with one bright piercing steel click",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.103,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a katana guard flicked open with one bright piercing steel click"
+ },
+ "tajam_cabut": {
+  "arti": "motion, high piercing metallic SHIIING, bright ringing steel",
+  "kelompok": "gerak_benturan",
+  "lama": 1.07,
+  "puncak": 0.078,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a katana drawn in one lightning motion, high piercing metallic SHIIING, bright ringing steel"
+ },
+ "tajam_petir": {
+  "arti": "ric crackle snapping along a blade, bright high voltage zaps",
+  "kelompok": "gerak_benturan",
+  "lama": 0.9,
+  "puncak": 0.126,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. razor sharp electric crackle snapping along a blade, bright high voltage zaps"
+ },
+ "tajam_kelebat": {
+  "arti": "sh step, one cracking electric snap and a tight fast air zip",
+  "kelompok": "gerak_benturan",
+  "lama": 0.6,
+  "puncak": 0.165,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. instant lightning flash step, one cracking electric snap and a tight fast air zip"
+ },
+ "dahsyat_t_tebas": {
+  "arti": " pitched steel SLING cutting metal, then a short hard impact",
+  "kelompok": "gerak_benturan",
+  "lama": 0.83,
+  "puncak": 0.271,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one ultra sharp katana slash, high pitched steel SLING cutting metal, then a short hard impact"
+ },
+ "dahsyat_t_zirah": {
+  "arti": "lean in two, piercing metal shear and short clattering burst",
+  "kelompok": "gerak_benturan",
+  "lama": 0.93,
+  "puncak": 0.182,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. iron armor sliced clean in two, piercing metal shear and short clattering burst"
+ },
+ "tajam_hantam": {
+  "arti": "ist punching a stone floor, short hard crack and rubble snap",
+  "kelompok": "gerak_benturan",
+  "lama": 0.76,
+  "puncak": 0.141,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. an iron fist punching a stone floor, short hard crack and rubble snap"
+ },
+ "dahsyat_t_pamungkas": {
+  "arti": "inal hit, one tight massive impact with a sharp crack on top",
+  "kelompok": "gerak_benturan",
+  "lama": 0.83,
+  "puncak": 0.235,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. final hit, one tight massive impact with a sharp crack on top"
+ },
+ "tajam_putar": {
+  "arti": "atana twirled very fast, three sharp whistling blade swishes",
+  "kelompok": "gerak_benturan",
+  "lama": 0.8,
+  "puncak": 0.179,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a katana twirled very fast, three sharp whistling blade swishes"
+ },
+ "tajam_ayun": {
+  "arti": " one heavy weapon swung very fast, sharp whistling air slice",
+  "kelompok": "gerak_benturan",
+  "lama": 0.44,
+  "puncak": 0.133,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one heavy weapon swung very fast, sharp whistling air slice"
+ },
+ "tajam_sarung": {
+  "arti": "d, short bright steel slide ending in a sharp snapping CLICK",
+  "kelompok": "gerak_benturan",
+  "lama": 0.84,
+  "puncak": 0.187,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a katana sheathed, short bright steel slide ending in a sharp snapping CLICK"
+ },
+ "tajam_hindar_a": {
+  "arti": "swift body dodge, very quick tight air zip with a cloth snap",
+  "kelompok": "gerak_benturan",
+  "lama": 0.46,
+  "puncak": 0.125,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a swift body dodge, very quick tight air zip with a cloth snap"
+ },
+ "tajam_hindar_b": {
+  "arti": "ast backward evasive hop, short crisp whoosh and cloth flick",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.125,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a fast backward evasive hop, short crisp whoosh and cloth flick"
+ },
+ "tajam_derit": {
+  "arti": " iron armor joints moving, short harsh metal creak and clank",
+  "kelompok": "gerak_benturan",
+  "lama": 0.6,
+  "puncak": 0.122,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. heavy iron armor joints moving, short harsh metal creak and clank"
+ },
+ "tajam_langkah_a": {
+  "arti": "tack. one heavy iron boot stomp on stone, hard metallic thud",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.175,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one heavy iron boot stomp on stone, hard metallic thud"
+ },
+ "tajam_langkah_b": {
+  "arti": "eavy armored footstep on brick pavement, clanking iron stomp",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.187,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. one heavy armored footstep on brick pavement, clanking iron stomp"
+ },
+ "tajam_mendarat": {
+  "arti": " hard from height on stone, sharp boot impact and grit burst",
+  "kelompok": "gerak_benturan",
+  "lama": 0.65,
+  "puncak": 0.197,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a person landing hard from height on stone, sharp boot impact and grit burst"
+ },
+ "tajam_dentam": {
+  "arti": "rmored giant stomping to a halt, one deep hard metallic boom",
+  "kelompok": "gerak_benturan",
+  "lama": 0.83,
+  "puncak": 0.194,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. huge armored giant stomping to a halt, one deep hard metallic boom"
+ },
+ "tajam_uap": {
+  "arti": "ack. a sharp burst of pressurised steam from an iron machine",
+  "kelompok": "gerak_benturan",
+  "lama": 0.77,
+  "puncak": 0.141,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a sharp burst of pressurised steam from an iron machine"
+ },
+ "tajam_lompat": {
+  "arti": " athletic jump takeoff, foot push and fast rising air whoosh",
+  "kelompok": "gerak_benturan",
+  "lama": 0.46,
+  "puncak": 0.107,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. an athletic jump takeoff, foot push and fast rising air whoosh"
+ },
+ "tajam_seret": {
+  "arti": " boots skidding hard to a stop on stone, sharp gritty scrape",
+  "kelompok": "gerak_benturan",
+  "lama": 0.65,
+  "puncak": 0.141,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. boots skidding hard to a stop on stone, sharp gritty scrape"
+ },
+ "tajam_bata": {
+  "arti": "through a brick wall corner, sharp crack and bricks breaking",
+  "kelompok": "gerak_benturan",
+  "lama": 0.72,
+  "puncak": 0.181,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. an iron fist smashing through a brick wall corner, sharp crack and bricks breaking"
+ },
+ "tajam_jubah": {
+  "arti": "k. a long coat snapping in a fast turn, one crisp cloth flap",
+  "kelompok": "gerak_benturan",
+  "lama": 0.59,
+  "puncak": 0.1,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a long coat snapping in a fast turn, one crisp cloth flap"
+ },
+ "tajam_peti": {
+  "arti": "ttack. a wooden crate kicked and knocked, sharp wood clatter",
+  "kelompok": "gerak_benturan",
+  "lama": 0.62,
+  "puncak": 0.175,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a wooden crate kicked and knocked, sharp wood clatter"
+ },
+ "tajam_besi": {
+  "arti": "eel armor plates dropping onto stone, sharp clanging clatter",
+  "kelompok": "gerak_benturan",
+  "lama": 0.75,
+  "puncak": 0.222,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. heavy steel armor plates dropping onto stone, sharp clanging clatter"
+ },
+ "tajam_remuk": {
+  "arti": "tack. stone floor cracking open, short crunchy brittle crack",
+  "kelompok": "gerak_benturan",
+  "lama": 0.55,
+  "puncak": 0.197,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. stone floor cracking open, short crunchy brittle crack"
+ },
+ "tajam_geser": {
+  "arti": ". a boot pivoting quickly on gritty stone, short sharp scuff",
+  "kelompok": "gerak_benturan",
+  "lama": 0.47,
+  "puncak": 0.107,
+  "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a boot pivoting quickly on gritty stone, short sharp scuff"
  }
 }
