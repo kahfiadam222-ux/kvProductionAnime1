@@ -78,8 +78,15 @@ def ganti(sfx):
         out.append((round(max(0,w),3),'ai_'+baru,gg)); n+=1
     out.append((123.6,'ai_kirim_dengung',.55)); print('diganti',n); print('zirah (detik,bunyi,jarak m,kekuatan):',log); return out
     
+
+def LAGU(asli):   # musik ElevenLabs menggantikan musik bawaan, dengan tingkat keras yang sama
+    T_=np.load(S+'/musik/lagu.npy')[:len(asli)].astype(np.float32); T_=np.pad(T_,((0,len(asli)-len(T_)),(0,0))).astype(np.float32)
+    keras=lambda x: float(np.sqrt((np.asarray(x)**2).mean()))
+    k=keras(asli)/keras(T_)*1.15; print('musik diganti, penguatan %.2f'%k); return T_*k
 src=Path(M+'/scripts/buat.py').read_text().split('# 4. gambar')[0]
 kunci='ep["subtitle"] = sub; J ='; assert kunci in src
 src=src.replace(kunci,'sfx = ganti(sfx)\n'+kunci)
 sys.argv=['buat.py',S+'/eps6/eps6.json','--out',S+'/eps6/film3','--rekaman',S+'/eps6/vo_eps6.mp3']
-exec(compile(src,M+'/scripts/buat.py','exec'),{'__file__':M+'/scripts/buat.py','__name__':'__main__','ganti':ganti})
+assert '; mix = bunyi.campur(' in src
+src=src.replace('; mix = bunyi.campur(', '; mus = LAGU(mus); mix = bunyi.campur(').replace('# 3. audio + subtitle', '# 3. audio + subtitle\nep["durasi"] = 174.133')
+exec(compile(src,M+'/scripts/buat.py','exec'),{'__file__':M+'/scripts/buat.py','__name__':'__main__','ganti':ganti,'LAGU':LAGU})
