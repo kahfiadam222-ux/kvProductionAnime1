@@ -1664,5 +1664,68 @@
   "lama": 0.47,
   "puncak": 0.107,
   "prompt": "Anime fight foley, very sharp, crisp and punchy, tight short attack. a boot pivoting quickly on gritty stone, short sharp scuff"
+ },
+ "ref_genggam": {
+  "arti": "A thumb pushes a katana guard out of its sheath: one sharp m",
+  "kelompok": "gerak_benturan",
+  "lama": 0.4,
+  "puncak": 0.099,
+  "prompt": "A thumb pushes a katana guard out of its sheath: one sharp metallic snap click with a low punchy thump. Dry, close, clean sound effect, no music, no voices, no reverb."
+ },
+ "ref_cabut": {
+  "arti": "Katana unsheathing: a ringing resonant steel tone swells and",
+  "kelompok": "gerak_benturan",
+  "lama": 1.05,
+  "puncak": 0.441,
+  "prompt": "dirakit (rakit.py) meniru contoh"
+ },
+ "ref_ayun": {
+  "arti": "One deep heavy sword whoosh, airy with a strong low body.",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.277,
+  "prompt": "One deep heavy sword whoosh, airy with a strong low body. Dry, close, clean sound effect, no music, no voices, no reverb."
+ },
+ "ref_putar": {
+  "arti": "A sword spinning through the air: two full deep whooshes one",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.517,
+  "prompt": "dirakit (rakit.py) meniru contoh"
+ },
+ "ref_sarung": {
+  "arti": "A singing steel blade rings with rising harmonic tones and e",
+  "kelompok": "gerak_benturan",
+  "lama": 0.95,
+  "puncak": 0.627,
+  "prompt": "dirakit (rakit.py) meniru contoh"
+ },
+ "ref_dengung": {
+  "arti": "Low ominous rumbling swell that rises steadily in power, end",
+  "kelompok": "gerak_benturan",
+  "lama": 2.15,
+  "puncak": 1.77,
+  "prompt": "Low ominous rumbling swell that rises steadily in power, ending with a bright airy rush. Dry, close, clean sound effect, no music, no voices, no reverb."
+ },
+ "ref_petir": {
+  "arti": "Intense anime lightning technique: thousands of chirping ele",
+  "kelompok": "gerak_benturan",
+  "lama": 1.8,
+  "puncak": 0.237,
+  "prompt": "dirakit (rakit.py) meniru contoh"
+ },
+ "ref_kelebat": {
+  "arti": "Lightning strike dash: a piercing electric screech with fall",
+  "kelompok": "gerak_benturan",
+  "lama": 1.2,
+  "puncak": 0.021,
+  "prompt": "Lightning strike dash: a piercing electric screech with falling tones and a burst of crackling sparks. Dry, close, clean sound effect, no music, no voices, no reverb."
+ },
+ "dahsyat_r_tebas": {
+  "arti": "Violent anime sword clash slash: sharp steel cut, hard impac",
+  "kelompok": "gerak_benturan",
+  "lama": 1.0,
+  "puncak": 0.306,
+  "prompt": "Violent anime sword clash slash: sharp steel cut, hard impact and a burst of rushing debris. Dry, close, clean sound effect, no music, no voices, no reverb."
  }
 }
