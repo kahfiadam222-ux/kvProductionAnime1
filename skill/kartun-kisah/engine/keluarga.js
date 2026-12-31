@@ -84,6 +84,19 @@ export const keluarga = ({ bahan, h, blok, garis, bidang, bulat, M, lipatK, pipa
       luar: { buka: [24, 24], h: [.98, .02], l: 1.10, f: (k) => { blok(k, mr); lipatK(k, mr, 5, .06); usang(k, 1024, 512, mr, 8); tambal(k, 700, 260, 130, 110, p.w3, -.08); for (const y of [110, 220, 330, 440]) bulat(k, 14, y, 8, '#8a7a60'); } },
       rok: { p: 46, buka: 0, polos: 1, pinggang: .2, robek: .7, f: (k) => { blok(k, rk); lipatK(k, rk, 8, .10); usang(k, 1024, 512, rk, 12); tambal(k, 180, 260, 150, 130, p.w3, .07); tambal(k, 620, 330, 130, 110, h(rk, .16), -.06); } },
       celana: { ...celana('#3a3436', [5.5, 5.9, 5.4, 4.8, 4.8, 4.4, 4.0]), s: .95 }, sabuk: { y: [3.8, .6], f: sabukKulit('#3a2a20'), kancing: '#7a7468' }, sepatu: bt }; },
+    // Pendekar Tempa (rancangan khas kota tempa): baju silang tanpa kerah, celemek kulit pandai besi terbelah, celana lebar diikat di betis,
+    // gelang lengan kulit, bantalan bahu kulit berpaku, sabuk kuningan, dan lambang roda gigi di punggung. badan.v = 0..3 memberi variasi.
+    pendekarTempa: (p) => { const kn = p.w, ak = p.w2, kl = p.w3, v = p.v || 0, o = K.ottoTempa(p), kulit = (k) => { blok(k, kl); lipatK(k, kl, 3, .05); usang(k, 1024, 512, kl, 14); jahitan(k, [[0, 34], [1024, 34]], h(kl, .3)); jahitan(k, [[0, 480], [1024, 480]], h(kl, .3)); };
+      return { tenun: { lengan: 'linen', badan: 'linen', celana: 'linen', rok: 'kepar' }, lembut: 1, otot: 0, lengan: gulung(kn, v === 3 ? .34 : .56),
+        badan: (k, P, G) => { P([[-180, 1], [180, 1], [180, 0], [-180, 0]], kn); P([[-22, 1], [22, 1], [2, .48]], h(ak, .12)); G([[-26, 1], [30, .10]], 22, ak); G([[26, 1], [-6, .56]], 22, h(ak, -.22)); P([[-180, .16], [180, .16], [180, .02], [-180, .02]], h(kn, -.35)); G([[-70, .92], [52, .24]], 13, kl); },
+        anggota: [{ pada: 'lengan', a: .66, b: .90, r: [6.3, 6.4, 6.0], f: (k) => { kulit(k); for (const y of [120, 250, 380]) blok(k, h(kl, -.3), y, 26); } }, { pada: 'kaki', a: .66, b: .95, r: [6.0, 5.8, 5.4], f: (k) => { blok(k, h(kn, .22)); for (let y = 40; y < 500; y += 62) blok(k, h(kn, -.3), y, 16); } }],
+        rok: { p: v === 1 ? 52 : v === 2 ? 30 : 40, buka: v === 2 ? 120 : 64, polos: 1, pinggang: .2, robek: v === 1 ? .7 : .2, f: kulit },
+        celana: { ...celana(h(kn, -.18), [6.4, 7.8, 8.0, 7.0, 5.6, 4.6, 4.2]), s: .97 }, sabuk: { y: [4.4, .8], f: sabukKulit(h(kl, -.25)), kancing: '#d8a84a' }, sepatu: '#2c201a',
+        pasang: (A) => { const bk = bahan(kl, { kasar: .62 }), bs = bahan('#d8a84a', { kasar: .34, logam: .9 }), sisi = v % 2 ? -1 : 1;
+          for (let i = 0; i < 2; i++) { const q = new T.Mesh(new T.SphereGeometry(9.2 - i * 1.4, 24, 12, 0, PI * 2, 0, PI * .5), bk); q.scale.set(1.04, .66, 1.0); q.position.set(0, 41.5 - i * 4.0, sisi * (16.6 + i * 1.6)); A.add(q); }
+          for (let i = 0; i < 4; i++) A.add(kotak(1.3, 1.3, 1.3, bs, -4.5 + i * 3, 45.6, sisi * 16.6));
+          const g = new T.Mesh(new T.TorusGeometry(4.6, 1.05, 10, 28), bs); g.rotation.y = PI / 2; g.position.set(-11.6, 24, 0); A.add(g);
+          for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2, gg = kotak(1.2, 1.8, 1.8, bs, -11.6, 24 + Math.sin(a) * 6.2, Math.cos(a) * 6.2); gg.rotation.x = -a; A.add(gg); } } }; },
     // Tabib Tempa: jas putih gading selutut dengan ikat lengan merah, blus gelap, rok panjang, tas obat.
     tabibTempa: (p) => { const js = p.w, rk = p.w2, bt = '#3a2e2c'; return { tenun: { lengan: 'linen', luar: 'linen', badan: 'linen', rok: 'linen', celana: 'rajut' }, lembut: 1, otot: 0, lengan: lenganJaket(js, (k) => { blok(k, '#b8443a', 150, 70); k.fillStyle = '#f4ecdc'; k.fillRect(246, 160, 20, 50); k.fillRect(231, 175, 50, 20); blok(k, h(js, -.14), 446, 66); }, .93),
       badan: (k, P, G) => { P([[-180, 1], [180, 1], [180, 0], [-180, 0]], '#4a5a62'); G([[0, 1], [0, 0]], 4, '#2e3a40'); for (const y of [.86, .72, .58, .44, .30]) G([[3, y], [4, y]], 7, '#d8b067'); },

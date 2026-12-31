@@ -1,0 +1,117 @@
+#buka
+@gunther
+G|Semua... baik-baik saja.
+N|Suaranya gemetar.
+@pulang
+K|Ayahmu nunggu. Ayo pulang.
+M|Kamu dengar suara Pak Gunther tadi? Dia ketakutan.
+M|Tiap tengah malam ada gerobak makanan jalan. Aku mau ikuti.
+K|Satu malam aja. Aku temani.
+@gerbang
+N|Di gerbang, Lotte mencatat semua gerobak.
+M|Lotte, gerobak itu dibawa ke mana?
+L|Jangan tanya aku. Kalau aku ngomong, ibuku nggak dikasih makan.
+M|Aku nggak bakal sebut namamu. Siapa yang nyuruh?
+L|...Matthias Kroll. Ajudan Pak Gunther.
+@susup_mika
+=1.5
+@susup_atap
+=1.9
+@gudang
+N|Gerobaknya nggak keluar kota. Masuk ke bawah menara!
+M|Ini makanan satu kota!
+N|Busuk ditimbun. Padahal warga kelaparan.
+@puncak_a
+N|Di puncak menara.
+M|Pak Gunther, kenapa bohong?
+G|Aku cuma disuruh baca.
+@puncak_b
+R|Bacanya bagus, kan?
+M|Kenapa warga dibikin lapar?
+R|Orang lapar nggak bisa melawan.
+@alarm
+N|Alarm! Penjaga besi datang. Puluhan!
+=1.4
+@kepung
+N|Dan para pendekar Tempa.
+=1.8
+@pesan
+K|Mika, lari. Jangan nengok.
+M|Kamu sendirian?
+K|Mereka yang kurang orang.
+@diam
+=1.6
+@kilat
+=2.4
+@serbu
+=2.65
+@putar
+=2.45
+@rentet
+=2.6
+@sapu
+=3.4
+@lompat
+=2.3
+@godam
+=1.86
+@udara
+=1.88
+@pedang
+=1.88
+@balas
+=1.52
+@orbit
+=3.0
+@akhir
+=2.2
+K|Selesai.
+@tumbang
+=2.8
+@cegat
+P|Mau ke mana, anak kecil?
+M|Ke tempat yang badanmu nggak muat.
+@gerobak
+=6.2
+@bangkit
+N|Tapi menara berdengung. Semua bangun lagi!
+=1.4
+@tebas_besi
+=4.2
+@terlempar
+=3.5
+@teriak
+M|Kenshin!
+@jangan
+K|Jangan ke sini!
+@napas
+=2.5
+@maju
+=1.8
+K|Aku nggak bisa selamanya!
+@lampu1
+=1.3
+@lampu2
+=3.2
+@beku
+N|Semua lampu Tempa mati. Zirah berhenti.
+N|Cuma rumah tabib yang terang.
+@siapa
+R|Siapa?!
+@tukang
+A|Tukang servis.
+@apa
+R|Apa?
+@tiga_hari
+A|Tiga hari aku lewat depanmu. Nggak kamu lihat.
+@kai_mika
+M|Kak Kai?! Kenapa nggak bilang?
+A|Kalau kubilang, kamu pasti lihat ke arahku.
+@obor
+N|Gudang dibuka. Malam itu, Tempa makan bareng.
+=1.6
+@kabur
+N|Tapi Kroll kabur bawa satu gerobak. Isinya bukan makanan.
+@halaman
+R|Halaman ini lebih mahal dari satu kota.
+=1.2

@@ -6,7 +6,7 @@ const P = (o) => pose({ zl: 13, zr: 13, jl: 'lemas', jr: 'lemas', ...o });
 /** Satu telapak: fase f; terangkat dan maju saat cos f > 0, menapak lurus ke belakang selebihnya. */
 export const telapak = (f, L, angkat = 9) => { const u = ((f + PI / 2) / (2 * PI) % 1 + 1) % 1; return u < .5 ? [-L * cos(u * 2 * PI), angkat * sin(u * 2 * PI)] : [L * (1 - (u - .5) * 4), 0]; };
 export const AKTING = {
-  tegak: P({ hy: 83, kl: [-14, 0], kr: [13, 0], tl: [-17, 78], tr: [18, 79], alis: .3 }),
+  tegak: P({ hy: 91.4, kl: [-9, 0], kr: [9, 0], tl: [-14, 84], tr: [14, 84], alis: .3 }),
   santai: P({ hy: 82, kl: [-12, 0], kr: [18, 0], tl: [-18, 80], tr: [14, 92], pd: .15, alis: -.2, mulut: .15 }),
   ancang: P({ hy: 70, hx: -6, cd: .20, kl: [-26, 0], kr: [20, 0], tl: [-34, 88], tr: [-20, 84], pd: .3, alis: .6 }),
   sapa: P({ hy: 84, cd: -.06, kl: [-14, 0], kr: [15, 0], tl: [-20, 80], tr: [32, 158], zr: 24, jr: 'buka', alis: -.5, mulut: .7, kp: .06 }),
@@ -31,15 +31,16 @@ export const AKTING = {
   rem: P({ hy: 62, hx: -14, cd: -.22, kl: [-36, 0], kr: [36, 0], tl: [-46, 116], tr: [34, 124], jl: 'kembang', jr: 'kembang', kp: .1, alis: .4, mulut: .4 }),
   kaget: P({ hy: 80, hx: -10, cd: -.20, kl: [-30, 0], kr: [12, 0], tl: [24, 126], tr: [32, 122], jl: 'kembang', jr: 'kembang', kp: .12, alis: -.9, mulut: .9, senyum: -.5, mata: 1.25 }),
   tahanDiri: P({ hy: 80, hx: -4, cd: -.06, kl: [-22, 0], kr: [16, 0], tl: [36, 112], tr: [42, 108], jl: 'buka', jr: 'buka', alis: -.8, mulut: .7, senyum: -.5 }),
-  lesu: P({ hy: 78, cd: .22, kp: -.42, kl: [-13, 0], kr: [13, 0], tl: [6, 72], tr: [16, 72], alis: -.9, senyum: -.9, mata: .4 }),
+  lesu: P({ hy: 91.4, kl: [-9, 0], kr: [9, 0], cd: .02, kp: -.3, tl: [-13, 83], tr: [13, 83], alis: -.9, senyum: -.9, mata: .4 }),
+  heran: P({ hy: 91.4, kl: [-9, 0], kr: [9, 0], tl: [-15, 85], tr: [15, 85], alis: -.9, mulut: .5, senyum: -.3, mata: 1.25 }),
   tengadah: P({ hy: 83, cd: -.14, kp: .34, kl: [-16, 0], kr: [16, 0], tl: [-20, 78], tr: [20, 80], alis: -.6, mulut: .5, senyum: 0, mata: 1.2 }),
   tegap: P({ hy: 80, hx: 2, cd: .04, kl: [-28, 0], kr: [22, 0], tl: [-26, 84], tr: [24, 86], jl: 'kepal', jr: 'kepal', kp: -.06, alis: 1 }),
   sibak: P({ hy: 81, cd: -.06, kl: [-24, 0], kr: [18, 0], tl: [-54, 122], tr: [20, 96], jl: 'kembang', pd: -.45, alis: .6 }),
-  pinggang: P({ hy: 82, cd: -.04, kl: [-20, 0], kr: [20, 0], tl: [-3, 90], tr: [3, 90], zl: 15, zr: 15, el: [-.55, .12, 1, 1], er: [-.55, .12, 1, 1], jl: 'kepal', jr: 'kepal', alis: .1, mulut: .25 }),
+  pinggang: P({ hy: 91.4, kl: [-9, 0], kr: [9, 0], tl: [-13, 85], tr: [13, 85], alis: .1 }),
   hormat: P({ hy: 78, cd: .30, kp: -.12, kl: [-16, 0], kr: [12, 0], tl: [18, 108], tr: [20, 106], zl: 3, zr: 3, jl: 'buka', jr: 'buka', alis: -.2, mata: .3 }),
   anggun: P({ hy: 84, cd: -.03, kl: [-9, 0], kr: [10, 0], tl: [14, 92], tr: [16, 90], zl: 4, zr: 4, alis: -.2, mulut: .2 }),
   belai: P({ hy: 83, cd: .02, kl: [-11, 0], kr: [14, 0], tl: [12, 92], tr: [36, 106], zl: 5, zr: 30, jr: 'ulur', alis: -.4, mulut: .3 }),
-  baca: P({ hy: 82, cd: .06, kp: -.22, kl: [-14, 0], kr: [15, 0], tl: [30, 114], tr: [32, 112], zl: 15, zr: 15, jl: 'genggam', jr: 'genggam', alis: .3 }),
+  baca: P({ hy: 91.4, cd: 0, kp: -.22, kl: [-9, 0], kr: [9, 0], tl: [30, 122], tr: [32, 120], zl: 15, zr: 15, jl: 'genggam', jr: 'genggam', alis: .3 }),
   kacamata: P({ hy: 83, cd: .02, kp: -.06, kl: [-15, 0], kr: [15, 0], tl: [-16, 80], tr: [12, 146], zr: 23, er: [.1, -.7, 1, .9], jr: 'tunjuk', alis: .6 }),
   paluAtas: P({ hy: 80, hx: -4, cd: -.12, kl: [-26, 0], kr: [22, 0], tl: [32, 96], tr: [4, 152], th: 2.1, alis: .8, mulut: .3 }),
   paluKena: P({ hy: 64, hx: 8, cd: .40, kl: [-34, 0], kr: [26, 0], tl: [36, 72], tr: [48, 76], th: -.35, alis: 1, mulut: .7 }),

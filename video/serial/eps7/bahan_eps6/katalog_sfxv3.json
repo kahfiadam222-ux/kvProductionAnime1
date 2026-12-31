@@ -1,0 +1,450 @@
+{
+ "tapak_lari_1": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.007,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_2": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.013,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_3": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_4": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.009,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "lari_tanah": {
+  "arti": "Lari cepat beruntun",
+  "kelompok": "gerak_benturan",
+  "lama": 1.78,
+  "puncak": 0.601,
+  "prompt": "A person sprinting past on stone paving, fast even footsteps, light clothing movement"
+ },
+ "langkah_kayu": {
+  "arti": "Langkah di lantai kayu",
+  "kelompok": "gerak_benturan",
+  "lama": 1.57,
+  "puncak": 0.602,
+  "prompt": "Slow calm footsteps in boots on an old wooden floor"
+ },
+ "lompat": {
+  "arti": "Tolakan lompat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.48,
+  "puncak": 0.2,
+  "prompt": "A fighter kicks off the stone ground and leaps, quick foot scrape followed by cloth rushing upward"
+ },
+ "mendarat_kuat": {
+  "arti": "Mendarat keras",
+  "kelompok": "gerak_benturan",
+  "lama": 0.23,
+  "puncak": 0.013,
+  "prompt": "A heavy person lands from a high jump in boots on stone, solid thud with grit scattering"
+ },
+ "seret_kaki": {
+  "arti": "Kaki terseret mengerem",
+  "kelompok": "gerak_benturan",
+  "lama": 0.71,
+  "puncak": 0.225,
+  "prompt": "Boots sliding to a hard stop on gritty stone paving"
+ },
+ "jubah_kibas": {
+  "arti": "Jubah berkibar",
+  "kelompok": "gerak_benturan",
+  "lama": 0.31,
+  "puncak": 0.068,
+  "prompt": "A heavy long coat flaps twice as someone turns fast"
+ },
+ "wus_lembut": {
+  "arti": "Gerak badan cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.23,
+  "puncak": 0.089,
+  "prompt": "A person ducks fast, heavy coat fabric whipping through the air"
+ },
+ "wus_cambuk": {
+  "arti": "Ayunan sangat cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.19,
+  "puncak": 0.049,
+  "prompt": "A leg swings past at extreme speed, one short aggressive air swoosh"
+ },
+ "lesat": {
+  "arti": "Melesat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.44,
+  "puncak": 0.08,
+  "prompt": "A warrior dashes forward in a burst, foot push then a tight rush of wind"
+ },
+ "balik_cepat": {
+  "arti": "Waktu kembali cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.21,
+  "puncak": 0.207,
+  "prompt": "Short reversed rush of air ending abruptly"
+ },
+ "kelebat_lenyap": {
+  "arti": "Lenyap seketika",
+  "kelompok": "gerak_benturan",
+  "lama": 0.37,
+  "puncak": 0.035,
+  "prompt": "A ninja vanishes, very short gust and a small puff of dust"
+ },
+ "kelebat_muncul": {
+  "arti": "Muncul di titik lain",
+  "kelompok": "gerak_benturan",
+  "lama": 0.12,
+  "puncak": 0.004,
+  "prompt": "A ninja lands out of nowhere, tiny gust and a light foot tap"
+ },
+ "kelebat_petir": {
+  "arti": "Pindah dengan petir",
+  "kelompok": "gerak_benturan",
+  "lama": 0.64,
+  "puncak": 0.099,
+  "prompt": "A swordsman darts forward with electricity, brief crackling arc and rushing air"
+ },
+ "kelebat_kaca": {
+  "arti": "Pindah lewat cermin",
+  "kelompok": "gerak_benturan",
+  "lama": 0.52,
+  "puncak": 0.073,
+  "prompt": "Thin sheet of glass splinters as something passes through, delicate and fast"
+ },
+ "kelebat_bayang": {
+  "arti": "Bayangan menerjang",
+  "kelompok": "gerak_benturan",
+  "lama": 0.57,
+  "puncak": 0.103,
+  "prompt": "A dark smoky creature lunges forward, breathy hiss and dense rush of air"
+ },
+ "pukul_jab": {
+  "arti": "Jab ke perut",
+  "kelompok": "gerak_benturan",
+  "lama": 0.18,
+  "puncak": 0.014,
+  "prompt": "A fast fist jab lands in the stomach, tight thump on clothing, realistic martial arts hit"
+ },
+ "pukul_silang": {
+  "arti": "Pukulan silang",
+  "kelompok": "gerak_benturan",
+  "lama": 0.17,
+  "puncak": 0.012,
+  "prompt": "A hard cross punch lands on the jaw, sharp smack with a solid body thump"
+ },
+ "tangkis_lengan": {
+  "arti": "Tangkisan lengan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.17,
+  "puncak": 0.011,
+  "prompt": "A strong punch is blocked by a forearm, hard slap of flesh and bone with leather sleeve"
+ },
+ "tonjok": {
+  "arti": "Pukulan padat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.17,
+  "puncak": 0.014,
+  "prompt": "A bare knuckle punch to the chest, dense and punchy"
+ },
+ "tendang": {
+  "arti": "Tendangan mengenai badan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.29,
+  "puncak": 0.04,
+  "prompt": "A powerful flying kick slams into a chest, big hard smack with heavy body thud"
+ },
+ "uppercut": {
+  "arti": "Pukulan ke atas",
+  "kelompok": "gerak_benturan",
+  "lama": 0.19,
+  "puncak": 0.011,
+  "prompt": "A brutal uppercut connects under the chin, hard crack and thump"
+ },
+ "pukul_tajam_1": {
+  "arti": "Pukulan cepat",
+  "kelompok": "gerak_benturan",
+  "lama": 0.36,
+  "puncak": 0.004,
+  "prompt": "One snappy martial arts film punch impact"
+ },
+ "pukul_tajam_2": {
+  "arti": "Pukulan keras",
+  "kelompok": "gerak_benturan",
+  "lama": 0.31,
+  "puncak": 0.046,
+  "prompt": "One heavy martial arts film punch impact, meaty and sharp"
+ },
+ "pukul_tajam_3": {
+  "arti": "Tendangan tajam",
+  "kelompok": "gerak_benturan",
+  "lama": 0.24,
+  "puncak": 0.018,
+  "prompt": "One loud roundhouse kick smacking hard on a heavy leather punching bag, sharp slap"
+ },
+ "terpental": {
+  "arti": "Badan terlempar dan terseret",
+  "kelompok": "gerak_benturan",
+  "lama": 0.56,
+  "puncak": 0.023,
+  "prompt": "A body hits stone ground on its back and slides, thud, cloth and grit scraping to a stop"
+ },
+ "renyah_1": {
+  "arti": "Batu retak",
+  "kelompok": "gerak_benturan",
+  "lama": 0.29,
+  "puncak": 0.042,
+  "prompt": "A paving stone cracks in two"
+ },
+ "renyah_2": {
+  "arti": "Kayu dan batu patah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.33,
+  "puncak": 0.004,
+  "prompt": "A wooden crate smashes against stone, short splintering crunch"
+ },
+ "renyah_3": {
+  "arti": "Patahan keras",
+  "kelompok": "gerak_benturan",
+  "lama": 0.31,
+  "puncak": 0.004,
+  "prompt": "A thick dry branch snaps in half"
+ },
+ "renyah_4": {
+  "arti": "Kerikil remuk",
+  "kelompok": "gerak_benturan",
+  "lama": 0.25,
+  "puncak": 0.004,
+  "prompt": "Stones crushed under a heavy stomp"
+ },
+ "dentam": {
+  "arti": "Dentuman puncak",
+  "kelompok": "gerak_benturan",
+  "lama": 0.37,
+  "puncak": 0.022,
+  "prompt": "A massive punchy impact, tight deep boom with a hard attack that stops quickly"
+ },
+ "boom_1": {
+  "arti": "Dentuman menggelegar",
+  "kelompok": "gerak_benturan",
+  "lama": 0.61,
+  "puncak": 0.032,
+  "prompt": "A close powerful explosion, hard blast with debris, short"
+ },
+ "boom_2": {
+  "arti": "Dentuman meriam",
+  "kelompok": "gerak_benturan",
+  "lama": 0.57,
+  "puncak": 0.016,
+  "prompt": "A cannon fires once at close range, short hard blast"
+ },
+ "boom_3": {
+  "arti": "Tanah dihantam",
+  "kelompok": "gerak_benturan",
+  "lama": 0.55,
+  "puncak": 0.025,
+  "prompt": "A giant hammer smashes the ground, stone bursting apart"
+ },
+ "boom_4": {
+  "arti": "Petir menyambar",
+  "kelompok": "gerak_benturan",
+  "lama": 0.99,
+  "puncak": 0.004,
+  "prompt": "Lightning strikes very close, tearing electric crack, short"
+ },
+ "dahsyat_1": {
+  "arti": "Ledakan pamungkas",
+  "kelompok": "gerak_benturan",
+  "lama": 1.13,
+  "puncak": 0.07,
+  "prompt": "Huge explosion very close, violent blast then crackling debris falling"
+ },
+ "dahsyat_2": {
+  "arti": "Tanah hancur",
+  "kelompok": "gerak_benturan",
+  "lama": 0.75,
+  "puncak": 0.012,
+  "prompt": "The ground bursts open, massive rock impact and rubble falling"
+ },
+ "hantam_pamungkas": {
+  "arti": "Hantaman pamungkas",
+  "kelompok": "gerak_benturan",
+  "lama": 0.69,
+  "puncak": 0.081,
+  "prompt": "The final blow of a fight, colossal hard hit with a short blast of air"
+ },
+ "gelombang_kejut": {
+  "arti": "Gelombang kejut",
+  "kelompok": "gerak_benturan",
+  "lama": 0.67,
+  "puncak": 0.019,
+  "prompt": "A blast wave slams outward, hard air thump and dust rushing away"
+ },
+ "hentak_judul": {
+  "arti": "Judul muncul",
+  "kelompok": "gerak_benturan",
+  "lama": 0.55,
+  "puncak": 0.038,
+  "prompt": "One very loud deep cinematic drum hit, hard attack, muted at once"
+ },
+ "tapak_geser": {
+  "arti": "Kuda-kuda",
+  "kelompok": "gerak_benturan",
+  "lama": 0.47,
+  "puncak": 0.013,
+  "prompt": "A fighter shifts into a wide stance, boot sole scraping firmly on stone"
+ },
+ "kepal": {
+  "arti": "Tangan mengepal",
+  "kelompok": "gerak_benturan",
+  "lama": 0.57,
+  "puncak": 0.436,
+  "prompt": "Leather glove creaking loudly as a hand squeezes into a tight fist"
+ },
+ "bayang_geram": {
+  "arti": "Bayangan menggeram",
+  "kelompok": "gerak_benturan",
+  "lama": 0.78,
+  "puncak": 0.229,
+  "prompt": "A low menacing breathy growl of a shadow creature, close"
+ },
+ "bayang_erang": {
+  "arti": "Bayangan kesakitan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.8,
+  "puncak": 0.372,
+  "prompt": "A shadow creature is hurt, short raspy ghostly cry"
+ },
+ "cakar_sabet": {
+  "arti": "Cakar menyabet",
+  "kelompok": "gerak_benturan",
+  "lama": 0.45,
+  "puncak": 0.217,
+  "prompt": "Large claws slash through the air just missing, sharp fast swipe"
+ },
+ "genggam_pedang": {
+  "arti": "Menggenggam pedang",
+  "kelompok": "gerak_benturan",
+  "lama": 0.29,
+  "puncak": 0.086,
+  "prompt": "A hand closes on a katana hilt, small wooden and metal click, then the blade slides out slightly"
+ },
+ "bilah_ayun": {
+  "arti": "Pedang diayun",
+  "kelompok": "gerak_benturan",
+  "lama": 0.29,
+  "puncak": 0.142,
+  "prompt": "A katana cuts through the air once, clean thin whistle"
+ },
+ "bilah_cakar": {
+  "arti": "Pedang beradu cakar",
+  "kelompok": "gerak_benturan",
+  "lama": 0.35,
+  "puncak": 0.011,
+  "prompt": "A steel katana clashes hard against thick claws, bright metal clang with a hard hit"
+ },
+ "gesek_bilah": {
+  "arti": "Bilah saling menekan",
+  "kelompok": "gerak_benturan",
+  "lama": 0.52,
+  "puncak": 0.26,
+  "prompt": "A sword blade grinds against claws under pressure, tense metal scraping"
+ },
+ "tebas_kilat": {
+  "arti": "Tebasan sekejap",
+  "kelompok": "gerak_benturan",
+  "lama": 0.41,
+  "puncak": 0.034,
+  "prompt": "One lightning fast katana slash cutting clean through a body, razor sharp slice with steel ring"
+ },
+ "asap_pecah": {
+  "arti": "Bayangan pecah jadi asap",
+  "kelompok": "gerak_benturan",
+  "lama": 0.99,
+  "puncak": 0.157,
+  "prompt": "A smoke creature bursts apart, deep airy puff and ash scattering in the wind"
+ },
+ "napas": {
+  "arti": "Napas lelah",
+  "kelompok": "gerak_benturan",
+  "lama": 0.76,
+  "puncak": 0.105,
+  "prompt": "A young man breathing out after a hard fight, quiet tired exhale, close"
+ },
+ "angin_malam": {
+  "arti": "Angin malam sepi",
+  "kelompok": "gerak_benturan",
+  "lama": 14.0,
+  "puncak": 0,
+  "prompt": "Quiet night wind across an empty village square, faint cloth flags flapping, no insects"
+ },
+ "tapak_jalan_1": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.24,
+  "puncak": 0.01,
+  "prompt": "A single quick running footstep, soft boot sole landing on old stone paving"
+ },
+ "tapak_jalan_2": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.3,
+  "puncak": 0.015,
+  "prompt": "A single sprinting footstep, leather boot pushing off gritty stone"
+ },
+ "tapak_jalan_3": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.25,
+  "puncak": 0.014,
+  "prompt": "One light fast footstep of a ninja running on stone, a little grit"
+ },
+ "tapak_jalan_4": {
+  "arti": "Tapak jalan di batu",
+  "kelompok": "gerak_benturan",
+  "lama": 0.27,
+  "puncak": 0.014,
+  "prompt": "One firm running footstep on flagstone with a small scuff"
+ },
+ "tapak_lari_5": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_6": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.012,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_7": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.008,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ },
+ "tapak_lari_8": {
+  "arti": "Tapak lari di jalan (rekaman asli)",
+  "kelompok": "gerak_benturan",
+  "lama": 0.225,
+  "puncak": 0.009,
+  "sumber": "Epidemic Sound: Footsteps, Human, Running, Street (berkas kiriman pengguna)"
+ }
+}

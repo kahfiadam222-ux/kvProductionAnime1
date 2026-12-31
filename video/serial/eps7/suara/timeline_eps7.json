@@ -1,0 +1,260 @@
+[
+ {
+  "s": "gunther",
+  "teks": "Semua... baik-baik saja.",
+  "mulai": 0.0,
+  "selesai": 2.64
+ },
+ {
+  "s": "narator",
+  "teks": "Suaranya gemetar.",
+  "mulai": 2.64,
+  "selesai": 4.24
+ },
+ {
+  "s": "kenshin",
+  "teks": "Ayahmu nunggu. Ayo pulang.",
+  "mulai": 4.38,
+  "selesai": 7.02
+ },
+ {
+  "s": "mika",
+  "teks": "Kamu dengar suara Pak Gunther tadi? Dia ketakutan.",
+  "mulai": 7.02,
+  "selesai": 10.62
+ },
+ {
+  "s": "mika",
+  "teks": "Tiap tengah malam ada gerobak makanan jalan. Aku mau ikuti.",
+  "mulai": 10.62,
+  "selesai": 14.94
+ },
+ {
+  "s": "kenshin",
+  "teks": "Satu malam aja. Aku temani.",
+  "mulai": 14.94,
+  "selesai": 17.66
+ },
+ {
+  "s": "narator",
+  "teks": "Di gerbang, Lotte mencatat semua gerobak.",
+  "mulai": 17.8,
+  "selesai": 20.92
+ },
+ {
+  "s": "mika",
+  "teks": "Lotte, gerobak itu dibawa ke mana?",
+  "mulai": 20.92,
+  "selesai": 23.64
+ },
+ {
+  "s": "lotte",
+  "teks": "Jangan tanya aku. Kalau aku ngomong, ibuku nggak dikasih makan.",
+  "mulai": 23.64,
+  "selesai": 28.44
+ },
+ {
+  "s": "mika",
+  "teks": "Aku nggak bakal sebut namamu. Siapa yang nyuruh?",
+  "mulai": 28.44,
+  "selesai": 31.48
+ },
+ {
+  "s": "lotte",
+  "teks": "...Matthias Kroll. Ajudan Pak Gunther.",
+  "mulai": 31.48,
+  "selesai": 34.52
+ },
+ {
+  "s": "narator",
+  "teks": "Gerobaknya nggak keluar kota. Masuk ke bawah menara!",
+  "mulai": 38.06,
+  "selesai": 41.5
+ },
+ {
+  "s": "mika",
+  "teks": "Ini makanan satu kota!",
+  "mulai": 41.5,
+  "selesai": 43.5
+ },
+ {
+  "s": "narator",
+  "teks": "Busuk ditimbun. Padahal warga kelaparan.",
+  "mulai": 43.5,
+  "selesai": 47.42
+ },
+ {
+  "s": "narator",
+  "teks": "Di puncak menara.",
+  "mulai": 47.56,
+  "selesai": 49.08
+ },
+ {
+  "s": "mika",
+  "teks": "Pak Gunther, kenapa bohong?",
+  "mulai": 49.08,
+  "selesai": 51.56
+ },
+ {
+  "s": "gunther",
+  "teks": "Aku cuma disuruh baca.",
+  "mulai": 51.56,
+  "selesai": 53.4
+ },
+ {
+  "s": "kroll",
+  "teks": "Bacanya bagus, kan?",
+  "mulai": 53.54,
+  "selesai": 54.9
+ },
+ {
+  "s": "mika",
+  "teks": "Kenapa warga dibikin lapar?",
+  "mulai": 54.9,
+  "selesai": 56.9
+ },
+ {
+  "s": "kroll",
+  "teks": "Orang lapar nggak bisa melawan.",
+  "mulai": 56.9,
+  "selesai": 59.22
+ },
+ {
+  "s": "narator",
+  "teks": "Alarm! Penjaga besi datang. Puluhan!",
+  "mulai": 59.36,
+  "selesai": 62.72
+ },
+ {
+  "s": "narator",
+  "teks": "Dan para pendekar Tempa.",
+  "mulai": 64.34,
+  "selesai": 66.18
+ },
+ {
+  "s": "kenshin",
+  "teks": "Mika, lari. Jangan nengok.",
+  "mulai": 68.12,
+  "selesai": 70.44
+ },
+ {
+  "s": "mika",
+  "teks": "Kamu sendirian?",
+  "mulai": 70.44,
+  "selesai": 71.8
+ },
+ {
+  "s": "kenshin",
+  "teks": "Mereka yang kurang orang.",
+  "mulai": 71.8,
+  "selesai": 73.4
+ },
+ {
+  "s": "kenshin",
+  "teks": "Selesai.",
+  "mulai": 103.36,
+  "selesai": 104.24
+ },
+ {
+  "s": "penjaga",
+  "teks": "Mau ke mana, anak kecil?",
+  "mulai": 107.18,
+  "selesai": 108.94
+ },
+ {
+  "s": "mika",
+  "teks": "Ke tempat yang badanmu nggak muat.",
+  "mulai": 108.94,
+  "selesai": 111.18
+ },
+ {
+  "s": "narator",
+  "teks": "Tapi menara berdengung. Semua bangun lagi!",
+  "mulai": 117.52,
+  "selesai": 120.8
+ },
+ {
+  "s": "mika",
+  "teks": "Kenshin!",
+  "mulai": 130.04,
+  "selesai": 131.0
+ },
+ {
+  "s": "kenshin",
+  "teks": "Jangan ke sini!",
+  "mulai": 131.14,
+  "selesai": 132.42
+ },
+ {
+  "s": "kenshin",
+  "teks": "Aku nggak bisa selamanya!",
+  "mulai": 136.86,
+  "selesai": 138.94
+ },
+ {
+  "s": "narator",
+  "teks": "Semua lampu Tempa mati. Zirah berhenti.",
+  "mulai": 143.58,
+  "selesai": 147.34
+ },
+ {
+  "s": "narator",
+  "teks": "Cuma rumah tabib yang terang.",
+  "mulai": 147.34,
+  "selesai": 149.1
+ },
+ {
+  "s": "kroll",
+  "teks": "Siapa?!",
+  "mulai": 149.24,
+  "selesai": 150.2
+ },
+ {
+  "s": "kai",
+  "teks": "Tukang servis.",
+  "mulai": 150.34,
+  "selesai": 151.62
+ },
+ {
+  "s": "kroll",
+  "teks": "Apa?",
+  "mulai": 151.76,
+  "selesai": 152.4
+ },
+ {
+  "s": "kai",
+  "teks": "Tiga hari aku lewat depanmu. Nggak kamu lihat.",
+  "mulai": 152.54,
+  "selesai": 156.14
+ },
+ {
+  "s": "mika",
+  "teks": "Kak Kai?! Kenapa nggak bilang?",
+  "mulai": 156.28,
+  "selesai": 158.84
+ },
+ {
+  "s": "kai",
+  "teks": "Kalau kubilang, kamu pasti lihat ke arahku.",
+  "mulai": 158.84,
+  "selesai": 161.96
+ },
+ {
+  "s": "narator",
+  "teks": "Gudang dibuka. Malam itu, Tempa makan bareng.",
+  "mulai": 162.1,
+  "selesai": 165.78
+ },
+ {
+  "s": "narator",
+  "teks": "Tapi Kroll kabur bawa satu gerobak. Isinya bukan makanan.",
+  "mulai": 167.52,
+  "selesai": 172.08
+ },
+ {
+  "s": "kroll",
+  "teks": "Halaman ini lebih mahal dari satu kota.",
+  "mulai": 172.22,
+  "selesai": 175.34
+ }
+]
