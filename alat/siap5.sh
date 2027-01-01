@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/171780634141/scratchpad; python3 laga5.py; node kk/scripts/laga.mjs laga5.json laga5s.json; mkdir -p uj/m5; PATH=$PWD/palsu:$PATH timeout 100 python3 kk/scripts/buat.py laga5s.json --out uj/m5 --cek --draft > uj/m5.log 2>&1

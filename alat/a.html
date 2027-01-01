@@ -1,4 +1,0 @@
-<style>body{margin:0;background:#6a6488}canvas{width:300px;margin-right:1px;height:276px;object-fit:cover}</style><script type="module">
-import {PETARUNG,APOSE,drawAnime,AW,AH} from '/engine/anime.js';
-const ps=Object.keys(APOSE),ek=['datar','marah','senang','licik','kaget','tertawa','sedih','bingung'];
-Object.values(PETARUNG).forEach((k,i)=>{const c=document.createElement('canvas');c.width=AW;c.height=AH;document.body.append(c);drawAnime(c.getContext('2d'),k,{pose:APOSE[['siaga','ancang','tebas','tusuk','rapal','angkat','melayang','terpental'][i<6?0:i%8]],eks:ek[i%8],t:.4,rapal:i%4==0})});window.ok=1</script>

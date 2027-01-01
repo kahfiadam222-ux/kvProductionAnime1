@@ -1,7 +1,0 @@
-cd /tmp/claude-0/s/171780634141/scratchpad; V=/home/user/video-serial
-r(){ for k in 1 2 3; do node evolusi$1.mjs uj/$2 $3 | tail -1 && return; done; echo GAGAL $1 $3; }
-A(){ TUNGGU=170000 timeout 180 node shotk.mjs "evo.html?id=$2&k=2&s=2.7&w=200&h=292&hd=45&bl=3&p2=$3&ny=1" uj/au/$1.png 1080 1577 2>&1 | grep -v "Shadow\|404" | cut -c1-300 | head -4; }
-D=diam,diam,diam,diam
-(r _kenshin kk1 0-126; r _emma ke1 0-126; r _naira kn1 0-254; r "" ks1 0-150; A 1 guntur,bara,upas,salju siagaTiga,diam,diam,diam) & (r _kenshin kk1 127-253; r _emma ke1 127-253; r "" ks1 150-330; A 2 tirta,rimba,malam,mira $D; A 3 bayu,kawah,wira,surya $D) & (r _klara kl1 0-126; r _klara kl1 127-253; r _air ka1 0-250; r "" ks1 330-576; A 4 baja,dalang,gema,liuk $D) & wait
-X="-c:v libx264 -preset fast -crf 17 -maxrate 16M -bufsize 32M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart"
-for q in "kk1 kenshin kenshin_tiga_pedang_kv1media_v3" "kl1 klara klara_benang_kv1media_v3" "ke1 emma emma_cermin_kv1media_v3" "kn1 naira naira_serigala_angin_kv1media_v3" "ka1 air levin_roh_air_kv1media_v3" "ks1 ev evolusi_kawah_upas_bara_kv1media_v3"; do set -- $q; F=$V/$3.mp4; ffmpeg -v error -y -framerate 24 -i uj/$1/%04d.jpg -i uj/$2.wav $X $F; D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F); echo "$3 $(ls uj/$1 | wc -l) ${D2} $(python3 patah.py $F 0 ${D2%.*} | tail -1) $(ffmpeg -i $F -af loudnorm=print_format=summary -f null - 2>&1 | grep 'Input Int\|Input True' | tr '\n' ' ') $(ls -la $F | awk '{print $5}')"; done; echo SELESAI

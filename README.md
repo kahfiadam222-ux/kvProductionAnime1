@@ -12,7 +12,7 @@ Serial animasi & sinema pertarungan 3D bergaya stick tabung, tokoh utama **Kai d
 | `install.sh` | Skrip instalasi 1 perintah untuk memasang seluruh skill ke `~/.claude/skills/` (global) atau ke folder proyek lain. |
 | `skill/kartun-kisah/engine/jelajah.html` | Penjelajah dunia 3D 17 wilayah (drone dan jalan kaki). |
 | `aset/` & `video/` | Tokoh, senjata, unsur, latar, serta hasil render episode, laga, dan lembar karakter. |
-| `alat/` | Skrip uji dan render selama pengerjaan. |
+| `blender/` | Aset Blender: tokoh bertulang (`tokoh/`) dan 17 wilayah (`wilayah/`). |
 
 ## Instalasi Langsung Claude Skill
 

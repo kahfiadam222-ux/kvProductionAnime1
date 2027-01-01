@@ -1,3 +1,0 @@
-const d='/home/user/kartun-kisah/engine/dunia/';const {Rupa}=await import(d+'rupa.js');const K=await import(d+'kota.js');const {GAYA,PASAR}=await import(d+'gaya.js');const {PUSAT}=await import(d+'istana.js');
-for(const id in GAYA){const G=GAYA[id],P=PASAR[id],o=[];const n=(f)=>{const R=new Rupa(7);try{f(R)}catch(e){return e.message.slice(0,40)}return Math.round(R.i.length/3)};
-console.log(id,'rumah',[1,2,3].map(k=>n(R=>K.rumah(R,G,k,1))).join('/'),'toko',n(R=>K.toko(R,G,P.toko[0],1)),'usaha',P.usaha.map(u=>n(R=>K.usaha(R,G,u,1))).join('/'),'latih',n(R=>K.latihan(R,G,{isi:P.latihan,r:3,b:1})),'pusat',n(R=>PUSAT[id](R,G)));}

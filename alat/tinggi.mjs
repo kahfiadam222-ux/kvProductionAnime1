@@ -1,2 +1,0 @@
-import { Tempat } from '/home/user/kartun-kisah/engine/dunia/tempat.js';
-for (const id of 'suluh arus halilintar layang basal beku zenit gerhana tajuk kawah kaca upas tempa pita panggung gema dlaga'.split(' ')) { const W = (await import(`/home/user/kartun-kisah/engine/dunia/w/${id}.js`)).default, D = new Tempat(W.benih || 1); W.bangun(D); const f = (x, z) => { try { return Math.round(D.h(x, z)); } catch { return '?'; } }; console.log(id.padEnd(11), [-60, -120, -170, -250, -400, -800, -1500].map((z) => f(0, z) + '/' + f(-z * .4, z)).join('  '), W.kabut.rapat); }

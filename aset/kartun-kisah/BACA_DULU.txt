@@ -1,9 +1,0 @@
-PAKET ASET KARTUN KISAH
-
-1_video           demo.mp4 (subtitle menyatu) dan demo_tanpa_subtitle.mp4, 1080x1920, 30 fps
-2_karakter_png    6 tokoh, masing-masing 8 ekspresi dan 11 pose, latar transparan
-3_latar           3 set (pasar, pendopo, arsip): gambar sudut lebar dan dekat, plus klip kamera bergerak 5 detik
-4_audio           VO, audio campuran, SRT demo, 11 efek suara, 3 musik, 10 contoh suara AI
-
-Lisensi: gambar, musik, dan efek suara dibuat khusus untuk paket ini. Suara AI memakai Supertonic 3 (OpenRAIL-M):
-boleh komersial, tetapi wajib diberi keterangan bahwa suaranya buatan AI. Tulis di caption dan nyalakan label AI.

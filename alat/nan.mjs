@@ -1,3 +1,0 @@
-const dir=process.argv[2]; const {GAYA,keadaan,pose}=await import(dir+'/jurus.js'); const {TOKOH}=await import(dir+'/petarung.js');
-for(const id in GAYA){for(const [n,f0] of Object.entries(GAYA[id].jurus)){const J=f0({D:2,z:1}),f={r:[],nyala:[],jarak:[],...J,senjata:TOKOH[id].senjata,pose:J.pose.map(([t,q,m,ex])=>[t,{...pose(q),...(ex||{})},m])};const K={};try{for(let i=0;i<J.lama*240;i++){const s=keadaan(f,i/240);for(const k in s)if([s[k]].flat().some(v=>typeof v==='number'&&!isFinite(v)))(K[k]??=[]).push((i/240).toFixed(2));}}catch(e){console.log(id,n,'GALAT',e.message)}if(Object.keys(K).length)console.log(id,n,Object.entries(K).map(([k,v])=>k+': '+v.length+' ('+v[0]+'..'+v.at(-1)+')').join(' '));}}
-console.log('selesai');

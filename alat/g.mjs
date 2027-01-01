@@ -1,1 +1,0 @@
-import fs from 'fs';const s=fs.readFileSync('/home/user/kartun-kisah/engine/jurus.js','utf8');const i=s.indexOf('export const GAYA'),j=s.indexOf('export const REAKSI');for(const l of s.slice(i,j).split('\n'))console.log(l.slice(0,150));console.log(s.slice(j,j+1200));

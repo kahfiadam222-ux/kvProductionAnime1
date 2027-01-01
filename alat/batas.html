@@ -1,9 +1,0 @@
-<body><script type="module">
-// batas.html : seberapa jauh kepala/badan keluar dari tepi layar di tiap benturan (meter; negatif = terpotong)
-import { Petarung, TOKOH, KOREO } from '/scratch/_ek.js'; import { gerak, KOREO as KO } from '/engine/koreo.js'; import { MUDAH } from '/scratch/_ek.js';
-const P = { api_air: ['bara', 'tirta'], petir_angin: ['guntur', 'bayu'], tanah_es: ['wira', 'salju'], cahaya_gelap: ['surya', 'malam'], alam_magma: ['rimba', 'kawah'], cermin_racun: ['mira', 'upas'], kuat_lentur: ['baja', 'liuk'] };
-const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kamera = (K, t) => { let i = 0; while (i < K.length - 1 && K[i + 1].t <= t) i++; const a = K[i], b = K[i + 1], v = (k) => { const p = a[k]; if (!b) return p; const u = jepit((t - a.t) / Math.max(1e-6, b.t - a.t)); return p + (b[k] - p) * MUDAH[b.gerak || 'halus'](u); }; return { x: v('x'), lebar: v('lebar') }; };
-console.log(Object.keys(TOKOH).join(' '));
-for (const [n, ids] of Object.entries(P)) { const K = KO[n], o = []; for (let t = -.3; t < 2.25; t += .15) { const C = kamera(K.kamera, t), q = ids.map((id, i) => { const d = TOKOH[id], z = d.besar || 1, s = i ? -1 : 1, p = new Petarung(id, d), st = { ...gerak(K[i ? 'kanan' : 'kiri'], t, d.senjata, z) }, R = p.rangka(st), x0 = (i ? 1 : -1) * K[i ? 'kanan' : 'kiri'].x, hx = x0 + s * R.kep[0] * (R.z || 1) / 100, r = (d.topi === 'caping' ? .28 : .19) * z; return i ? C.x + C.lebar / 2 - (hx + r) : hx - r - (C.x - C.lebar / 2); }); o.push(`${t.toFixed(2)}:${q.map((v) => v.toFixed(2)).join('/')}`); } console.log(n, o.join('  ')); }
-window.ok = 1;
-</script>

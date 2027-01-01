@@ -1,8 +1,0 @@
-// ukur kekakuan: node kaku.mjs folderEngine -> frame beku, loncatan, henti mati (24 fps)
-const dir = process.argv[2], { GAYA, keadaan, pose, susun } = await import(dir + '/jurus.js'), { TOKOH, Petarung } = await import(dir + '/petarung.js');
-const N = ['H', 'B', 'kep', 'tl', 'tr', 'sl', 'sr', 'kl', 'kr', 'll', 'lr']; let F = 0, beku = 0, mati = 0, lon = 0, geser = 0, G = 0, nan = 0, bahu = 0; const L = [];
-for (const id in GAYA) { const p = new Petarung(id); for (const n in GAYA[id].jurus) { const S = susun({ kiri: { id, x: 0 }, kanan: { id: 'guntur', x: 2 }, urut: [{ t: .3, siapa: 'kiri', jurus: n, balas: null }] }), f = S.kiri, T = f.pose.at(-1)[0] + .5;
-  const R = (t) => { const s = keadaan(f, t), q = p.rangka(s); for (const k in s) if ([s[k]].flat().some((v) => typeof v === 'number' && !isFinite(v))) nan++; q.pd = s.pd || 0; return q; }, jr = (a, b) => Math.max(...N.map((i) => Math.hypot(a[i][0] - b[i][0], a[i][1] - b[i][1])));
-  let a = null, va = 0; for (let t = 0; t < T; t += 1 / 24) { const b = R(t); if (a) { const v = jr(a, b); F++; if (v < .05) beku++; if (va > 12 && v < .5) mati++; bahu += Math.abs(b.pd - a.pd); va = v; } a = b; }
-  const h = 1 / 960; let d1 = 0; for (let t = h; t < T; t += h) { const d = jr(R(t - h), R(t)); if (d > 3 && d > 4 * d1 + 1 && jr(R(t + h), R(t)) < d / 3) { lon++; L.push(`${id}.${n}@${t.toFixed(3)}:${d.toFixed(1)}`); } d1 = d; } G++; } }
-console.log(`${G} jurus, ${F} frame | beku ${(100 * beku / F).toFixed(1)}% | berhenti mati ${mati} | loncatan ${lon} | putaran bahu ${bahu.toFixed(1)} | nan ${nan}`); console.log(L.join(' ').slice(0, 1500));
