@@ -18,6 +18,15 @@ Setiap kali membuat, merevisi, atau merender episode/video di repository ini, pa
 - Lutut menekuk hanya bila gerakannya memang perlu (lari, kuda-kuda, lompat, jatuh).
 - Wajib diperiksa dari bingkai diam sebelum render penuh, termasuk telapak yang menapak (tidak tenggelam di lantai atau atap).
 
+## ATURAN MUTLAK: benda yang dipegang, keutuhan aset, kedip, dan elemen (berlaku untuk semua aset)
+
+- Pedang, gerobak, makanan, atau benda apa pun yang dipegang harus benar-benar tergenggam tepat pada objeknya, termasuk saat berjalan dan bertarung.
+- Kalau tangan melepas benda, benda itu tidak boleh ikut berjalan atau melayang mengikuti tokoh.
+- Aset dan tokoh tidak boleh terpotong (bingkai atau tembus benda) atau tenggelam ke tanah, lantai, atau atap.
+- Tidak boleh ada yang berkedip: efek, lampu, atau aset yang nyala-mati atau berkelip.
+- Efek elemen (api, air, petir, dan lainnya) tidak boleh terlihat seperti busa atau butiran gumpal. Buat seperti efek elemen di episode-episode awal.
+- Wajib diperiksa dari cuplikan tiap bidikan (beberapa waktu, dari dekat) sebelum render penuh dan lagi pada hasil akhirnya.
+
 ## 6 Hukum Wajib Setiap Episode Baru
 
 1. **Anti-Full-Drone & Anti-Ubun-Ubun**:
