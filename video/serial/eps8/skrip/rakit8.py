@@ -25,9 +25,9 @@ def judul(a,z,teks): A.append('Dialogue: 0,%s,%s,k,{\\fad(0,60)}%s'%(w(a),w(z),t
 # 0-3,2 laga | 3,2-5,5 Ayah | 5,5-8,9 sosok di perahu | 8,9-H halaman
 judul(0,3.2,'AYAHNYA MENGARANG\\N{\\c&H40D8FF&}SEJARAH KOTA INI?')
 judul(3.2,5.5,'DIA SENDIRI\\N{\\c&H40D8FF&}YANG MENGAKU')
-A.append(f'Dialogue: 0,{w(3.3)},{w(5.4)},s,Separuhnya, aku karang.')
+A.append(f'Dialogue: 0,{w(3.3)},{w(5.4)},s,Separuhnya, Ayah karang.')
 judul(5.5,8.9,'TAPI SIAPA\\N{\\c&H40D8FF&}SOSOK INI?')
-A+=[f'Dialogue: 0,{w(5.65)},{w(7.3)},s,Bukan punya ayahmu juga,',f'Dialogue: 0,{w(7.3)},{w(8.85)},s,dia cuma mengarangnya.']
+A+=[f'Dialogue: 0,{w(5.65)},{w(7.3)},s,Bukan punya ayah lu juga,',f'Dialogue: 0,{w(7.3)},{w(8.85)},s,dia cuma ngarang.']
 judul(8.9,H,'DIA SUDAH SAMPAI\\N{\\c&H40D8FF&}DI DEPAN PINTU.')
 # suara kait: kalimat Ayah, lalu hantaman
 SR=48000
