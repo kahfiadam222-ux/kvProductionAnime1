@@ -1,18 +1,19 @@
-"""Rakit Episode 8: bingkai render + teks + suara -> eps8.mp4. Pakai: python3 rakit8.py render.log [reels|yt]"""
+"""Rakit Episode 8: bingkai render + teks + suara -> eps8.mp4. Pakai: python3 rakit8.py render.log [reels|yt|lebar]  (lebar = YouTube 16:9, log dari render 1280x720)"""
 import json,re,subprocess,os,glob,sys,tempfile,numpy as np
 D0=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(D0+'/../../../..'); S=R+'/skill/kartun-kisah'
 log=os.path.abspath(sys.argv[1]); versi=sys.argv[2] if len(sys.argv)>2 else 'reels'; os.chdir(D0)
-BAWAH={'reels':270,'yt':250}[versi]   # jarak teks dari bawah supaya tidak tertutup tombol aplikasi
+BAWAH={'reels':270,'yt':250,'lebar':36}[versi]
+LEBAR=versi=='lebar'; PX,PY,VX,VY=(1280,720,1920,1080) if LEBAR else (720,1280,1080,1920)   # jarak teks dari bawah supaya tidak tertutup tombol aplikasi
 B=json.load(open('eps8.json'))['bidikan']; D=sum(b['dur'] for b in B); TL=json.load(open('timeline_eps8.json'))
 # ---- kait pembuka: (bidikan, detik awal di bidikan, lama) ----
 KAIT=[('laga1',1.0,1.0),('laga2',.7,.9),('tebas_tali',1.95,1.3),('akui4',.03,2.3),('mengarang',0,3.4),('halaman',4.2,1.3)]
 H=sum(round(k[2]*30) for k in KAIT)/30
 def w(t): return '%d:%02d:%05.2f'%(t//3600,(t%3600)//60,t%60)
-A=['[Script Info]','ScriptType: v4.00+','PlayResX: 720','PlayResY: 1280','','[V4+ Styles]',
+A=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {PX}',f'PlayResY: {PY}','','[V4+ Styles]',
  'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV',
  f'Style: s,Montserrat,42,&H00FFFFFF,&H00101010,&H80000000,1,4,0,2,60,90,{BAWAH}',
- 'Style: j,Montserrat,46,&H0040D8FF,&H00101010,&H80000000,1,5,0,8,30,30,170',
- 'Style: k,Montserrat,62,&H00FFFFFF,&H00101010,&H80000000,1,6,2,8,30,30,190',
+ f'Style: j,Montserrat,46,&H0040D8FF,&H00101010,&H80000000,1,5,0,8,30,30,{40 if LEBAR else 170}',
+ f'Style: k,Montserrat,{52 if LEBAR else 62},&H00FFFFFF,&H00101010,&H80000000,1,6,2,8,30,30,{36 if LEBAR else 190}',
  'Style: w,Montserrat,26,&H70FFFFFF,&H90000000,&H00000000,1,1,0,2,0,0,370','','[Events]','Format: Layer, Start, End, Style, Text']
 for r in TL:
     k=r['teks'].split(); G=[' '.join(k[i:i+4]) for i in range(0,len(k),4)]; tot=sum(len(g) for g in G); p=r['mulai']+H
@@ -64,9 +65,9 @@ with tempfile.TemporaryDirectory() as tmp:
         for i in range(b['nbingkai']):
             f=f'{T}/film/{nm}/{min(i,jml-1)}.webp'; assert os.path.exists(f),f
             os.symlink(f,f'{tmp}/{n:05d}.webp'); n+=1
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale=1080:1920:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'../eps8_{versi}_isi.mp4'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale={VX}:{VY}:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'../eps8_{versi}_isi.mp4'],check=True)
 # penutup.py memakai tata letak 1080x1920, lalu dikompres ulang
-ajakan={'reels':'Follow untuk cerita','yt':'Subscribe untuk cerita'}[versi]
+ajakan='Follow untuk cerita' if versi=='reels' else 'Subscribe untuk cerita'
 subprocess.run(['python3',S+'/scripts/penutup.py',f'../eps8_{versi}_isi.mp4',f'../eps8_{versi}_kartu.mp4','--font',S+'/engine/fonts/montserrat-latin-800-normal.woff2',
     '--part','9','--fps','30','--ajakan',ajakan,'--pesan-mulai',f'{H+134.15:.2f}','--pesan','Sejarah yang kamu percaya,|siapa yang menulisnya?'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'../eps8_{versi}_kartu.mp4','-c:v','libx264','-crf','22','-preset','medium','-maxrate','4500k','-bufsize','9000k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',f'../eps8_{versi}_kv1media.mp4'],check=True)
