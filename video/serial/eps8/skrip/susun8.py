@@ -167,7 +167,7 @@ P=[(XK,-43.5),(XK+.55,-43.6),(XK+.85,-44.2),(XK+.75,-45.0),(XK+.2,-45.55),(XK-.7
 pj=sum(math.dist(P[i],P[i+1]) for i in range(len(P)-1))
 jauh=min(pj,1.7*(d-t0))
 kr=A('kr','kroll',XK,-43.5,90,[[0,{**TEGAP,'alis':-1,'jl':'genggam','jr':'genggam'}]]+[[round(t0+t,2),p,g] for t,p,g in tarik(d-t0,1.7)],jalur=[W(*q) for q in P],tempuh=[[0,0],[t0,0],[d,jauh,'lurus']],tarik={})
-shot('antre',a,b,w+[S(A('m','mika',XK+1.7,-43.0,270),'mika'),kr],[kam(0,(XK+1.0,1.9,-37.2),(XK+.8,1.15,-43.2),40,3),kam(t0,(XK+.9,2.2,-37.0),(XK+.5,1.1,-43.8),44,2),kam(d,(XK-.6,3.3,-36.8),(XK-2.2,.9,-45.4),50,0)],BL+g+gerobakKroll(),lampu=LB,sfx=[(t0+.1,'gerobak_derit',.5),(t0+1.2,'gerobak_derit',.4)])
+shot('antre',a,b,w+[S(A('m','mika',XK+2.35,-42.6,262),'mika'),kr],[kam(0,(XK+1.0,1.9,-37.2),(XK+.8,1.15,-43.2),40,3),kam(t0,(XK+.9,2.2,-37.0),(XK+.5,1.1,-43.8),44,2),kam(d,(XK-.6,3.3,-36.8),(XK-2.2,.9,-45.4),50,0)],BL+g+gerobakKroll(),lampu=LB,sfx=[(t0+.1,'gerobak_derit',.5),(t0+1.2,'gerobak_derit',.4)])
 
 # ================= 5. jembatan kayu =================
 ZJ=60
