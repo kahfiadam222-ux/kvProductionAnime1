@@ -1,0 +1,212 @@
+[
+ {
+  "s": "narator",
+  "teks": "Satu kota akhirnya kenyang, tapi, satu gerobak hilang.",
+  "mulai": 1.2,
+  "selesai": 5.76
+ },
+ {
+  "s": "mika",
+  "teks": "Itu dia, gerobaknya Kroll!",
+  "mulai": 6.14,
+  "selesai": 8.42
+ },
+ {
+  "s": "kenshin",
+  "teks": "Aku kejar.",
+  "mulai": 8.8,
+  "selesai": 9.7
+ },
+ {
+  "s": "kai",
+  "teks": "Jangan, kakimu masih pincang, gara-gara semalam.",
+  "mulai": 10.08,
+  "selesai": 13.27
+ },
+ {
+  "s": "kenshin",
+  "teks": "Terus, dibiarkan?",
+  "mulai": 13.65,
+  "selesai": 15.21
+ },
+ {
+  "s": "kai",
+  "teks": "Nggak, kita bikin dia, datang ke kita.",
+  "mulai": 15.59,
+  "selesai": 18.59
+ },
+ {
+  "s": "kai",
+  "teks": "Lotte, gerobak itu, beratnya berapa?",
+  "mulai": 19.37,
+  "selesai": 21.59
+ },
+ {
+  "s": "lotte",
+  "teks": "Paling berat malam ini, rodanya sampai bunyi.",
+  "mulai": 21.97,
+  "selesai": 25.31
+ },
+ {
+  "s": "kai",
+  "teks": "Dari sini ke sungai, ada berapa jalan?",
+  "mulai": 25.69,
+  "selesai": 27.97
+ },
+ {
+  "s": "lotte",
+  "teks": "Dua, jalan batu, sama jembatan kayu tua.",
+  "mulai": 28.35,
+  "selesai": 32.11
+ },
+ {
+  "s": "kai",
+  "teks": "Tutup jalan batunya.",
+  "mulai": 32.49,
+  "selesai": 33.57
+ },
+ {
+  "s": "kyui",
+  "teks": "Yah, nama Ayah, ada di halaman yang hilang.",
+  "mulai": 36.05,
+  "selesai": 39.32
+ },
+ {
+  "s": "ayah",
+  "teks": "Makan dulu.",
+  "mulai": 39.7,
+  "selesai": 40.53
+ },
+ {
+  "s": "kyui",
+  "teks": "Ayah selalu nyuruh makan, kalau nggak mau jawab.",
+  "mulai": 40.91,
+  "selesai": 43.57
+ },
+ {
+  "s": "ibu",
+  "teks": "Sudah waktunya, anakmu tahu.",
+  "mulai": 43.95,
+  "selesai": 46.59
+ },
+ {
+  "s": "kroll",
+  "teks": "Minggir!",
+  "mulai": 50.57,
+  "selesai": 51.24
+ },
+ {
+  "s": "mika",
+  "teks": "Lagi antre roti Pak, sabar ya.",
+  "mulai": 51.62,
+  "selesai": 54.24
+ },
+ {
+  "s": "kroll",
+  "teks": "Kalian sengaja!",
+  "mulai": 61.22,
+  "selesai": 62.3
+ },
+ {
+  "s": "kai",
+  "teks": "Kamu, yang muat terlalu banyak.",
+  "mulai": 62.68,
+  "selesai": 64.62
+ },
+ {
+  "s": "kroll",
+  "teks": "Habisi mereka!",
+  "mulai": 65.0,
+  "selesai": 66.0
+ },
+ {
+  "s": "kenshin",
+  "teks": "Bukan emas, buku.",
+  "mulai": 76.48,
+  "selesai": 78.46
+ },
+ {
+  "s": "kai",
+  "teks": "Sejarah, yang disembunyikan dari kita semua.",
+  "mulai": 78.84,
+  "selesai": 81.65
+ },
+ {
+  "s": "ayah",
+  "teks": "Dulu, aku juru tulis penguasa, buku itu, aku yang tulis.",
+  "mulai": 83.63,
+  "selesai": 89.51
+ },
+ {
+  "s": "kyui",
+  "teks": "Isinya?",
+  "mulai": 89.89,
+  "selesai": 90.48
+ },
+ {
+  "s": "ayah",
+  "teks": "Alasan, kenapa orang harus patuh pada mereka.",
+  "mulai": 90.86,
+  "selesai": 93.98
+ },
+ {
+  "s": "kyui",
+  "teks": "Itu benar?",
+  "mulai": 94.36,
+  "selesai": 95.18
+ },
+ {
+  "s": "ayah",
+  "teks": "Separuhnya, aku karang.",
+  "mulai": 95.56,
+  "selesai": 97.66
+ },
+ {
+  "s": "kroll",
+  "teks": "Bayaranku mana?",
+  "mulai": 103.04,
+  "selesai": 104.58
+ },
+ {
+  "s": "pembeli",
+  "teks": "Kamu sudah dibayar, kamu masih hidup.",
+  "mulai": 104.96,
+  "selesai": 107.67
+ },
+ {
+  "s": "kai",
+  "teks": "Halaman itu, bukan punyamu!",
+  "mulai": 108.05,
+  "selesai": 110.05
+ },
+ {
+  "s": "pembeli",
+  "teks": "Bukan punya ayahmu juga, dia cuma mengarangnya.",
+  "mulai": 110.43,
+  "selesai": 113.65
+ },
+ {
+  "s": "mika",
+  "teks": "Kak, perahunya jalan!",
+  "mulai": 114.03,
+  "selesai": 115.73
+ },
+ {
+  "s": "pembeli",
+  "teks": "Sampaikan salamku, bilang, muridnya sudah pintar.",
+  "mulai": 116.11,
+  "selesai": 120.31
+ },
+ {
+  "s": "ayah",
+  "teks": "Kyui, panggil adikmu pulang.",
+  "mulai": 128.09,
+  "selesai": 129.74
+ },
+ {
+  "s": "narator",
+  "teks": "Rahasia ayahnya, bukan lagi rahasia.",
+  "mulai": 130.92,
+  "selesai": 133.95
+ }
+]

@@ -1,0 +1,71 @@
+# "@nama" awal adegan, "=detik" hening untuk aksi, "pemeran|kalimat"
+@kejar
+=1.2
+narator|Satu kota akhirnya kenyang, tapi, satu gerobak hilang.
+mika|Itu dia, gerobaknya Kroll!
+@henti
+kenshin|Aku kejar.
+kai|Jangan, kakimu masih pincang, gara-gara semalam.
+kenshin|Terus, dibiarkan?
+kai|Nggak, kita bikin dia, datang ke kita.
+=.4
+@gerbang
+kai|Lotte, gerobak itu, beratnya berapa?
+lotte|Paling berat malam ini, rodanya sampai bunyi.
+kai|Dari sini ke sungai, ada berapa jalan?
+lotte|Dua, jalan batu, sama jembatan kayu tua.
+kai|Tutup jalan batunya.
+=.5
+@rumah1
+=1.6
+kyui|Yah, nama Ayah, ada di halaman yang hilang.
+ayah|Makan dulu.
+kyui|Ayah selalu nyuruh makan, kalau nggak mau jawab.
+ibu|Sudah waktunya, anakmu tahu.
+=1.0
+@blokir
+=2.6
+kroll|Minggir!
+mika|Lagi antre roti Pak, sabar ya.
+=1.6
+@jembatan
+=2.6
+@patah
+=2.4
+kroll|Kalian sengaja!
+kai|Kamu, yang muat terlalu banyak.
+kroll|Habisi mereka!
+@laga
+=7.5
+@peti
+=2.6
+kenshin|Bukan emas, buku.
+kai|Sejarah, yang disembunyikan dari kita semua.
+=.6
+@rumah2
+=1.0
+ayah|Dulu, aku juru tulis penguasa, buku itu, aku yang tulis.
+kyui|Isinya?
+ayah|Alasan, kenapa orang harus patuh pada mereka.
+kyui|Itu benar?
+ayah|Separuhnya, aku karang.
+=1.4
+@kabur
+=2.4
+@perahu
+=1.2
+kroll|Bayaranku mana?
+pembeli|Kamu sudah dibayar, kamu masih hidup.
+kai|Halaman itu, bukan punyamu!
+pembeli|Bukan punya ayahmu juga, dia cuma mengarangnya.
+mika|Kak, perahunya jalan!
+pembeli|Sampaikan salamku, bilang, muridnya sudah pintar.
+=1.8
+@ketuk
+=2.6
+@pintu
+=3.0
+ayah|Kyui, panggil adikmu pulang.
+=.8
+narator|Rahasia ayahnya, bukan lagi rahasia.
+=1.6

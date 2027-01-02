@@ -12,7 +12,7 @@ export const GANTI = {
   oborTangan: () => MODEL.obor ? obor() : null,
   obor: (o, b, lama) => { if (!MODEL.obor) return null; const G = new T.Group(), h = o.h ?? 2.1; G.add(lama({ ...o, polos: 1 })); taruh(G, obor(), 0, h - .46, 0); return G; },
   tumpuk: (o, b, lama) => { if (!MODEL.peti1) return null; const G = new T.Group(), P = ['peti1', 'peti3', 'peti6', 'peti8']; [[-.40, 0, -.02, .62], [.30, 0, .04, .66], [-.10, .62, .0, .52]].forEach(([x, y, z, s], i) => taruh(G, model(P[(b + i) % 4], { ubah: kayu(i % 2 ? '#7d7060' : KAYU) }), x, y, z, (hash(b * 7 + i) - .5) * .5, s)); const k = lama({ n: 3 }); taruh(G, k, .02, 0, .66, .2, .82); return G; },
-  gerobak: (o, b, lama) => { if (!MODEL.gerobak) return null; const G = new T.Group(); taruh(G, model('gerobak', { pilih: (p) => !/^b[12]$/.test(p.nama), ubah: (b) => { b.color.multiplyScalar(1.05).multiply(new T.Color('#fff0dc')); } }), 0, 0, 0, PI); return G; },
+  gerobak: (o, b, lama) => { if (!MODEL.gerobak || o.polos) return null; const G = new T.Group(); taruh(G, model('gerobak', { pilih: (p) => !/^b[12]$/.test(p.nama), ubah: (b) => { b.color.multiplyScalar(1.05).multiply(new T.Color('#fff0dc')); } }), 0, 0, 0, PI); return G; },
   mejaMakan: (o, b, lama) => { if (!MODEL.meja) return null; const G = new T.Group(), m = model('meja', { ubah: kayu(TUA) }); taruh(G, m, 0, 0, 0, PI / 2, [.92 / .83, .682 / .858, (o.l ?? 1.7) / 1.667]); G.add(lama({ ...o, hidang: 1 })); return G; },
   bangku: (o) => { if (!MODEL.bangku) return null; const G = new T.Group(), l = o.l ?? 1.5; taruh(G, model('bangku', { ubah: kayu(TUA) }), 0, 0, 0, PI / 2, [1.05, 1.02, l / 1.667]); return G; },
 };
