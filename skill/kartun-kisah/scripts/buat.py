@@ -18,7 +18,8 @@ elif nas:
     mulai = ep.get("jedaAwal", 0.15)
     if a.rekaman: x = np.concatenate([np.zeros(int(mulai * suara.SR), np.float32), suara.rapikan(suara.baca(a.rekaman))]); batas = None
     else:
-        x, batas = suara.tts(nas, vo.get("suara", "M1"), vo.get("tempo", 1.12)); s0 = int(mulai * suara.SR); x = np.concatenate([np.zeros(s0, np.float32), x]); batas = [(p + mulai, q + mulai) for p, q in batas]
+        sv = vo.get("suara", "klon"); tp_def = 1.0 if str(sv).lower().startswith(("klon", "kv", "asli")) else 1.12
+        x, batas = suara.tts(nas, sv, vo.get("tempo", tp_def), vo.get("langkah", 16)); s0 = int(mulai * suara.SR); x = np.concatenate([np.zeros(s0, np.float32), x]); batas = [(p + mulai, q + mulai) for p, q in batas]
     kata, mirip, dengar = suara.sejajarkan(nas, x, batas); suara.tulis(wv, x)
     baris = []
     for i, b in enumerate(nas):

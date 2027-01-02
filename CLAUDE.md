@@ -1,8 +1,9 @@
 # CLAUDE.md — Aturan Otomatis Produksi Video & Sinematografi Laga (`kvProductionAnime1`)
 
-Setiap kali membuat, merevisi, atau merender episode/video di repository ini, patuhi dua skill yang sudah terpasang otomatis di `.claude/skills/`:
+Setiap kali membuat, merevisi, atau merender episode/video di repository ini, patuhi tiga skill yang sudah terpasang otomatis di `.claude/skills/`:
 1. **`kartun-kisah`** (`skill/kartun-kisah/SKILL.md` + `skill/kartun-kisah/references/sinematografi-laga-anti-drone.md`)
 2. **`cinematic-3d-combat-director`** (`.claude/skills/cinematic-3d-combat-director/SKILL.md`)
+3. **`kv-voiceover-klon`** (`.claude/skills/kv-voiceover-klon/SKILL.md` + `skill/kartun-kisah/scripts/klon_suara.py`)
 
 ## ATURAN MUTLAK: tangan dan lengan (berlaku untuk semua aset, mengalahkan aturan lain)
 
@@ -41,7 +42,7 @@ hit stop, impact reaction, dan collision.
 - Setiap pukulan atau tebasan yang mengenai tokoh ditulis lewat `benturan`, supaya jaraknya pas, korbannya bereaksi, dan gambarnya berhenti sesaat.
 - Sebelum render penuh: `node --test skill/kartun-kisah/tests/fisika.test.mjs`, lalu periksa cuplikan bidikan jalan, lompat, dan pukulan.
 
-## 6 Hukum Wajib Setiap Episode Baru
+## 7 Hukum Wajib Setiap Episode Baru
 
 1. **Anti-Full-Drone & Anti-Ubun-Ubun**:
    - Bidikan udara tinggi (`drone` dengan `atas > 4.0` m) dibatasi **maksimal 1–2 adegan per episode (`<= 8%–10%` durasi)**, hanya untuk membuka skala wilayah.
@@ -59,6 +60,8 @@ hit stop, impact reaction, dan collision.
    - Aktifkan `"mantap": 1` (laga) atau `"mantap": 0.8` (cerita VO), pasang foley otomatis lewat `node skill/kartun-kisah/scripts/laga.mjs`, dan beri jeda hening mikro `0.2–0.35` dtk sebelum hantaman puncak.
 6. **Kecepatan Non-Linear, Speed-Ramp, Hit-Stop, & 24 FPS Rana 180°**:
    - Gunakan gerak `"cepat"`, `"masuk"`, `"pantul"` (hindari `"lurus"` pada pukulan), pasang `lakon.lambat` & `lakon.henti` (`2–4` frame *hit-stop* terpisah dari `guncang` kamera), dan **wajib aktifkan `"kaburGerak": 1`** pada render akhir `24 fps` / `30 fps`.
+7. **Voice-Over Klon Otomatis Persis Suara Narator & Tokoh Asli (Tanpa Rekam Baru)**:
+   - Gunakan `"vo": {"suara": "klon", "tempo": 1.0}` sebagai standar otomatis (mendukung `"klon"`, `"klon_narator"`, `"klon_kai"`, `"klon_kenshin"`, `"klon_kyui"`, `"klon_ayah"`, `"klon_mika"`, `"klon_kroll"` dari bank suara `skill/kartun-kisah/aset/suara_narator/`). Jangan meminta rekaman VO baru kecuali diminta eksplisit, dan sertakan keterangan *"Suara narasi dibuat dengan AI"* pada caption unggahan (lisensi model F5-TTS Indo: CC-BY-NC-4.0).
 
 ## Aturan Grafik (Semua Episode)
 

@@ -25,8 +25,12 @@ def rapikan(x):
     n = int(.03 * SR); e = np.sqrt(np.mean(x[: len(x) // n * n].reshape(-1, n) ** 2, 1)); amb = max(.12 * np.percentile(e, 95), 2.5 * np.percentile(e, 5)); i = np.flatnonzero(e > min(amb, .5 * e.max()))
     x = x[max(0, (i[0] - 2) * n): (i[-1] + 5) * n]; return np.tanh(x * (0.12 / np.sqrt(np.mean(e[i] ** 2))) * 1.1).astype(np.float32) / 1.1
 
-def tts(naskah, suara="M1", tempo=1.12, langkah=16):
-    """Kembalikan (gelombang penuh, [(mulai, selesai)] per baris)."""
+def tts(naskah, suara="klon", tempo=1.0, langkah=16):
+    """Kembalikan (gelombang penuh, [(mulai, selesai)] per baris). Bawaan 'klon' = klon suara asli video kv1media."""
+    pakai_klon = (not suara or str(suara).lower().startswith(("klon", "kv", "asli")) or any(str(b.get("suara", "")).lower().startswith(("klon", "kv")) for b in naskah))
+    if pakai_klon:
+        import klon_suara
+        return klon_suara.tts_klon(naskah, suara=suara or "klon", tempo=tempo, langkah=langkah)
     from supertonic import TTS
     m = TTS(auto_download=True); st = m.get_voice_style(suara); out, batas, t = [], [], 0.0
     for b in naskah:

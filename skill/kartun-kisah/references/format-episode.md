@@ -6,11 +6,12 @@ Isi: 1 Tingkat atas, 2 Waktu, 3 Kamera, 4 Tokoh, 5 Benda, 6 Bunyi, 7 Tokoh baru,
 
 ## 1. Tingkat atas
 ```json
-{"nama":"ep01","watermark":"NAMA KANAL","vo":{"suara":"M1","tempo":1.12},
- "naskah":[{"id":"a","teks":"Kalimat dengan *aksen* kuning.","jeda":0.3,"ucapan":"ejaan fonetis (opsional)"}],
+{"nama":"ep01","watermark":"@kv1media","vo":{"suara":"klon","tempo":1.0,"langkah":16},
+ "naskah":[{"id":"a","suara":"klon","teks":"Kalimat dengan *aksen* kuning.","jeda":0.3,"ucapan":"ejaan fonetis (opsional)"}],
  "durasi":"@f.akhir+1.5","adegan":[...]}
 ```
-Opsional: `fps` (30), `lebar`/`tinggi` (1080x1920), `gayaSubtitle` {ukuran,y,warna,aksen,garis}, `tanpaSubtitle`, `motionBlur` (0-1), `musik` {bpm,seed}, `musikDb` (-19), `sfxDb` (-9), `jedaAwal`, `watermarkY` (0.145), `tajam` (0.35, ketajaman garis), `jenuh` (1, kepekatan warna), `jumlahCek` (12, jumlah frame di lembar cek).
+`vo.suara` bawaan adalah `"klon"` (klon suara narator asli video `@kv1media` lewat `scripts/klon_suara.py` + `aset/suara_narator/`; tersedia juga `"klon_narator"`, `"klon_kai"`, `"klon_kenshin"`, `"klon_kyui"`, `"klon_ayah"`, `"klon_mika"`, `"klon_kroll"`, `"klon_tegang"`, `"klon_emosi"`, `"klon_dalam"`, atau Supertonic `"M1"`..`"M5"` / `"F1"`..`"F5"`).
+Opsional: `fps` (30; sinema 24), `lebar`/`tinggi` (1080x1920), `gayaSubtitle` {ukuran,y,warna,aksen,garis}, `tanpaSubtitle`, `motionBlur` / `kaburGerak` (0-1), `musik` {bpm,seed}, `musikDb` (-19), `sfxDb` (-9), `jedaAwal`, `watermarkY` (0.145), `tajam` (0.35, ketajaman garis), `jenuh` (1, kepekatan warna), `jumlahCek` (12, jumlah frame di lembar cek).
 `id` baris: huruf, angka, garis bawah.
 
 ## 2. Waktu
