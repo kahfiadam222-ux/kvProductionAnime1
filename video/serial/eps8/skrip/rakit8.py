@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for i in range(b['nbingkai']):
             f=f'{T}/film/{nm}/{min(i,jml-1)}.webp'; assert os.path.exists(f),f
             os.symlink(f,f'{tmp}/{n:05d}.webp'); n+=1
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1'+(f',afade=t=out:st={H+D-.6:.2f}:d=.6' if LEBAR else '')+'[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale={VX}:{VY}:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium' if LEBAR else 'veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',*(['-maxrate','6000k','-bufsize','12000k'] if LEBAR else []),'-shortest','-movflags','+faststart',f'../eps8_{versi}{"_kv1media" if LEBAR else "_isi"}.mp4'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1'+(f',afade=t=out:st={H+D-.6:.2f}:d=0.6' if LEBAR else '')+'[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale={VX}:{VY}:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium' if LEBAR else 'veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',*(['-maxrate','6000k','-bufsize','12000k'] if LEBAR else []),'-shortest','-movflags','+faststart',f'../eps8_{versi}{"_kv1media" if LEBAR else "_isi"}.mp4'],check=True)
 if LEBAR: print('bingkai',n,'harus',round((H+D)*30)); sys.exit()
 # penutup.py memakai tata letak 1080x1920, lalu dikompres ulang
 ajakan='Follow untuk cerita' if versi=='reels' else 'Subscribe untuk cerita'
