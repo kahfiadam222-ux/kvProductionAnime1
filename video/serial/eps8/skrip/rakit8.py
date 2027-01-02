@@ -4,7 +4,7 @@ D0=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(D0+'/../../../.
 log=os.path.abspath(sys.argv[1]); os.chdir(D0)
 B=json.load(open('eps8.json'))['bidikan']; D=sum(b['dur'] for b in B); TL=json.load(open('timeline_eps8.json'))
 # ---- kait pembuka: (bidikan, detik awal di bidikan, lama) ----
-KAIT=[('habisi',.1,1.0),('laga1',.6,1.6),('laga2',.3,1.7),('tebas_tali',1.5,1.7),('akui4',.03,2.3),('halaman',3.9,1.5)]
+KAIT=[('laga1',1.0,1.0),('laga2',.7,.9),('tebas_tali',1.95,1.3),('akui4',.03,2.3),('mengarang',0,3.4),('halaman',4.2,1.3)]
 H=sum(round(k[2]*30) for k in KAIT)/30
 def w(t): return '%d:%02d:%05.2f'%(t//3600,(t%3600)//60,t%60)
 A=['[Script Info]','ScriptType: v4.00+','PlayResX: 720','PlayResY: 1280','','[V4+ Styles]',
@@ -19,11 +19,13 @@ for r in TL:
         q=p+(r['selesai']-r['mulai'])*len(g)/tot; A.append(f'Dialogue: 0,{w(p)},{w(q)},s,{g}'); p=q
 A.append('Dialogue: 0,%s,%s,j,{\\fad(150,200)}%s'%(w(H+.1),w(H+3.6),'EPISODE 8\\NSATU GEROBAK'))
 def judul(a,z,teks): A.append('Dialogue: 0,%s,%s,k,{\\fad(0,60)}%s'%(w(a),w(z),teks))
-judul(0,3.0,'AYAHNYA MENGARANG\\N{\\c&H40D8FF&}SEJARAH KOTA INI?')
-judul(6.0,8.3,'AYAHNYA MENGARANG\\N{\\c&H40D8FF&}SEJARAH KOTA INI?')
-A.append(f'Dialogue: 0,{w(.15)},{w(1.0)},s,Habisi mereka!')
-A.append(f'Dialogue: 0,{w(6.1)},{w(8.2)},s,Separuhnya, aku karang.')
-judul(8.3,H,'DAN ADA YANG\\N{\\c&H40D8FF&}SUDAH TAHU.')
+# 0-3,2 laga | 3,2-5,5 Ayah | 5,5-8,9 sosok di perahu | 8,9-H halaman
+judul(0,3.2,'AYAHNYA MENGARANG\\N{\\c&H40D8FF&}SEJARAH KOTA INI?')
+judul(3.2,5.5,'DIA SENDIRI\\N{\\c&H40D8FF&}YANG MENGAKU')
+A.append(f'Dialogue: 0,{w(3.3)},{w(5.4)},s,Separuhnya, aku karang.')
+judul(5.5,8.9,'TAPI SIAPA\\N{\\c&H40D8FF&}SOSOK INI?')
+A+=[f'Dialogue: 0,{w(5.65)},{w(7.3)},s,Bukan punya ayahmu juga,',f'Dialogue: 0,{w(7.3)},{w(8.85)},s,dia cuma mengarangnya.']
+judul(8.9,H,'DIA SUDAH SAMPAI\\N{\\c&H40D8FF&}DI DEPAN PINTU.')
 A.append(f'Dialogue: 0,{w(0)},{w(H+D)},w,@kv1media')
 # suara kait: kalimat Ayah, lalu hantaman
 SR=48000
@@ -40,10 +42,10 @@ def bunyi(n,t,g):   # t = saat hantamannya terdengar
 def kalimat(awal,t,rms):
     r=next(r for r in TL if r['teks'].startswith(awal))
     v=baca('../suara/vo_eps8.mp3')[int(r['mulai']*SR):int(r['selesai']*SR)].copy(); v*=rms/np.sqrt(np.mean(v[np.abs(v)>.01]**2)); taruh(v,t,1)
-kalimat('Habisi',.15,.2); kalimat('Separuhnya',6.12,.17)
-for n,t,g in (('dentam',.03,.6),('adu_bilah',1.5,.85),('hantam_lantai',2.05,.55),('adu_bilah',3.2,.85),('hantam_lantai',3.55,.55),('tebas_kilat',4.9,.85),('puing_1',5.3,.5),('dentam',5.75,.6),('dentam',6.0,.5),('dentam',8.3,.85)): bunyi(n,t,g)
-for nama,a,z,g in (('g1_duel',0,6.0,.11),('h2_misteri',6.0,H,.05)):
-    m=baca(R+'/video/serial/eps6/musik/'+nama+'.mp3')[:int((z-a)*SR)].copy(); m*=g/np.sqrt(np.mean(m[np.abs(m)>.01]**2)); n=int(.08*SR); m[:n]*=np.linspace(0,1,n); m[-n:]*=np.linspace(1,0,n); taruh(m,a,1)
+kalimat('Separuhnya',3.32,.18); kalimat('Bukan punya',5.65,.18)
+for n,t,g in (('dentam',0,.75),('adu_bilah',.1,.95),('hantam_lantai',.65,.55),('adu_bilah',1.2,.95),('tebas_kilat',2.05,.9),('puing_1',2.5,.55),('dentam',2.95,.6),('dentam',3.2,.5),('dentam',5.5,.6),('dentam',8.9,.95)): bunyi(n,t,g)
+for nama,a,z,g in (('g1_duel',0,3.2,.12),('h2_misteri',3.2,H,.055)):
+    m=baca(R+'/video/serial/eps6/musik/'+nama+'.mp3')[:int((z-a)*SR)].copy(); m*=g/np.sqrt(np.mean(m[np.abs(m)>.01]**2)); n=int(.08*SR); m[:n]*=np.linspace(0,1,n) if a else 1; m[-n:]*=np.linspace(1,0,n); taruh(m,a,1)
 h[-int(.15*SR):]*=np.linspace(1,0,int(.15*SR))
 h.astype(np.float32).tofile('kait.f32')
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','kait.f32','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','kait.wav'],check=True); os.remove('kait.f32')
