@@ -24,6 +24,7 @@ Untuk gaya sinema, baca juga sesuai kebutuhan:
 - `references/standar-anime-100.md` **WAJIB BACA sebelum membuat, memperbaiki, atau menilai animasi**: 100 aturan tetap, mode MAPPA/NARUTO/ONE PIECE/CAMPURAN (pilihan pemilik sekarang: MAPPA dan NARUTO, satu mode per bidikan), dan bentuk laporan
 - `references/dunia.md` 17 wilayah, warga yang bekerja, peta, suasana
 - `references/gerak.md` lari, lompat, pukulan, kata pedang, panjat, jatuh, dan tangan lima jari: 80 pose dan rangkaian siap pakai, dan akting lincah tokoh cerita (`laku`, `pindah`, `barang`)
+- `references/gerak-fisik.md` **WAJIB untuk semua video**: foot planting, counter rotation, additive lean, hang time, landing recovery, motion warping, inertialization, reaksi pukulan, hit stop, collision (`engine/jelajah/fisika.js`)
 - `references/season.md` empat bentuk tiap petarung, evolusi senjata, cara membuat season baru
 - `references/evolusi.md` busana evolusi 2 dan 3, roh, arwah yang ikut bertarung, dan aura: konsep tiap tokoh dan cara mengubahnya
 - `references/tampilan-laga.md` kapan aura dan kekuatan keluar, partikel gesekan tiap petarung, kamera laga, color grading, panggung 3D

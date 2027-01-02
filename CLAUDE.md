@@ -27,6 +27,17 @@ Setiap kali membuat, merevisi, atau merender episode/video di repository ini, pa
 - Efek elemen (api, air, petir, dan lainnya) tidak boleh terlihat seperti busa atau butiran gumpal. Buat seperti efek elemen di episode-episode awal.
 - Wajib diperiksa dari cuplikan tiap bidikan (beberapa waktu, dari dekat) sebelum render penuh dan lagi pada hasil akhirnya.
 
+## ATURAN MUTLAK: gerak fisik (berlaku untuk semua video)
+
+Baca `skill/kartun-kisah/references/gerak-fisik.md`. Berlaku untuk setiap episode baru dan setiap render ulang:
+foot planting, foot locking, counter rotation, overlapping action, additive lean, hang time, landing recovery,
+motion warping, surface normal (momen tertentu, misalnya bertarung di gedung), inertialization, active ragdoll,
+hit stop, impact reaction, dan collision.
+
+- Jangan mematikan `fisika` tanpa alasan.
+- Setiap pukulan atau tebasan yang mengenai tokoh ditulis lewat `benturan`, supaya jaraknya pas, korbannya bereaksi, dan gambarnya berhenti sesaat.
+- Sebelum render penuh: `node --test skill/kartun-kisah/tests/fisika.test.mjs`, lalu periksa cuplikan bidikan jalan, lompat, dan pukulan.
+
 ## 6 Hukum Wajib Setiap Episode Baru
 
 1. **Anti-Full-Drone & Anti-Ubun-Ubun**:

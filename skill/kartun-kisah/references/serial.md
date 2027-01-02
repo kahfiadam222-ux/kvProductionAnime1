@@ -24,3 +24,9 @@ Contoh: `contoh/serial_1_asal_usul_dunia.json`, `contoh/serial_2_kai_dari_dlaga.
 
 - Warna per adegan ditulis bersarang: `"gr": {"gr": [terang, jenuh, 1, kuat], "grB": [r, g, b], "grT": [r, g, b]}`. Bila `gr`, `grB`, dan `grT` ditaruh langsung di adegan, nilainya diabaikan tanpa pesan kesalahan. Selalu uji dengan `render.mjs ..._siap.json --still 6,20,...` sebelum menyusun video penuh, sebab cuplikan `drone.mjs --lihat` belum berwarna.
 - Penutup: `scripts/penutup.py masuk.mp4 keluar.mp4 --font huruf.ttf --part 7 --fps 60 --pesan "baris satu,|baris dua."`. `--fps` ikut fps videonya; `--pesan` menampilkan kalimat kecil sekitar 3 detik sebelum cerita habis (`--pesan-mulai` untuk mengatur detiknya).
+
+## Episode 8 dan 9 (sudah diputuskan)
+
+- Eps 8 "Satu Gerobak" dibuka dengan pertarungan Kenshin melawan dua pengawal, sekitar 10 detik, dengan teks "Ayahnya mengarang sejarah kota ini?".
+- Eps 9: Kai memburu **pembeli halaman**.
+- Plot twist (jangan dibuka terlalu cepat): **sejarah yang asli ada di sebuah ruang rahasia**. Sejarah yang dikarang Ayah Kai hanya **pengecoh untuk musuh**.
