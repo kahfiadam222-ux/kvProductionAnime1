@@ -1,8 +1,8 @@
 // Model GLB kiriman (sudah dirapikan skrip olah: satuan, arah, tekstur kecil). Pembuat dan lisensinya di KREDIT.md.
 // Naikkan VERSI tiap kali berkas .glb berubah, supaya bingkai lama tidak dipakai lagi.
 import * as T from '../lib/three.module.js'; import { PH_MODEL } from './polyhaven/daftar.js';
-export const VERSI = 8;
-const DAFTAR = ['katana_ungu', 'katana_ungu_sarung', 'katana_putih', 'katana_putih_sarung', 'katana_zoro', 'katana_zoro_sarung', 'kapak_magma', 'kapak_hitam', 'gerobak', 'obor', 'peti1', 'peti3', 'peti6', 'peti8', 'meja', 'bangku', 'rumput0', 'rumput1', 'batu_a', 'batu_b', 'batu_c'];
+export const VERSI = 9;
+const DAFTAR = ['katana_ungu', 'katana_ungu_sarung', 'katana_putih', 'katana_putih_sarung', 'katana_zoro', 'katana_zoro_sarung', 'kapak_magma', 'kapak_hitam', 'gerobak', 'obor', 'peti1', 'peti3', 'peti6', 'peti8', 'meja', 'bangku', 'rumput0', 'rumput1', 'batu_a', 'batu_b', 'batu_c', 'perahu_kayu'];
 export async function baca(nama, berkas = nama) {
   const r = await fetch(new URL(`./${berkas}.glb`, import.meta.url)); if (!r.ok) throw new Error(`${nama}.glb: ${r.status}`);
   const b = await r.arrayBuffer(), n = new DataView(b).getUint32(12, true), g = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, n))), bin = 28 + n;

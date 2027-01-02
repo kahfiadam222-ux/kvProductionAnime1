@@ -161,13 +161,17 @@ def grobakDiam(x,z,arah):
 a,b=m('Woi, minggir')-.15,m('Lagi antre')-.15; w,g=palangDiam()
 shot('minggir',a,b,w+[S(A('kr','kroll',XK,-43.5,90,[[0,{**TEGAP,'alis':-1,'jl':'genggam','jr':'genggam'}]],tarik={}),'kroll')],[kam(0,(XK+1.5,1.7,-40.4),(XK,1.4,-43.5),36,-8),kam(b-a,(XK+1.3,1.7,-40.8),(XK,1.45,-43.5),33,-8)],BL+g+grobakDiam(XK,-43.5,90),lampu=LB)
 a,b=m('Lagi antre')-.15,J['jembatan']; d=b-a; w,g=palangDiam(); tp=z_('Lagi antre')-a+.15
-# Kroll melangkah keluar dari sela gagang dulu, baru berbelok dan lari (menghadap selalu ikut arah jalan)
-kr=A('kr','kroll',XK,-43.5,90,[[0,{**TEGAP,'jl':'genggam','jr':'genggam'}],[tp-.45,'tegak','cepat']],tarik=dict(sampai=tp-.45),jalur=[W(XK,-43.5),W(XK+.8,-43.5),W(XK+.95,-43.8),W(XK+1.2,-45.6),W(XK+11,-46.4)],tempuh=[[0,0],[tp-.45,0],[tp,.85,'lurus'],[d,.85+2.6*(d-tp),'lurus']]); kr['lari']='sprint'
-shot('antre',a,b,w+[S(A('m','mika',XK+1.7,-43.0,270),'mika'),kr],[kam(0,(XK+1.0,1.9,-37.2),(XK+.8,1.15,-43.2),40,3),kam(tp,(XK+.9,2.1,-37.2),(XK+.9,1.15,-43.4),42,2),kam(d,(XK+.2,3.6,-37),(XK+3.6,.9,-46),50,0)],BL+g+grobakDiam(XK,-43.5,90),lampu=LB,sfx=[(tp+.1+.27*i,'tapak_geser',.35) for i in range(5)])
+# Kroll tetap memegang gagang: memutar gerobaknya dan menariknya pergi, mencari jalan lain (lanjut ke jembatan)
+t0=tp-1.0
+P=[(XK,-43.5),(XK+.55,-43.6),(XK+.85,-44.2),(XK+.75,-45.0),(XK+.2,-45.55),(XK-.7,-45.75),(XK-9,-45.75)]
+pj=sum(math.dist(P[i],P[i+1]) for i in range(len(P)-1))
+jauh=min(pj,1.7*(d-t0))
+kr=A('kr','kroll',XK,-43.5,90,[[0,{**TEGAP,'alis':-1,'jl':'genggam','jr':'genggam'}]]+[[round(t0+t,2),p,g] for t,p,g in tarik(d-t0,1.7)],jalur=[W(*q) for q in P],tempuh=[[0,0],[t0,0],[d,jauh,'lurus']],tarik={})
+shot('antre',a,b,w+[S(A('m','mika',XK+1.7,-43.0,270),'mika'),kr],[kam(0,(XK+1.0,1.9,-37.2),(XK+.8,1.15,-43.2),40,3),kam(t0,(XK+.9,2.2,-37.0),(XK+.5,1.1,-43.8),44,2),kam(d,(XK-.6,3.3,-36.8),(XK-2.2,.9,-45.4),50,0)],BL+g+gerobakKroll(),lampu=LB,sfx=[(t0+.1,'gerobak_derit',.5),(t0+1.2,'gerobak_derit',.4)])
 
 # ================= 5. jembatan kayu =================
 ZJ=60
-SG=[B('sungai',0,ZJ,0,dict(l=44,w=6)),B('jembatanKayu',0,ZJ,0,dict(l=9,celah=1.0))]+[B('tumpuk',6.6,ZJ-3.4,20,dict(n=4)),B('papanKayu',-6,ZJ+2.6,60)]+obor((-5.2,ZJ-3.2),(-5.2,ZJ+3.2))+dinding(ZJ-16,(-10,-6,6,10))
+SG=[B('sungai',0,ZJ,0,dict(l=150,w=6)),B('jembatanKayu',0,ZJ,0,dict(l=9,celah=1.0))]+[B('tumpuk',6.6,ZJ-3.4,20,dict(n=4)),B('papanKayu',-6,ZJ+2.6,60)]+obor((-5.2,ZJ-3.2),(-5.2,ZJ+3.2))+dinding(ZJ-16,(-10,-6,6,10))
 PAPAN=B('papanLepas',1.0,ZJ,0,y=.09)
 LS=[lp(-4.9,2.4,ZJ-1.9,'#ffb060',.9),lp(5.4,2.8,ZJ+3.6,'#ffb060',.45),lp(0,4.5,ZJ+4,'#8098d0',.6)]
 YD=.16
@@ -367,7 +371,7 @@ suara('tebas_tali',[(.12+.36*i,'langkah_kayu' if i==0 else f'tapak_jalan_{i%4+1}
 efek('jalan',[],[ekor('kr',-1.1,alfa=.12)]); efek('kejar',[],[ekor('m'),ekor('kai'),ekor('ks')]); efek('kabur',[],[ekor('kr')]); efek('blokir',[],[ekor('kr',-1.1,alfa=.12)])
 suara('jalan',[(.1,'angin_malam',.25)]); suara('kejar',langkah_lari('kejar',.30,.5)+langkah_lari('kejar',.33,.35,.2)+langkah_lari('kejar',.36,.3,.14)+[(.05,'angin_lari',.45),(.9,'napas_lari',.3)])
 d=cari('blokir')['dur']; suara('blokir',[(.7,'gerobak_derit',.5),(d-.35,'gerobak_derit',.45),(d-.12,'antre_geser',.4)])
-d=cari('antre')['dur']; tp_=z_('Lagi antre')-cari('antre')['mulai']+.15; suara('antre',[(tp_-.4,'kain_gesek',.4)]+langkah_lari('antre',.27,.5,tp_))
+d=cari('antre')['dur']; tp_=z_('Lagi antre')-cari('antre')['mulai']+.15; suara('antre',[(tp_-1.4,'kain_gesek',.4)]+langkah_lari('antre',.36,.4,tp_-.9))
 # jembatan: papan patah
 efek('patah',[],[serpih(1.0,ZJ,.15),debu(1.0,ZJ,.15,26,.2)])
 suara('patah',[(.15,'papan_patah',1.0),(.17,'boom_3',.5),(.30,'pipa_getar',.3),(.45,'renyah_2',.4),(1.15,'tapak_jalan_1',.4),(1.5,'tapak_jalan_2',.4)])
@@ -384,7 +388,7 @@ d=cari('halaman')['dur']; suara('halaman',[(.3,'angin_malam',.3),(d-1.9,'naik_te
 # latar suara per lokasi: [mulai, selesai, nama, kuat]
 def rentang(a,b): x,y=cari(a),cari(b); return x['mulai'],y['mulai']+y['dur']
 LATAR=[(*rentang('jalan','rencana'),'suasana_tempa',.10),(*rentang('jalan','jalan'),'roda_gerobak',.16),(*rentang('gerbang0','gerbang4'),'suasana_tempa',.06),
-  (*rentang('blokir','antre'),'suasana_ramai',.07),(*rentang('blokir','blokir'),'roda_gerobak',.16),(*rentang('jembatan','jembatan'),'roda_gerobak',.13),
+  (*rentang('blokir','antre'),'suasana_ramai',.07),(*rentang('blokir','blokir'),'roda_gerobak',.16),(*rentang('antre','antre'),'roda_gerobak',.10),(*rentang('jembatan','jembatan'),'roda_gerobak',.13),
   (*rentang('jembatan','sejarah'),'riak_sungai',.09),(*rentang('kabur','salam'),'riak_sungai',.13),(*rentang('akui0','akui4'),'suasana_sepi',.05),(*rentang('ketukan','halaman'),'suasana_sepi',.08)]
 json.dump(LATAR,open(D+'/latar8.json','w'))
 

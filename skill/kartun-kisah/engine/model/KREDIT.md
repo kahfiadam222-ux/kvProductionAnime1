@@ -13,3 +13,5 @@
 | rumput0, 1 | Realistic grass | Pasha | Sketchfab Standard | dipotong per rumpun, warna |
 | batu_a, b, c | Rocks photogrammetry scan | GSXNet | CC-BY-NC | dipotong, disederhanakan, warna |
 Karya berlisensi NC (katana Zoro dan batu) hanya untuk pemakaian yang tidak menghasilkan uang.
+
+- `perahu_kayu.glb`: aset kiriman pemilik proyek, diringankan (sekitar 84 ribu segitiga, tekstur 1024).
