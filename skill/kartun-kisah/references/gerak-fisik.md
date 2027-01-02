@@ -15,6 +15,7 @@ Matikan hanya bila ada alasan: `fisika: 0` pada bidikan atau pada satu aktor.
 | Landing recovery | Sesudah melayang, lutut menyerap lalu bangkit. |
 | Inertialization | Pose yang melompat antar gerak diredam, bukan muncul seketika. |
 | Surface normal | Telapak mengikuti tanah yang miring. |
+| Keseimbangan | Titik berat badan tetap di atas tumpuan kaki; pinggul yang bergeser, telapak tidak. `seimbang: 0` untuk pose yang sengaja jatuh. |
 | Collision | Badan tokoh tidak saling tembus. Yang bergerak yang menghindar. |
 | Hit stop | Gambar beku 3-4 bingkai dari `henti`, `guncang` kuat, atau `benturan` (perlu `gerakAnime: 1`). |
 
@@ -49,3 +50,17 @@ Matikan hanya bila ada alasan: `fisika: 0` pada bidikan atau pada satu aktor.
 node --test skill/kartun-kisah/tests/fisika.test.mjs
 ```
 Lalu lihat cuplikan bidikan yang ada jalan, lompat, dan pukulan (`drone.mjs <json> --lihat <folder>`).
+
+## Efek laga (`vfx` pada bidikan, `engine/jelajah/vfx_laga.js`)
+
+`"vfx": [{"jenis": "kena", "t": 1.08, "di": [x, z], "y": 1.2, "r": 0.9, "warna": "#6f8cff"}]`
+
+| Jenis | Kegunaan |
+| --- | --- |
+| `kena` | bintang cahaya di titik benturan. Jari-jari 0,7 sampai 1,2 m, lebih besar menutupi wajah |
+| `listrik` | cabang petir yang merambat dari titik kena |
+| `gelombang` | cincin kejut yang rebah mengikuti lekuk tanah. Jangan beri `y` |
+| `garis` | garis kecepatan di tepi gambar, hanya untuk satu pukulan puncak |
+
+Semua memudar halus, tidak berkedip. Ragamkan: tangkisan cukup `kena` berwarna bunga api, balasan `kena` + `listrik`, tebasan puncak keempatnya.
+Suara satu pukulan puncak ditumpuk: ayunan (0,05 detik sebelum kena), benturan, lalu dentum rendah. Latar suara tiap lokasi ditulis di `latar8.json` (contoh: `video/serial/eps8/skrip/susun8.py`).

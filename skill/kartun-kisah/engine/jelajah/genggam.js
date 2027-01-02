@@ -47,7 +47,7 @@ export const PEGANGAN = {
 const KERJA_PEGANG = {
   pikul: (i) => i ? { p: V(27, 143, 13), G: V(1, 0, 0), r: 2.2 } : null,
   /** tarik: berdiri di antara dua gagang samping gerobak beratap (pasangkan dengan benda gerobak maju -1.08, samping .0375, s .75, arah 180); badan besar ikut dihitung. */
-  gerobak: (i, o, z = 1) => o.tarik ? { p: V(12 / z, (o.tarik.y ?? 103) / z, (i ? 1 : -1) * (o.tarik.z ?? 36.5) / z), G: V(.983, .182, 0), r: 2.8 } : ({ p: V(((o.gagang ?? 2.12) - 1.72) * 100, 82, (i ? 1 : -1) * 15), G: V(0, 0, i ? -1 : 1), r: 2.3 }),
+  gerobak: (i, o, z = 1) => o.tarik ? { p: V(12 / z, (o.tarik.y ?? 103) / z, (i ? 1 : -1) * (o.tarik.z ?? 36.5) / z), G: V(.983, .182, 0), r: 2.8, lurus: 1 } : ({ p: V(((o.gagang ?? 2.12) - 1.72) * 100, 82, (i ? 1 : -1) * 15), G: V(0, 0, i ? -1 : 1), r: 2.3 }),
 };
 /** Pengatur tangan satu tokoh, dipasang ke Tubuh3D sebagai p.tanganHidup. */
 export function tanganHidup(w, o, benih = 1) { const L = [].concat(o.pegang || []), rd = (k) => { const x = sin(benih * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, alat = w.p.d.senjata, rAlat = TEBAL[alat] ?? 1.7, ada = (b, t) => t >= (b.dari ?? -1) && t <= (b.sampai ?? 1e9);

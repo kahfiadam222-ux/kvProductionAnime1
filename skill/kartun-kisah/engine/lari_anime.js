@@ -14,8 +14,8 @@ const kaki = (p) => { p = ((p % 1) + 1) % 1; return p < T ? [campur(DEPAN, BLKG,
 /** jenis: 'sprint' lengan menekuk dan mengayun; 'ninja' kedua lengan lurus ke belakang dengan ujung yang berombak; 'pedang' ninja sambil menyeret bilah di belakang. */
 export const lariAnime = (f, gaya = 'sprint') => { const but = /_?ngebut$/.test(gaya), jenis = gaya.replace(/_?ngebut$/, '') || 'sprint', langkah = but ? kaki2 : kaki; /* 'ngebut', 'ninja_ngebut', 'pedang_ngebut': condong 45 derajat, kepala tetap tegak menatap depan */ const c = cos(2 * PI * (f - .03)), d = cos(4 * PI * (f - .115)), ninja = jenis !== 'sprint', cd = (but ? .62 : ninja ? .40 : .30) + .03 * d, hy = (but ? 72 : 80) - 4 * d, hx = -7;
   const bx = hx + 45 * sin(cd), by = hy + 45 * cos(cd); // bahu; ujung lengan dihitung dari sini supaya ikut condong
-  const ayun = (g) => { const u = (1 + g) / 2, y = campur(-24, -2, u) - 17 * (1 - g * g); return [bx + campur(-31, 27, u), by + y]; }; // busur: rendah di tengah ayunan
+  const ayun = (g) => { const u = (1 + g) / 2, y = campur(-31, -25, u) - 10 * (1 - g * g); return [bx + campur(-22, 19, u), by + y]; }; // pompa pendek setinggi pinggang sampai dada, telapak tidak naik ke bahu
   const ekor = (s) => { const w = sin(4 * PI * (f - .20) + s * .9); return [bx - 49 + 2 * w, by - 6 + 6.5 * w]; };
   const tangan = ninja ? { tl: ekor(0), tr: ekor(1), zl: 19, zr: 19, el: [-.3, .8, .5, .5], er: [-.3, .8, .5, .5], jl: 'lemas', jr: 'lemas', pd: -.16 * c }
-    : { tl: ayun(cos(2 * PI * (f - .06))), tr: ayun(-cos(2 * PI * (f - .06))), zl: 14 - 4 * c, zr: 14 + 4 * c, el: [-.75, -.55, .45, 1], er: [-.75, -.55, .45, 1], jl: 'kepal', jr: 'kepal', pd: -.46 * c };
+    : { tl: ayun(cos(2 * PI * (f - .06))), tr: ayun(-cos(2 * PI * (f - .06))), zl: 13 - c, zr: 13 + c, el: [-1, -.35, .08, 1], er: [-1, -.35, .08, 1], jl: 'kepal', jr: 'kepal', pd: -.46 * c };
   return pose({ hx, hy, cd, kp: (but ? .52 : .34) + .05 * d, mr: .02 * c, lurus: 1, kr: langkah(f), kl: langkah(f + .5), alis: .8, mulut: ninja ? 0 : .25, ...tangan, ...(jenis === 'pedang' ? { th: 3.05 + .05 * sin(4 * PI * (f - .25)) } : {}) }); };

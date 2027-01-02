@@ -1972,5 +1972,68 @@
   "lama": 0.46,
   "puncak": 0.217,
   "prompt": "A person quickly turns around: a soft jacket swish and one small boot scuff. Natural realistic foley, close, dry, no reverb, no music, no voices, no metal."
+ },
+ "pedang_pipa": {
+  "arti": "Bilah pedang menahan pipa besi",
+  "kelompok": "01_senjata",
+  "lama": 0.69,
+  "puncak": 0.029,
+  "prompt": "Steel sword blade blocking a heavy iron pipe, one hard bright metallic clang with a short ringing tail, close-mic, dry"
+ },
+ "papan_patah": {
+  "arti": "Papan kayu patah",
+  "kelompok": "kayu",
+  "lama": 1.63,
+  "puncak": 1.296,
+  "prompt": "Old thick wooden plank cracking then snapping in half, loud splintering crack, close-mic, dry"
+ },
+ "tali_putus": {
+  "arti": "Tali putus dan terpal terkibas",
+  "kelompok": "kayu",
+  "lama": 2.56,
+  "puncak": 0.472,
+  "prompt": "Taut thick rope cut by a blade, sharp snap and twang, then heavy canvas tarp flapping away quickly"
+ },
+ "pisau_tancap": {
+  "arti": "Pisau menancap di kayu",
+  "kelompok": "01_senjata",
+  "lama": 0.64,
+  "puncak": 0.0,
+  "prompt": "Knife stabbing hard into a wooden board, deep sharp thunk with a brief metallic wobble, close-mic"
+ },
+ "ketuk_pintu": {
+  "arti": "Satu ketukan pintu kayu",
+  "kelompok": "kayu",
+  "lama": 0.9,
+  "puncak": 0.0,
+  "prompt": "One single firm knuckle knock on a heavy wooden door, heard from inside a quiet room, deep woody thud"
+ },
+ "buku_tumpah": {
+  "arti": "Peti terbuka, buku berjatuhan",
+  "kelompok": "kayu",
+  "lama": 3.09,
+  "puncak": 0.498,
+  "prompt": "Wooden crate falling open and a pile of heavy books tumbling onto wooden boards, pages fluttering"
+ },
+ "riak_sungai": {
+  "arti": "Riak sungai di perahu, latar",
+  "kelompok": "latar",
+  "lama": 12.0,
+  "puncak": 0.005,
+  "prompt": "Calm river water gently lapping against a small wooden boat at night, steady, close, no birds"
+ },
+ "roda_gerobak": {
+  "arti": "Roda gerobak di jalan batu, latar",
+  "kelompok": "latar",
+  "lama": 14.9,
+  "puncak": 7.66,
+  "prompt": "Wooden cart with two big wheels rolling on cobblestone street, steady rumble, rattling and soft creaks, close-mic"
+ },
+ "dentum_dalam": {
+  "arti": "Dentum bas dalam",
+  "kelompok": "hantam",
+  "lama": 3.62,
+  "puncak": 0.014,
+  "prompt": "Deep sub bass impact with a low tail fading into silence, dark and heavy, no melody"
  }
 }

@@ -34,7 +34,10 @@ foot planting, foot locking, counter rotation, overlapping action, additive lean
 motion warping, surface normal (momen tertentu, misalnya bertarung di gedung), inertialization, active ragdoll,
 hit stop, impact reaction, dan collision.
 
+- Gerak tokoh harus halus: jangan pakai `patah: 1` (pose ditahan 2-3 bingkai) kecuali diminta.
+- **Bangunan adalah benda padat dan tidak boleh ditembus** tokoh maupun gerobak. `drone.mjs` memeriksanya sebelum render dan membatalkan render bila ada pelanggaran (`--tembus` untuk memeriksa saja). Jangan memakai `--abaikan-tembus` untuk video yang dikirim.
 - Jangan mematikan `fisika` tanpa alasan.
+- Pukulan dan tangkisan penting memakai `vfx` (`kena`, `listrik`, `gelombang`, `garis`) dengan suara berlapis dan latar suara per lokasi. Kalau suaranya belum ada di `aset/sfx_ai/`, buat yang baru.
 - Setiap pukulan atau tebasan yang mengenai tokoh ditulis lewat `benturan`, supaya jaraknya pas, korbannya bereaksi, dan gambarnya berhenti sesaat.
 - Sebelum render penuh: `node --test skill/kartun-kisah/tests/fisika.test.mjs`, lalu periksa cuplikan bidikan jalan, lompat, dan pukulan.
 
