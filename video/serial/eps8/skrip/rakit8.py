@@ -6,7 +6,7 @@ BAWAH={'reels':270,'yt':250,'lebar':36}[versi]
 LEBAR=versi=='lebar'; PX,PY,VX,VY=(1280,720,1920,1080) if LEBAR else (720,1280,1080,1920)   # jarak teks dari bawah supaya tidak tertutup tombol aplikasi
 B=json.load(open('eps8.json'))['bidikan']; D=sum(b['dur'] for b in B); TL=json.load(open('timeline_eps8.json'))
 # ---- kait pembuka: (bidikan, detik awal di bidikan, lama) ----
-KAIT=[('laga1',1.0,1.0),('laga2',.7,.9),('tebas_tali',1.95,1.3),('akui4',.03,2.3),('mengarang',0,3.4),('halaman',4.2,1.3)]
+KAIT=[('laga1',.28,1.1),('laga2',.9,.9),('tebas_tali',1.95,1.2),('akui4',.03,2.3),('mengarang',0,3.4),('halaman',4.2,1.3)]
 H=sum(round(k[2]*30) for k in KAIT)/30
 def w(t): return '%d:%02d:%05.2f'%(t//3600,(t%3600)//60,t%60)
 A=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {PX}',f'PlayResY: {PY}','','[V4+ Styles]',
@@ -45,7 +45,7 @@ def kalimat(awal,t,rms):
     r=next(r for r in TL if r['teks'].startswith(awal))
     v=baca('../suara/vo_eps8.mp3')[int(r['mulai']*SR):int(r['selesai']*SR)].copy(); v*=rms/np.sqrt(np.mean(v[np.abs(v)>.01]**2)); taruh(v,t,1)
 kalimat('Separuhnya',3.32,.18); kalimat('Bukan punya',5.65,.18)
-for n,t,g in (('dentam',0,.75),('adu_bilah',.1,.95),('hantam_lantai',.65,.55),('adu_bilah',1.2,.95),('tebas_kilat',2.05,.9),('puing_1',2.5,.55),('dentam',2.95,.6),('dentam',3.2,.5),('dentam',5.5,.6),('dentam',8.9,.95)): bunyi(n,t,g)
+for n,t,g in (('dentam',0,.75),('adu_bilah',.08,.95),('tebas_kilat',.48,.7),('hantam_lantai',.8,.55),('hantam_lantai',1.18,.55),('adu_bilah',1.5,.9),('tebas_kilat',1.92,.9),('hantam_lantai',1.96,.5),('tebas_kilat',2.15,.9),('puing_1',2.55,.55),('dentam',2.95,.6),('dentam',3.2,.5),('dentam',5.5,.6),('dentam',8.9,.95)): bunyi(n,t,g)
 for nama,a,z,g in (('g1_duel',0,3.2,.12),('h2_misteri',3.2,H,.055)):
     m=baca(R+'/video/serial/eps6/musik/'+nama+'.mp3')[:int((z-a)*SR)].copy(); m*=g/np.sqrt(np.mean(m[np.abs(m)>.01]**2)); n=int(.08*SR); m[:n]*=np.linspace(0,1,n) if a else 1; m[-n:]*=np.linspace(1,0,n); taruh(m,a,1)
 h[-int(.15*SR):]*=np.linspace(1,0,int(.15*SR))

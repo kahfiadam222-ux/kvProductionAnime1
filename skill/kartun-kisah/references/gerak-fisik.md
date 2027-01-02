@@ -15,6 +15,7 @@ Matikan hanya bila ada alasan: `fisika: 0` pada bidikan atau pada satu aktor.
 | Landing recovery | Sesudah melayang, lutut menyerap lalu bangkit. |
 | Inertialization | Pose yang melompat antar gerak diredam, bukan muncul seketika. |
 | Surface normal | Telapak mengikuti tanah yang miring. |
+| Keseimbangan | Titik berat badan tetap di atas tumpuan kaki; pinggul yang bergeser, telapak tidak. `seimbang: 0` untuk pose yang sengaja jatuh. |
 | Collision | Badan tokoh tidak saling tembus. Yang bergerak yang menghindar. |
 | Hit stop | Gambar beku 3-4 bingkai dari `henti`, `guncang` kuat, atau `benturan` (perlu `gerakAnime: 1`). |
 

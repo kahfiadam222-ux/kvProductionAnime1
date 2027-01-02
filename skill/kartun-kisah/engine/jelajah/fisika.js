@@ -69,6 +69,16 @@ function badanBergerak(st, w, o, t) {
 }
 
 const terbang = (w, t) => (w.Q?.y(t) || 0) > .06 || min(w.st(t).kl[1], w.st(t).kr[1]) > 9;
+/** Keseimbangan: titik berat (pinggul, dada, kepala) tetap di atas tumpuan kedua kaki. Yang bergeser badannya, telapak tetap di tempat.
+ *  Dilewati saat melayang, berlari, duduk atau rebah. */
+export function seimbangkan(st, laju = 0) {
+  if (st.hy < 50 || min(st.kl[1], st.kr[1]) > 4) return; // rebah atau melayang
+  const kaki = [st.kl, st.kr].filter((k) => k[1] < 8).map((k) => k[0]), lo = min(...kaki) - 6, hi = max(...kaki) + 6;
+  const berat = st.hx + 27 * sin(st.cd) + 5 * sin(st.cd + (st.kp || 0)), lebih = berat > hi ? berat - hi : berat < lo ? berat - lo : 0;
+  const d = jepit(lebih, -20, 20) * (1 - halus(.9, 2.2, abs(laju))); if (abs(d) < .01) return;
+  st.hx -= d; for (const n of TANGAN) geser(st, n, -d);
+}
+
 /** Landing recovery: sesudah melayang, lutut menyerap lalu badan bangkit. */
 function mendarat(st, w, t) {
   if (terbang(w, t)) return;
@@ -118,6 +128,7 @@ export function lapisFisik(st, w, o, tq, tl, { D, W, t, nyata = tq }) {
   kunciKaki(st, w, o, tq, tl);
   const miring = badanBergerak(st, w, o, t);
   mendarat(st, w, tq);
+  if (!o.tarik && o.kerja !== 'gerobak' && o.seimbang !== 0) { const [x0, z0] = w.letak(t - .1), [x1, z1] = w.letak(t + .1); seimbangkan(st, hypot(x1 - x0, z1 - z0) / .2); } // sebelum reaksi pukulan: terhuyung memang boleh
   terpukul(st, w, o, nyata, W); // waktu asli: pose yang ditahan gaya anime tetap bereaksi
   ikutTanah(st, w, o, D, tl);
   return miring;

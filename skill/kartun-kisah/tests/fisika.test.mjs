@@ -1,7 +1,7 @@
 // node --test skill/kartun-kisah/tests/fisika.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lapisFisik, pasangFisika, siapkanFisika, gantung, normalPermukaan } from '../engine/jelajah/fisika.js';
+import { lapisFisik, pasangFisika, siapkanFisika, gantung, seimbangkan, normalPermukaan } from '../engine/jelajah/fisika.js';
 
 const diam = () => ({ hx: 0, hy: 91, cd: 0, kp: 0, kl: [-9, 0], kr: [9, 0], tl: [-24, 78], tr: [26, 80], mata: 1, mulut: 0, alis: 0 });
 const tokoh = (o = {}, st = diam, x = () => 0, di = [0, 0], arah = 0) => { const w = { o, st, x, p: { z: 1 } };
@@ -65,4 +65,10 @@ test('surface normal hanya pada rentang yang diminta, fisika: 0 mematikan semuan
   const o = { permukaan: [[1, 2, [1, 0, 0]]] };
   assert.equal(normalPermukaan(o, 0), null); assert.equal(normalPermukaan(o, 1.5)[1], 1);
   const S = { fisika: 0, benturan: [[1, 'a', 'b']] }; assert.equal(siapkanFisika(S), S);
+});
+
+test('badan seimbang: titik berat ditarik ke atas tumpuan, telapak tidak pindah', () => {
+  const s = { ...diam(), cd: .8, kl: [-10, 0], kr: [10, 0] }; seimbangkan(s);
+  assert.ok(s.hx + 32 * Math.sin(.8) <= 16.5, String(s.hx)); assert.deepEqual([s.kl, s.kr], [[-10, 0], [10, 0]]);
+  const t = diam(); seimbangkan(t); assert.equal(t.hx, 0);
 });
