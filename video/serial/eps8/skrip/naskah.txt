@@ -1,71 +1,71 @@
 # "@nama" awal adegan, "=detik" hening untuk aksi, "pemeran|kalimat"
 @kejar
 =1.2
-narator|Satu kota akhirnya kenyang, tapi, satu gerobak hilang.
-mika|Itu dia, gerobaknya Kroll!
+narator|Satu kota akhirnya kenyang, eh, tapi, satu gerobak malah hilang.
+mika|Eh, itu dia, gerobaknya Kroll!
 @henti
-kenshin|Aku kejar.
-kai|Jangan, kakimu masih pincang, gara-gara semalam.
-kenshin|Terus, dibiarkan?
-kai|Nggak, kita bikin dia, datang ke kita.
+kenshin|Santai, biar gue kejar.
+kai|Jangan, kaki lu masih pincang, gara-gara semalam.
+kenshin|Terus, didiemin aja gitu?
+kai|Ya nggak lah, kita bikin dia, yang dateng sendiri.
 =.4
 @gerbang
-kai|Lotte, gerobak itu, beratnya berapa?
-lotte|Paling berat malam ini, rodanya sampai bunyi.
+kai|Lotte, gerobaknya, kira-kira berat nggak?
+lotte|Paling berat malam ini, rodanya aja sampai bunyi.
 kai|Dari sini ke sungai, ada berapa jalan?
-lotte|Dua, jalan batu, sama jembatan kayu tua.
-kai|Tutup jalan batunya.
+lotte|Cuma dua, jalan batu, sama jembatan kayu tua itu.
+kai|Sip, tutup jalan batunya.
 =.5
 @rumah1
-=1.6
-kyui|Yah, nama Ayah, ada di halaman yang hilang.
-ayah|Makan dulu.
-kyui|Ayah selalu nyuruh makan, kalau nggak mau jawab.
-ibu|Sudah waktunya, anakmu tahu.
+=1.3
+kyui|Yah, kok nama Ayah, ada di halaman yang hilang?
+ayah|Udah, makan dulu.
+kyui|Tuh kan, Ayah selalu nyuruh makan, kalau nggak mau jawab.
+ibu|Udah waktunya, anakmu tahu.
 =1.0
 @blokir
-=2.6
-kroll|Minggir!
-mika|Lagi antre roti Pak, sabar ya.
+=2.0
+kroll|Woi, minggir!
+mika|Lagi antre roti nih Pak, sabar dong.
 =1.6
 @jembatan
-=2.6
+=2.0
 @patah
-=2.4
-kroll|Kalian sengaja!
-kai|Kamu, yang muat terlalu banyak.
-kroll|Habisi mereka!
+=2.2
+kroll|Kalian sengaja, ya!
+kai|Lagian lu, muatannya kebanyakan.
+kroll|Habisin mereka!
 @laga
 =7.5
 @peti
 =2.6
-kenshin|Bukan emas, buku.
-kai|Sejarah, yang disembunyikan dari kita semua.
+kenshin|Lah, bukan emas, isinya buku.
+kai|Ini sejarah, yang diumpetin dari kita semua.
 =.6
 @rumah2
 =1.0
-ayah|Dulu, aku juru tulis penguasa, buku itu, aku yang tulis.
-kyui|Isinya?
-ayah|Alasan, kenapa orang harus patuh pada mereka.
-kyui|Itu benar?
-ayah|Separuhnya, aku karang.
+ayah|Dulu, Ayah juru tulis penguasa, buku itu, Ayah yang tulis.
+kyui|Terus, isinya apa?
+ayah|Alasan, kenapa orang harus nurut sama mereka.
+kyui|Itu beneran, Yah?
+ayah|Separuhnya, Ayah karang.
 =1.4
 @kabur
-=2.4
+=1.8
 @perahu
 =1.2
-kroll|Bayaranku mana?
-pembeli|Kamu sudah dibayar, kamu masih hidup.
-kai|Halaman itu, bukan punyamu!
-pembeli|Bukan punya ayahmu juga, dia cuma mengarangnya.
-mika|Kak, perahunya jalan!
-pembeli|Sampaikan salamku, bilang, muridnya sudah pintar.
+kroll|Woi, bayaran gue mana?
+pembeli|Lu udah dibayar, buktinya masih hidup.
+kai|Woi, halaman itu, bukan punya lu!
+pembeli|Bukan punya ayah lu juga, dia cuma ngarang.
+mika|Kak, perahunya jalan tuh!
+pembeli|Titip salam ya, bilang, muridnya udah pinter.
 =1.8
 @ketuk
 =2.6
 @pintu
 =3.0
-ayah|Kyui, panggil adikmu pulang.
+ayah|Kyui, panggil adik kamu pulang.
 =.8
-narator|Rahasia ayahnya, bukan lagi rahasia.
+narator|Rahasia Ayah mereka, sekarang bukan rahasia lagi.
 =1.6

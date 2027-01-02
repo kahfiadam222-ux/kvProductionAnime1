@@ -71,7 +71,7 @@ if LEBAR: print('bingkai',n,'harus',round((H+D)*30)); sys.exit()
 # penutup.py memakai tata letak 1080x1920, lalu dikompres ulang
 ajakan='Follow untuk cerita' if versi=='reels' else 'Subscribe untuk cerita'
 subprocess.run(['python3',S+'/scripts/penutup.py',f'../eps8_{versi}_isi.mp4',f'../eps8_{versi}_kartu.mp4','--font',S+'/engine/fonts/montserrat-latin-800-normal.woff2',
-    '--part','9','--fps','30','--ajakan',ajakan,'--pesan-mulai',f'{H+134.15:.2f}','--pesan','Sejarah yang kamu percaya,|siapa yang menulisnya?'],check=True)
+    '--part','9','--fps','30','--ajakan',ajakan,'--pesan-mulai',f'{H+D-1.8:.2f}','--pesan','Sejarah yang kamu percaya,|siapa yang menulisnya?'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'../eps8_{versi}_kartu.mp4','-c:v','libx264','-crf','22','-preset','medium','-maxrate','4500k','-bufsize','9000k','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',f'../eps8_{versi}_kv1media.mp4'],check=True)
 os.remove(f'../eps8_{versi}_isi.mp4'); os.remove(f'../eps8_{versi}_kartu.mp4')
 print('bingkai',n,'harus',round((H+D)*30))
