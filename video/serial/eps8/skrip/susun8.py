@@ -333,6 +333,61 @@ sore('panggil',a,b,[S(ayP([[0,{**TEGAP,'kp':.1,'alis':-.8}]],hadap=[[0,0],[.25,1
 a,b=b,J['_akhir']; d=b-a
 sore('halaman',a,b,[ayP('tegak',hadap=[[0,175]])],[kam(0,(2.35,2.1,91.1),(3.62,.05,90.7),34,6),kam(d*.75,(2.7,1.45,90.95),(3.62,.03,90.7),30,9),kam(d,(2.72,1.4,90.93),(3.62,.03,90.7),29,9)],pintu([[0,1.75]]),sfx=[(.3,'angin_malam',.3),(d-.9,'dentam',.8)])
 
+# ================= efek dan suara =================
+def cari(n): return next(s for s in SHOT if s['nama'].split('_',1)[1]==n)
+def v(j,x,z,t,y=None,**k): return dict(jenis=j,di=W(x,z),t=round(t,3),y=y if y is not None else .1 if j=='gelombang' else 1.25,**k) # gelombang selalu di tanah
+def debu(x,z,t,n=16,lama=.16,**k): return {**dict(jenis='asap',di=W(x,z),naik=.06,luas=[.22,.03,.22],n=n,umur=.75,laju=[0,.35,0],sebar=.9,ukur=[.10,.42],warna='#9a8878',alfa=.16,mulai=round(t,3),henti=round(t+lama,3)),**k}
+def ekor(nm,maju=-.2,**k): return {**dict(jenis='asap',ikut=nm,maju=maju,naik=.05,luas=[.16,.02,.16],n=22,umur=.8,laju=[0,.25,0],sebar=.35,ukur=[.08,.34],warna='#9a8878',alfa=.13),**k}
+def serpih(x,z,t,y=.15): return dict(jenis='percik',dari=[x,y,OZ+z],di=W(x,z),y=y,naik=0,luas=[.25,.05,.25],n=46,umur=.7,laju=[0,2.2,0],sebar=1.5,berat=6,ukur=[.010,.030],warna='#8a5a34',alfa=.95,terang=.9,mulai=round(t,3),henti=round(t+.1,3))
+def efek(n,vfx=(),sembur=(),**k):
+    q=cari(n); q.setdefault('vfx',[]).extend(vfx); q['semburan']=q.get('semburan',[])+list(sembur); q.update(k)
+def suara(n,L):
+    "ganti semua efek suara satu bidikan"
+    global SFX
+    q=cari(n); a=q['mulai']; z=a+q['dur']; SFX=[e for e in SFX if not a-1e-3<=e[0]<z-1e-3]+[(round(a+t,3),nm,g) for t,nm,g in L]
+def langkah_lari(n,jeda,g,mulai=.08,akhir=None):
+    d=cari(n)['dur'] if akhir is None else akhir; return [(round(mulai+jeda*i,3),f'tapak_lari_{i%8+1}',g) for i in range(int((d-mulai)/jeda))]
+PT,EM='#6f8cff','#ffc870'
+# tarung babak 1: tangkis (bunga api), balas (petir), tebas puncak (petir, gelombang kejut, garis kecepatan)
+efek('laga1',[v('kena',4.95,ZJ-.25,.36,1.5,warna=EM,r=.7),v('kena',4.75,ZJ+.45,1.08,1.2,warna=PT,r=.85),v('listrik',4.75,ZJ+.45,1.08,1.2,r=.95),
+  v('kena',4.75,ZJ-.45,1.68,1.2,warna=PT,r=1.1),v('listrik',4.75,ZJ-.45,1.68,1.2,r=1.35,lama=.5),v('gelombang',4.8,ZJ-.3,1.68,r=2.4,warna=PT),v('garis',4.8,ZJ-.2,1.66,1.1,warna='#cfdcff',kuat=.7)],
+  [debu(5.4,ZJ,.74),debu(5.2,ZJ,1.06,20),debu(4.2,ZJ+.8,1.12),debu(5.1,ZJ,1.66,26),debu(4.2,ZJ-.8,1.74,22)])
+cari('laga1')['busur']=[busur(4.95,.1,1.1,1.05,.5,PT),busur(4.9,-.1,1.15,1.64,-.35,PT)]
+suara('laga1',[(.02,'hunus_cabut',.5),(.30,'bilah_ayun',.55),(.36,'pedang_pipa',1.0),(.38,'boom_3',.35),(.70,'tongkat_putar',.5),(.76,'wus_cambuk',.6),(1.03,'bilah_katana',.75),(1.08,'pukul_tajam_2',.9),(1.10,'petir_bilah',.55),(1.16,'terpental',.5),(1.42,'bilah_ayun',.5),(1.62,'dahsyat_tebas',.9),(1.68,'pedang_pipa',.7),(1.69,'gelombang_kejut',.8),(1.71,'tajam_petir',.6),(1.74,'boom_2',.55),(1.95,'seret_kaki',.4)])
+# tarung babak 2: dua tangkisan beruntun, balas, lalu tebasan penutup
+efek('laga2',[v('kena',4.95,ZJ-.25,.3,1.5,warna=EM,r=.7),v('kena',4.95,ZJ+.25,.64,1.3,warna=EM,r=.75),v('kena',4.75,ZJ+.45,.98,1.2,warna=PT,r=.9),v('listrik',4.75,ZJ+.45,.98,1.2,r=1.05),
+  v('kena',4.7,ZJ-.45,1.72,1.2,warna=PT,r=1.25),v('listrik',4.7,ZJ-.45,1.72,1.2,r=1.6,lama=.48),v('gelombang',4.75,ZJ-.35,1.72,r=3.0,warna=PT),v('garis',4.75,ZJ-.2,1.70,1.1,warna='#cfdcff',kuat=.85)],
+  [debu(5.4,ZJ,.3),debu(4.2,ZJ+.8,1.02,22),debu(5.4,ZJ,1.36),debu(5.0,ZJ,1.70,30),debu(3.9,ZJ-.8,1.85,30)])
+cari('laga2')['busur']=[busur(4.95,.1,1.1,.95,.5,PT),busur(4.9,-.1,1.2,1.68,-.45,PT)]
+suara('laga2',[(.24,'bilah_ayun',.55),(.30,'pedang_pipa',1.0),(.32,'boom_3',.35),(.60,'tongkat_putar',.45),(.64,'tangkis_berat',.8),(.93,'bilah_katana',.75),(.98,'pukul_tajam_1',.9),(1.0,'petir_bilah',.55),(1.06,'terpental',.5),(1.32,'wus_cambuk',.6),(1.52,'petir_bilah',.4),(1.67,'dahsyat_tebas',1.0),(1.72,'dahsyat_k_tebas',.8),(1.73,'gelombang_kejut',.9),(1.75,'dahsyat_petir_sambar',.5),(1.78,'boom_4',.6),(2.05,'pipa_getar',.45)])
+# tali terpal ditebas
+efek('tebas_tali',[v('kena',1.95,ZJ+.1,tp,1.05,warna=PT,r=.8),v('listrik',1.95,ZJ+.1,tp,1.05,r=1.2)],[debu(2.2,ZJ+.8,tp+.8,24),ekor('ks')])
+suara('tebas_tali',[(.12+.36*i,'langkah_kayu' if i==0 else f'tapak_jalan_{i%4+1}',.4) for i in range(5)]+[(tp-.35,'hunus_kelebat',.5),(tp-.05,'bilah_katana',.9),(tp,'tali_putus',.95),(tp+.03,'petir_bilah',.5),(tp+.55,'buku_tumpah',.9)])
+# kejar-kejaran dan gerobak
+efek('jalan',[],[ekor('kr',-1.1,alfa=.12)]); efek('kejar',[],[ekor('m'),ekor('kai'),ekor('ks')]); efek('kabur',[],[ekor('kr')]); efek('blokir',[],[ekor('kr',-1.1,alfa=.12)])
+suara('jalan',[(.1,'angin_malam',.25)]); suara('kejar',langkah_lari('kejar',.30,.5)+langkah_lari('kejar',.33,.35,.2)+langkah_lari('kejar',.36,.3,.14)+[(.05,'angin_lari',.45),(.9,'napas_lari',.3)])
+d=cari('blokir')['dur']; suara('blokir',[(.7,'gerobak_derit',.5),(d-.35,'gerobak_derit',.45),(d-.12,'antre_geser',.4)])
+d=cari('antre')['dur']; tp_=z_('Lagi antre')-cari('antre')['mulai']+.15; suara('antre',[(tp_-.4,'kain_gesek',.4)]+langkah_lari('antre',.27,.5,tp_))
+# jembatan: papan patah
+efek('patah',[],[serpih(1.0,ZJ,.15),debu(1.0,ZJ,.15,26,.2)])
+suara('patah',[(.15,'papan_patah',1.0),(.17,'boom_3',.5),(.30,'pipa_getar',.3),(.45,'renyah_2',.4),(1.15,'tapak_jalan_1',.4),(1.5,'tapak_jalan_2',.4)])
+suara('jembatan',[(1.2,'gerobak_derit',.35)]); suara('habisi',[(.05,'naik_tegang',.55),(.4,'besi_langkah0',.45),(.85,'besi_langkah1',.45),(1.25,'genggam_pedang',.5)])
+suara('peti',[(.3,'renyah_3',.3),(.9,'kertas_balik',.4)])
+# pengakuan, sosok di perahu
+suara('akui0',[(.1,'detak_jantung',.35)]); suara('akui4',[(0,'dentum_dalam',.6)])
+suara('kabur',langkah_lari('kabur',.27,.55)+[(.1,'napas_lari',.35)]); suara('serah',[(.85,'kertas_balik',.6)])
+suara('dibayar',[(.1,'bayangan',.4),(.3,'dentum_dalam',.55)]); suara('teriak',[(.1,'tapak_lari_1',.5),(.35,'tapak_lari_3',.5),(.6,'seret_kaki',.35)]); suara('mengarang',[(0,'bisik_fitnah',.25),(0,'dentum_dalam',.55)])
+# ketukan pintu dan halaman tertancap
+suara('ketukan',[(.7,'ketuk_pintu',.9),(.98,'ketuk_pintu',.9),(1.26,'ketuk_pintu',1.0),(1.3,'dentum_dalam',.35)])
+suara('buka_pintu',[(.15,'tapak_jalan_1',.45),(.65,'tapak_jalan_2',.45),(1.15,'pintu_buka',.75)])
+d=cari('halaman')['dur']; suara('halaman',[(.3,'angin_malam',.3),(d-1.9,'naik_tegang',.45),(d-.9,'pisau_tancap',.9),(d-.9,'dentum_dalam',.9)])
+# latar suara per lokasi: [mulai, selesai, nama, kuat]
+def rentang(a,b): x,y=cari(a),cari(b); return x['mulai'],y['mulai']+y['dur']
+LATAR=[(*rentang('jalan','rencana'),'suasana_tempa',.10),(*rentang('jalan','jalan'),'roda_gerobak',.16),(*rentang('gerbang0','gerbang4'),'suasana_tempa',.06),
+  (*rentang('blokir','antre'),'suasana_ramai',.07),(*rentang('blokir','blokir'),'roda_gerobak',.16),(*rentang('jembatan','jembatan'),'roda_gerobak',.13),
+  (*rentang('jembatan','sejarah'),'riak_sungai',.09),(*rentang('kabur','salam'),'riak_sungai',.13),(*rentang('akui0','akui4'),'suasana_sepi',.05),(*rentang('ketukan','halaman'),'suasana_sepi',.08)]
+json.dump(LATAR,open(D+'/latar8.json','w'))
+
 # ================= susun =================
 SHOT.sort(key=lambda s:s['mulai'])
 t=0

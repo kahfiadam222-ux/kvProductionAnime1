@@ -8,7 +8,7 @@ import { bayanganKontak, bekasBentur } from './pijakan.js';
 import { tanganHidup, PEGANGAN } from './genggam.js';
 import { irigasi3 } from './irigasi.js';
 // S.gerakAnime: pose per 2 bingkai saat beraksi dan per 3 bingkai saat diam, beku saat kena, kilat benturan, dan sapuan; kamera dan efek tetap tiap bingkai
-import { geserAnime, pasAnime, pasIrama, daftarHenti, waktuHenti, aturBentur, BENTUR, Sapuan } from './gaya_anime.js'; import { siapkanFisika, pasangFisika, lapisFisik, normalPermukaan } from './fisika.js'; import { periksaTembus } from './tembus.js'; import { BILAH } from '../jurus.js';
+import { geserAnime, pasAnime, pasIrama, daftarHenti, waktuHenti, aturBentur, BENTUR, Sapuan } from './gaya_anime.js'; import { siapkanFisika, pasangFisika, lapisFisik, normalPermukaan } from './fisika.js'; import { periksaTembus } from './tembus.js'; import { pasangVfx } from './vfx_laga.js'; import { BILAH } from '../jurus.js';
 const { sin, cos, PI, hypot, max, min, abs, atan2, floor, round } = Math, RAD = PI / 180, jepit = (x, a = 0, b = 1) => max(a, min(b, x)), campur = (a, b, k) => a + (b - a) * k, halus = (a, b, x) => { const t = jepit((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 // ---------- LINTASAN ----------
@@ -109,6 +109,7 @@ export const bidikan = async (S, tokoh = {}) => { const E = uji.mesin(), D = uji
     const m = new T.Mesh(g, bahanCahaya('varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', 'varying vec2 q; uniform vec3 w; uniform float h, e, k; void main(){ if (q.x > h || q.x < e) discard; float f = pow((q.x - e) / max(.001, h - e), 1.6); float inti = 1. - smoothstep(.0, .26, q.y); float tepi = pow(1. - q.y, 1.3); float lem = smoothstep(.0, .12, q.y) * (1. - smoothstep(.55, 1., q.y)) * smoothstep(.0, .12, q.x) * (1. - smoothstep(.85, 1., q.x)); gl_FragColor = vec4((vec3(inti) * 1.1 + w * tepi * 1.3) * f * k * lem, 0.); }', { w: { value: new T.Color(b.warna || '#7a5cff') }, h: { value: 0 }, e: { value: 0 }, k: { value: 1 } }));
     m.position.set(...b.p); m.rotation.order = 'YXZ'; m.rotation.set(b.rx || 0, b.ry || 0, b.rz || 0); m.frustumCulled = false; m.renderOrder = 23; m.visible = false; akar.add(m);
     return (t) => { const u = (t - b.t) / (b.lama ?? .26); m.visible = u >= 0 && u < 1; if (!m.visible) return; const U2 = m.material.uniforms; U2.h.value = Math.min(1, u * 2.3); U2.e.value = Math.max(0, u * 1.7 - .7); U2.k.value = 1 - u * u; m.scale.setScalar(1 + u * .12); }; });
+  FX.push(...pasangVfx(S, akar, km, D)); // S.vfx: kena, listrik, gelombang, garis
   // hentakan (S.hentak): retak menyala di lantai, gelombang kejut, dan bongkahan yang terlempar lalu jatuh
   const acakH = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   (S.hentak || []).forEach((h, hi_) => { const [x, y, z] = h.p, R = h.r ?? 2, t0 = h.t, warna = new T.Color(h.warna || '#8a50ff'), G = new T.Group(); G.position.set(x, y + .03, z); akar.add(G);
