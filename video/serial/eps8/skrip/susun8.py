@@ -108,7 +108,7 @@ for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
        [kam(0,(-1.5,1.55,-25.6),(.15,1.35,-23.3),36,4),kam(d,(-1.25,1.55,-25.4),(.15,1.4,-23.3),33,4)],
        [kam(0,(-2.6,1.7,-22),(0,1.2,-24.6),40,-2),kam(d,(-2.0,1.65,-22.4),(0,1.25,-24.9),36,-2)],
        [kam(0,(-.75,1.6,-25.3),(.15,1.5,-23.3),30,5),kam(d,(-.5,1.58,-24.9),(.15,1.55,-23.3),25,6)]][i]
-    shot('gerbang%d'%i,a,b,[lotte(),kaiG()]+([mk] if i not in (2,4) else []),K,GB,lampu=LG,sfx=[(.15,'kain_gesek',.35)] if i==0 else [])
+    shot('gerbang%d'%i,a,b,[lotte(),kaiG()]+([mk] if i not in (2,4) else []),K,GB,lampu=LG if i!=4 else [{**l,'k':round(l['k']*.5,2)} for l in LG],sfx=[(.15,'kain_gesek',.35)] if i==0 else [])
 
 # ================= 3. rumah Kai: Kyui dan Ayah =================
 RM=[B('ruangRumah',0,90,0,dict(luar='#ffd9a0')),B('mejaMakan',0,89.4,0,dict(l=1.4,hidang=0)),B('daunPintu',3.05,90.07,0)]
@@ -283,13 +283,13 @@ def pembeli(pose='tegak',**k): return A('pb',None,1.9,ZB,90,pose,siluet='jubah',
 kab=[kabut(2,ZB,30,.13),kabut(-1,ZB+4,30,.15),kabut(0,ZJ-7)]
 KR2=(3.6,ZB)
 a,b=J['kabur'],J['perahu']; d=b-a
-kr=A('kr','kroll',3.55,ZB-2.5*d,0,'tegak',pindah=[[0,0],[d,2.5*d,'lurus']],pegang=[{'jenis':'catatan'}]); kr['lari']='sprint'
+kr=A('kr','kroll',3.55,ZB-2.5*d,0,'tegak',pindah=[[0,0],[d,2.5*d,'lurus']],pegang=[{'jenis':'catatan','s':.5,'geser':[0,-8,0]}]); kr['lari']='sprint'
 shot('kabur',a,b,[kr],[kam(0,(.4,1.9,ZB+.6),(3.9,1.1,ZB-4),40,-6),kam(d,(.2,1.8,ZB+2.6),(3.8,1.1,ZB-.4),40,-4)],TUMPAH+SG+[PAPAN,perahu(ZB)],lampu=LS+[lp(3,2.6,ZB,'#8aa8ff',.15)],semburan=kab,sfx=[(.1+.27*i,'tapak_geser',.4) for i in range(int(d/.27))])
 def krB(pose='tegak',**k): return A('kr','kroll',*KR2,270,pose,**k)
 a,b=J['perahu'],m('Woi, bayaran')-.15; d=b-a
 TG={**TEGAP,'tr':[82,80],'jr':'genggam'}
-shot('serah',a,b,[krB([[0,'tegak'],[.25,TG,'lembut'],[1.2,TG],[1.7,'tegak','lembut']],pegang=[{'jenis':'catatan','sampai':.85}]),pembeli([[0,'tegak'],[.4,{**TEGAP,'tr':[78,82]},'lembut'],[1.3,{**TEGAP,'tr':[78,82]}],[1.9,'tegak','lembut']])],
-     [kam(0,(3.5,2.0,ZB+6.4),(2.65,1.1,ZB),42,3),kam(d,(3.4,1.9,ZB+5.8),(2.65,1.15,ZB),40,4)],TUMPAH+SG+[PAPAN,perahu(ZB),terbang('catatan',.85,1.25,[3.05,1.22,ZB],[2.45,1.22,ZB],90,busur=.03,tinggal=1,hilang=1.5)],lampu=LS+[lp(3.2,2.8,ZB+1.4,'#8aa8ff',.18)],semburan=kab,sfx=[(.85,'kain_gesek',.5)])
+shot('serah',a,b,[A('kr','kroll',3.15,ZB,270,[[0,TG],[1.2,TG]],pegang=[{'jenis':'catatan','s':.7,'rot':[0,3.1416,0]}]),pembeli([[0,'tegak'],[.4,{**TEGAP,'tr':[78,82]},'lembut'],[1.3,{**TEGAP,'tr':[78,82]}],[1.9,'tegak','lembut']])],
+     [kam(0,(3.5,2.0,ZB+6.4),(2.65,1.1,ZB),42,3),kam(d,(3.4,1.9,ZB+5.8),(2.65,1.15,ZB),40,4)],TUMPAH+SG+[PAPAN,perahu(ZB)],lampu=LS+[lp(3.2,2.8,ZB+1.4,'#8aa8ff',.18)],semburan=kab,sfx=[(.85,'kain_gesek',.5)])
 def jbt(nama,a,b,aktor,kunci,benda=(),**k):
     shot(nama,a,b,aktor,kunci,TUMPAH+SG+[PAPAN]+list(benda),lampu=LS+[lp(3.2,2.8,ZB+1.4,'#8aa8ff',.2)],semburan=kab,**k)
 a,b=m('Woi, bayaran')-.15,m('Lu udah')-.15
