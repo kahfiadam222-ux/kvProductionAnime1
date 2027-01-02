@@ -1,4 +1,4 @@
-"""Rakit Episode 8: bingkai render + teks + suara -> eps8.mp4. Pakai: python3 rakit8.py render.log [reels|yt|lebar]  (lebar = YouTube 16:9, log dari render 1280x720)"""
+"""Rakit Episode 8: bingkai render + teks + suara -> eps8.mp4. Pakai: python3 rakit8.py render.log [reels|yt|lebar]  (lebar = YouTube 16:9 tanpa kartu penutup, log dari render 1280x720)"""
 import json,re,subprocess,os,glob,sys,tempfile,numpy as np
 D0=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(D0+'/../../../..'); S=R+'/skill/kartun-kisah'
 log=os.path.abspath(sys.argv[1]); versi=sys.argv[2] if len(sys.argv)>2 else 'reels'; os.chdir(D0)
@@ -15,6 +15,7 @@ A=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {PX}',f'PlayResY: {PY}','','
  f'Style: j,Montserrat,46,&H0040D8FF,&H00101010,&H80000000,1,5,0,8,30,30,{40 if LEBAR else 170}',
  f'Style: k,Montserrat,{52 if LEBAR else 62},&H00FFFFFF,&H00101010,&H80000000,1,6,2,8,30,30,{36 if LEBAR else 190}',
  'Style: w,Montserrat,26,&H70FFFFFF,&H90000000,&H00000000,1,1,0,2,0,0,370','','[Events]','Format: Layer, Start, End, Style, Text']
+if LEBAR: A.append(f'Dialogue: 0,{w(0)},{w(H+D)},w,{{\\an9\\pos(1256,22)}}@kv1media')   # tanpa penutup.py, jadi tanda akun dipasang di sini
 for r in TL:
     k=r['teks'].split(); G=[' '.join(k[i:i+4]) for i in range(0,len(k),4)]; tot=sum(len(g) for g in G); p=r['mulai']+H
     for g in G:
@@ -65,7 +66,8 @@ with tempfile.TemporaryDirectory() as tmp:
         for i in range(b['nbingkai']):
             f=f'{T}/film/{nm}/{min(i,jml-1)}.webp'; assert os.path.exists(f),f
             os.symlink(f,f'{tmp}/{n:05d}.webp'); n+=1
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale={VX}:{VY}:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'../eps8_{versi}_isi.mp4'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{tmp}/%05d.webp','-i','kait.wav','-i','akhir.wav','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1[a]','-map','0:v','-map','[a]','-vf',f"eq=saturation=1.08:contrast=1.03,scale={VX}:{VY}:flags=lanczos,ass=teks.ass:fontsdir={S}/engine/fonts",'-c:v','libx264','-crf','18','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',*(['-af',f'afade=t=out:st={H+D-.6:.2f}:d=.6','-maxrate','6000k','-bufsize','12000k'] if LEBAR else []),'-shortest','-movflags','+faststart',f'../eps8_{versi}{"_kv1media" if LEBAR else "_isi"}.mp4'],check=True)
+if LEBAR: print('bingkai',n,'harus',round((H+D)*30)); sys.exit()
 # penutup.py memakai tata letak 1080x1920, lalu dikompres ulang
 ajakan='Follow untuk cerita' if versi=='reels' else 'Subscribe untuk cerita'
 subprocess.run(['python3',S+'/scripts/penutup.py',f'../eps8_{versi}_isi.mp4',f'../eps8_{versi}_kartu.mp4','--font',S+'/engine/fonts/montserrat-latin-800-normal.woff2',
